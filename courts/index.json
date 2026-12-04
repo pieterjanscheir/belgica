@@ -294,8 +294,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/cour-dassises-de-larrondissement-administratif-de-bruxelles-capitale.html",
-            "sha256": "851ef7f64b9ef35b3a143bf2372fe2f8175a9664a6705f5676d6418a12b3af00",
-            "retrieved": "2026-11-29",
+            "sha256": "853b8eabd81389b242dbc73d26bc3133bb51c185b2e457e89d2215057449aab8",
+            "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
         {
@@ -501,7 +501,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/cour-du-travail-de-mons/contact.html",
-            "sha256": "d9917da9000000ed54d6fcf52686c56f1ac43440bb876f6ecd65cd46e5fa6df7",
+            "sha256": "cd154ed6f34c8119c872e643a57930991a24d6e16ca7bb052bb89e2342fa5faa",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3174,8 +3174,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-de-liege-division-liege.html",
-            "sha256": "a98f5d95e443709b1841a4b6b05e566c8b22f79c4d3849c9a343979ebdbd62ad",
-            "retrieved": "2026-12-03",
+            "sha256": "915f746ccda9b5d88554a5918bffdab0f8d90ae9ba101e79f5b5a1392d42b9b2",
+            "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
         {
@@ -3210,7 +3210,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-de-liege-division-namur.html",
-            "sha256": "a2efac2d4a88f54111a424a754c4e3d52b585abf0cac0cbd53f5dd2e6251ddc3",
+            "sha256": "99f631eb0e38e6354c4b453a68efe2de5f5474e07e9617eb76feb4f5d25b041e",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3327,7 +3327,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-binche/contact.html",
-            "sha256": "9a469c87054c54717878fe193928d1ba84f6d9f269e595eedf57ab8268a1389e",
+            "sha256": "f211fb90776ea295328900c167d9d882d398c302473579c3860087d09d972dbe",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3345,7 +3345,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-charleroi/contact.html",
-            "sha256": "8c05322bbce7b20092b88ea7696b837968f4e6c70803fe5ef5b35dff8b2c3b68",
+            "sha256": "99fd2d374fbd00a8563fb409e71938f9ae2e2ed54e06b1198c4c07bc2bca8b11",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3363,7 +3363,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-la-louviere/contact.html",
-            "sha256": "86296c95a8f0f65e916f46496b51675cd8d4742150eab2c214aaab624f987290",
+            "sha256": "dbe5bc92e65a7217cac3a342882b64b008346ff23f75105c1f1052de2a0157bd",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3381,7 +3381,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-mons/contact.html",
-            "sha256": "46f60f4c4d07dcca4b76f89f513f8a0aaf23a7bbe971f4df602f2e8fe8d2c61f",
+            "sha256": "a9db4b20b7073f97aa3ee1c2e8bc16f76a2f5c9c8b691365a53502d3a35e855c",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3399,7 +3399,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-mouscron/contact.html",
-            "sha256": "28f9e70abdf65cece04965f1bd979141fcff39d76642e1af757f52116bb06e7d",
+            "sha256": "a9721b0f363b1c7054e22a8bc6220fada382a610e9bed2066fb40158a4b516f2",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3417,7 +3417,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-tournai/contact.html",
-            "sha256": "9be14f117d4c60d304675acf9fd730dde09e0b2a2b36ef32d05ebe91711bf73a",
+            "sha256": "cf536dba7d16079f5fb5ff6e127b28beace0a4a416dcc53d3f47290c786e5982",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3426,7 +3426,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut/contact.html",
-            "sha256": "932ea75c3eebc90f3b76b11d6fbbd17f11c64c1f385cec62b8a8ab6699dc5712",
+            "sha256": "d1833f465f14d1db70b8eef60f08a5c0525347c9466ba8a813e20a6eab7cc119",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3516,7 +3516,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidshof-antwerpen-afdeling-antwerpen/contact.html",
-            "sha256": "e1107f037d6864f378dfebf32da5bf5c7c7ad672784c13e9c75df2a630848e1b",
+            "sha256": "4e256ffbb9051ce5b563045f11caf517335c9919bda5ee95af627b7cb43dab32",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3534,7 +3534,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidshof-antwerpen-afdeling-hasselt/contact.html",
-            "sha256": "8c88b3ef90158c7e1f49d0e294eb43259ce4e36876d13fc5ead4c88ebd5aef67",
+            "sha256": "f4a2867b367b719cf2106b11ed7b67301e2b8956f0ee0251cf91f635449ddf25",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3543,7 +3543,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidshof-antwerpen/contact.html",
-            "sha256": "6a54ef6928c01271d0e408526f045d6c6445a2c033357b83f5d73d27c03757c9",
+            "sha256": "0823e27b64f567f3f7f63fa09af2a0a885c6dcdb32222e1674993e910732dc2a",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3570,7 +3570,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidshof-gent.html",
-            "sha256": "914e8064c013d02784af50e199050b0fdc57bb87e6dd058fcf851102e5993925",
+            "sha256": "6d15ac0d31596ce1576f9e740f59f25b243176a56893ef0648fe6cbc1cfa9010",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -3723,7 +3723,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidsrechtbank-antwerpen/contact.html",
-            "sha256": "113946feb259c601066dfca4f064c4d472faf2966cd8b2a0aa7bf219bb71c92d",
+            "sha256": "ab76045e54e61ac22f756561b8b6eb657f7de68588f3c8845058d30388b2c314",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -4002,8 +4002,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/hof-van-assisen-van-het-administratief-arrondissement-brussel-hoofdstad.html",
-            "sha256": "61ab4f391ba0d3b7a3494280766be4b4f6065d1ddafec06c9fb0d830e5fefdad",
-            "retrieved": "2026-11-30",
+            "sha256": "721a89315ac2d5b4b4a85f75119e47ba38976d06ea77a6504cedfb4fdb8308a2",
+            "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
         {
@@ -4065,7 +4065,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/hof-van-beroep-antwerpen/contact.html",
-            "sha256": "1ee03f023db046049f2c5b8920345603afbc8fe7e35d07e782a812a5a5cc1f2d",
+            "sha256": "c28afe3d06979ceb2ede97302a534e1000cfae2a464fe59fdbf7f16d4f928210",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -4965,7 +4965,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen-afdeling-antwerpen/contact.html",
-            "sha256": "82dd60920065ff16a1b90972dc5f2e282358e5c1b126ed03416d32afb606e161",
+            "sha256": "a8f1123fa1c33c4d18b8485022ab4ecded18fadaaea03e3255b22452922cbcfc",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -4983,7 +4983,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen-afdeling-mechelen/contact.html",
-            "sha256": "f49ff1b9e37c460db99cf6dd062c0c1226cee8c5db9a0b314fb9a047c2d910e5",
+            "sha256": "489e42bc2bc94039f40a0767eda6c2588318b7aa6b086cd49fde40b80c4102b0",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5001,7 +5001,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen-afdeling-turnhout/contact.html",
-            "sha256": "b551437bd201f7f7fd62ea3bb8651e3c62d24206e8fa3b3f58d2d639d76063cc",
+            "sha256": "6e6a0fb4f563bab49971c92d93d7372bae558db8a150e6a0ddc8e36252122483",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5010,7 +5010,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen/contact.html",
-            "sha256": "d15f94965253e5449277d38d1cdfc061d52d0273f95b407ba6cb234040a67225",
+            "sha256": "e607991af626431dc79219a180bd1b5f7405a37cf952256ed1b384aee7867d3a",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5100,7 +5100,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-oost-vlaanderen-afdeling-dendermonde.html",
-            "sha256": "adc1424c160fe923aa4c25853e845187eaaf9f461376111b5a277d05f6312102",
+            "sha256": "d1bdcef6d2378fa6796eb134fe76944d4a330d4264424aa6f136916e83a0fc01",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5127,7 +5127,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-oost-vlaanderen-afdeling-gent/contact.html",
-            "sha256": "d2ffd845bd63f134006b10cf936865f69fb5261f760feb206a2924bef28e1a85",
+            "sha256": "09f6f9c3e339e1ca32f3746918ccd0ad212c02fbbe4329a278c9a966f2c0573c",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5181,7 +5181,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-brugge/contact.html",
-            "sha256": "b5a1d96ac966cd8e9d9e93dab64a03be542ca0535bcff7ac99db6459aa884200",
+            "sha256": "05c98d7af551fad39d20f8d23e540889b1bd1b13bbb3768d62f74a2be6c4b5b9",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5199,7 +5199,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-ieper/contact.html",
-            "sha256": "c82ca8ee9cbd3840a5eed2d7d75e7ab3b18c238ce17e93aff7d0ba4c1fd196ea",
+            "sha256": "c7a2b8dcd0bce40a6480a5c6ed1550340dca0c7d2336cfece2eccadc5d355861",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5217,7 +5217,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-kortrijk/contact.html",
-            "sha256": "46e41e6262e2b5a39297f890720253f3869c0af4deb7a2e15f8e5628f4e21d2b",
+            "sha256": "8a2773cb7ebf4739a4ab0228eac9205fd8b7e65620083009b06632d5bec3cb4c",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5235,7 +5235,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-veurne/contact.html",
-            "sha256": "a6fa102260b343af185eea7264cc6a748e32d10168f0060ba925a8c521662abe",
+            "sha256": "0e30dfff126b302c2e45d7a40ed2e6c52f65ae025fb4dae7554e18cad6c0bf7a",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
@@ -5244,7 +5244,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen/contact.html",
-            "sha256": "9d46fae1789923332f0365ef247c91eb9cf3c4538ea671098511e2f9b2a24b37",
+            "sha256": "8f86a7d1b6ea422ed4118d4f477e322bd7de388b628fe6ec82820c7df6fc22c5",
             "retrieved": "2026-12-04",
             "checked": "2026-12-04"
         },
