@@ -1157,6 +1157,7 @@ export const prisonIdSchema = z.enum([
     'detentiehuis-vorst',
     'etablissement-defense-sociale-paifve',
     'gevangenis-antwerpen',
+    'gevangenis-antwerpen-kade',
     'gevangenis-beveren',
     'gevangenis-dendermonde',
     'gevangenis-gent',
