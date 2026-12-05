@@ -17,8 +17,8 @@ import {
 const unique = (ids: string[]) => new Set(ids).size === ids.length
 
 describe('prisons', () => {
-    it('lists the 39 prisons and detention houses', () => {
-        expect(prisons).toHaveLength(39)
+    it('lists the 40 prisons and detention houses', () => {
+        expect(prisons).toHaveLength(40)
         expect(prisons.filter((p) => p.kind === 'detention-house').map((p) => p.id)).toEqual([
             'detentiehuis-kortrijk',
             'detentiehuis-olen',
