@@ -22,6 +22,8 @@ package root unless it says otherwise. See [entry points](./entry-points) to imp
 | A court, prison or house of justice | A phone number, e-mail or bank account        | [`getContact`](/api#getcontact)                                                              |
 | A day                               | The legal or commercial interest rate         | [`getInterestRate`](/api#getinterestrate)                                                    |
 | The last day of a deadline          | The day it moves to                           | [`nextWorkingDay`](/api#nextworkingday)                                                      |
+| A day                               | The last day up to it a writ can be served    | [`previousWorkingDay`](/api#previousworkingday)                                              |
+| A summons or a remedy               | How long its term is                          | [`getProceduralTerm`](/api#getproceduralterm)                                                |
 
 `findJusticesOfThePeace`, `findCourtsWithJurisdiction` and `findCourtsForPostalCode` combine the
 territory and the courts, so they're only in the package root.
@@ -217,8 +219,20 @@ nextWorkingDay('2026-04-04') // '2026-04-07': Saturday, Sunday, then Easter Mond
 isJudicialHoliday('2026-08-14') // true: 1 July to 31 August
 ```
 
-When a deadline starts and how long it runs depend on the procedure, and are left to you. See
-[public holidays](/data/public-holidays).
+Going the other way, no writ may be served on a Saturday, a Sunday or a legal public holiday
+without a judge's leave (art. 47, 2°), so the last day to serve is a working day:
+
+```ts
+import { getProceduralTerm, previousWorkingDay } from 'belgica'
+
+previousWorkingDay('2026-04-06') // '2026-04-03': Easter Monday, back past the weekend
+getProceduralTerm('summons').length // { amount: 8, unit: 'days' }: art. 707
+getProceduralTerm('appeal').length // { amount: 1, unit: 'months' }: art. 1051
+```
+
+The package has the lengths and the calendar, not the deadline: when a term starts, whose
+residence extends it and what a special law changes depend on the case, and are left to you. See
+[public holidays](/data/public-holidays) and [procedural terms](/data/procedural-terms).
 
 ## Reach a prison or a house of justice
 

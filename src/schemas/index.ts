@@ -21,6 +21,7 @@ import { policeZoneSchema } from './police-zones.ts'
 import { interestRateSeriesSchema } from './interest-rates.ts'
 import { publicHolidaysSchema } from './public-holidays.ts'
 import { proceduralIndemnitiesSchema } from './procedural-indemnities.ts'
+import { proceduralTermsSchema } from './procedural-terms.ts'
 
 export * from '../ids.generated.ts'
 export * from './common.ts'
@@ -36,6 +37,7 @@ export * from './police-zones.ts'
 export * from './interest-rates.ts'
 export * from './public-holidays.ts'
 export * from './procedural-indemnities.ts'
+export * from './procedural-terms.ts'
 
 /** The schema of each file in data/, by file name */
 export const dataFileSchemas = {
@@ -59,4 +61,5 @@ export const dataFileSchemas = {
     }),
     'public-holidays': publicHolidaysSchema,
     'procedural-indemnities': proceduralIndemnitiesSchema,
+    'procedural-terms': proceduralTermsSchema,
 }

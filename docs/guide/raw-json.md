@@ -79,6 +79,7 @@ Data > From Text/CSV.
 | `data/interest-rates.json`            | Legal and commercial-transaction interest rates                 |
 | `data/public-holidays.json`           | The rules for the ten legal public holidays                     |
 | `data/procedural-indemnities.json`    | The procedural indemnity tariffs and their indexations          |
+| `data/procedural-terms.json`          | The summons and remedy terms of the Judicial Code               |
 
 Generated from `data/courts.json` and `data/cantons.json`, for apps that need only part of them
 (see [only the courts you need](/data/courts#only-the-courts-you-need)):

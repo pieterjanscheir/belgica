@@ -8,6 +8,7 @@ import {
     isPublicHoliday,
     isWorkingDay,
     nextWorkingDay,
+    previousWorkingDay,
     publicHolidays,
 } from '../src/calendar'
 
@@ -194,6 +195,41 @@ describe('nextWorkingDay (art. 53 Ger.W.)', () => {
 
     it('moves past both 1 and 2 May 2008', () => {
         expect(nextWorkingDay('2008-05-01')).toBe('2008-05-05')
+    })
+})
+
+describe('previousWorkingDay (art. 47, 2° Ger.W.)', () => {
+    it('keeps a working day', () => {
+        expect(previousWorkingDay('2026-04-07')).toBe('2026-04-07')
+    })
+
+    it('moves Easter Monday back to the Friday', () => {
+        expect(previousWorkingDay('2026-04-06')).toBe('2026-04-03')
+    })
+
+    it('moves a holiday on a weekday back to the day before', () => {
+        expect(previousWorkingDay('2026-05-14')).toBe('2026-05-13') // Ascension, a Thursday
+    })
+
+    it('crosses into the year before', () => {
+        expect(previousWorkingDay('2023-01-01')).toBe('2022-12-30') // Sunday, then Saturday
+    })
+
+    it('moves back past both 2 and 1 May 2008', () => {
+        expect(previousWorkingDay('2008-05-04')).toBe('2008-04-30')
+    })
+
+    it('is the day itself exactly when nextWorkingDay is', () => {
+        for (let day = 1; day <= 31; day++) {
+            const date = `2026-05-${String(day).padStart(2, '0')}`
+            expect(previousWorkingDay(date) === date, date).toBe(nextWorkingDay(date) === date)
+            expect(isWorkingDay(previousWorkingDay(date)), date).toBe(true)
+        }
+    })
+
+    it('throws a RangeError when the answer falls before the holidays are on file', () => {
+        expect(() => previousWorkingDay('1975-01-01')).toThrow(RangeError)
+        expect(() => previousWorkingDay('not a day')).toThrow(RangeError)
     })
 })
 

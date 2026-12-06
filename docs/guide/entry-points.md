@@ -18,6 +18,7 @@ Each dataset also has its own entry point, and importing from it loads that data
 ```ts
 import { getInterestRate } from 'belgica/interest-rates'
 import { nextWorkingDay } from 'belgica/calendar'
+import { getProceduralTerm } from 'belgica/procedural-terms'
 import { getCourt } from 'belgica/courts'
 import { getCanton } from 'belgica/territory'
 import { getMunicipalitiesForPostalCode } from 'belgica/postal-codes'

@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pieterjanscheir.github.io/belgica/schema/procedural-terms.schema.json",
+  "title": "belgica: data/procedural-terms.json",
+  "$ref": "#/definitions/ProceduralTerms",
+  "definitions": {
+    "ProceduralTerms": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "legalBasis": {
+          "type": "string",
+          "description": "The articles of the Judicial Code the file is taken from"
+        },
+        "terms": {
+          "minItems": 6,
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProceduralTerm"
+          }
+        },
+        "abroadExtensions": {
+          "minItems": 3,
+          "maxItems": 3,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AbroadExtension"
+          }
+        }
+      },
+      "required": [
+        "description",
+        "legalBasis",
+        "terms",
+        "abroadExtensions"
+      ],
+      "additionalProperties": false,
+      "description": "The procedural terms data file: the terms and the extensions of art. 55"
+    },
+    "ProceduralTerm": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/ProceduralTermId"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "appearance",
+            "remedy"
+          ],
+          "description": "'appearance': the time that has to lie between the service (or notification) of the writ and the hearing. 'remedy': the time to bring the remedy, from the service or notification of the decision, on pain of forfeiture (art. 860, second paragraph)."
+        },
+        "name": {
+          "$ref": "#/definitions/Bilingual",
+          "description": "The term in the words of its article, in Dutch and French. Art. 1035 only says 'termijn van dagvaarding' / 'délai de citation': there the procedure is added."
+        },
+        "article": {
+          "type": "string",
+          "description": "The article of the Judicial Code that sets the term, as cited in Dutch: 'art. 707'"
+        },
+        "length": {
+          "$ref": "#/definitions/ProceduralTermLength"
+        },
+        "extendedAbroad": {
+          "type": "boolean",
+          "description": "Whether the term is longer, by the days of art. 55, for a party without domicile, residence or elected domicile in Belgium. Which party, and when it doesn't apply, is in the term's own article (and art. 709 for the summons)."
+        },
+        "extendedOverJudicialHolidays": {
+          "type": "boolean",
+          "description": "Whether a term that starts and ends in the judicial holidays runs until the fifteenth day of the new judicial year, 15 September (art. 50, second paragraph)"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "article",
+        "length",
+        "extendedAbroad",
+        "extendedOverJudicialHolidays"
+      ],
+      "additionalProperties": false,
+      "description": "One term of the Judicial Code: its length, and whether art. 55 and art. 50 extend it"
+    },
+    "ProceduralTermId": {
+      "type": "string",
+      "enum": [
+        "summons",
+        "summons-summary-proceedings",
+        "appearance-on-appeal",
+        "opposition",
+        "appeal",
+        "cassation"
+      ],
+      "description": "The terms on file: three for appearing at a hearing, three for bringing a remedy"
+    },
+    "Bilingual": {
+      "type": "object",
+      "properties": {
+        "nl": {
+          "type": "string"
+        },
+        "fr": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nl",
+        "fr"
+      ],
+      "additionalProperties": false,
+      "description": "A name as the Judicial Code gives it, in Dutch and French"
+    },
+    "ProceduralTermLength": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "days",
+            "months"
+          ]
+        }
+      },
+      "required": [
+        "amount",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "description": "How long a term runs: a number of days, or of months (counted as art. 54 Judicial Code says)"
+    },
+    "AbroadExtension": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/AbroadExtensionId"
+        },
+        "residence": {
+          "$ref": "#/definitions/Bilingual",
+          "description": "Where the party lives, in the words of art. 55, in Dutch and French"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "The days added to the term"
+        }
+      },
+      "required": [
+        "id",
+        "residence",
+        "days"
+      ],
+      "additionalProperties": false,
+      "description": "One case of art. 55: where the party lives, and the days its terms are extended by"
+    },
+    "AbroadExtensionId": {
+      "type": "string",
+      "enum": [
+        "neighbouring-country-or-united-kingdom",
+        "other-european-country",
+        "other-continent"
+      ],
+      "description": "The three cases of art. 55, by where the party lives"
+    }
+  }
+}

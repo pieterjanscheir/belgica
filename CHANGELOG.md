@@ -7,6 +7,26 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
 
 ## [Unreleased]
 
+### Added
+
+- **Procedural terms**: `data/procedural-terms.json`, with the terms the Judicial Code sets in
+  civil matters, each with its article. Three for appearing: the summons (8 days, art. 707), the
+  summons in summary proceedings (2 days, art. 1035 and 1040) and the appearance on appeal (15
+  days, art. 1062). Three for a remedy: opposition and appeal (one month, art. 1048 and 1051)
+  and cassation (three months, art. 1073). Each term says whether art. 55 extends it for a party
+  without domicile or residence in Belgium, and whether art. 50, second paragraph, extends it
+  over the judicial holidays; the three extensions of art. 55 (15, 30 and 80 days) are in the
+  file too. `getProceduralTerm` and `getAbroadExtension` look them up, from
+  `belgica/procedural-terms` and the root; the Python package types the file as
+  `ProceduralTerms`. The file holds the lengths, not a deadline calculator: when a term starts
+  and whose residence extends it depend on the case. Taken from the Dutch and French text on
+  Justel on 6 December 2026; the tests hold every length and name to the sentences of the law.
+- `previousWorkingDay`, in `belgica/calendar` and the root: the last working day on or before a
+  day. No writ may be served on a Saturday, a Sunday or a legal public holiday without a judge's
+  leave (art. 47, 2° of the Judicial Code), so it is the last day, up to a given day, a bailiff
+  can serve on without that leave. `previousWorkingDay('2026-04-06')`, Easter Monday, gives
+  `'2026-04-03'`.
+
 ## [0.11.1] - 2026-11-22
 
 ### Added

@@ -1,0 +1,104 @@
+{
+  "description": "De termijnen van dagvaarding en van verschijning en de termijnen om verzet, hoger beroep en cassatieberoep in te stellen in burgerlijke zaken, zoals het Gerechtelijk Wetboek ze bepaalt, en de verlenging voor de partij die in België noch woonplaats, noch verblijfplaats, noch gekozen woonplaats heeft (art. 55 Ger.W.). De lengte van elke termijn, niet de berekening ervan: die volgt de artikelen 48 tot 57. Bijzondere wetten en internationale bepalingen kunnen een andere termijn bepalen.",
+  "legalBasis": "Gerechtelijk Wetboek, art. 50, tweede lid, 55, 707, 709, 1035, tweede lid, 1040, 1048, 1051, 1062 en 1073",
+  "terms": [
+    {
+      "id": "summons",
+      "type": "appearance",
+      "name": {
+        "nl": "gewone termijn van dagvaarding",
+        "fr": "délai ordinaire des citations"
+      },
+      "article": "art. 707",
+      "length": { "amount": 8, "unit": "days" },
+      "extendedAbroad": true,
+      "extendedOverJudicialHolidays": false
+    },
+    {
+      "id": "summons-summary-proceedings",
+      "type": "appearance",
+      "name": {
+        "nl": "termijn van dagvaarding in kort geding",
+        "fr": "délai de citation en référé"
+      },
+      "article": "art. 1035, tweede lid, en 1040",
+      "length": { "amount": 2, "unit": "days" },
+      "extendedAbroad": true,
+      "extendedOverJudicialHolidays": false
+    },
+    {
+      "id": "appearance-on-appeal",
+      "type": "appearance",
+      "name": {
+        "nl": "gewone termijn van verschijning in hoger beroep",
+        "fr": "délai ordinaire de comparution en appel"
+      },
+      "article": "art. 1062",
+      "length": { "amount": 15, "unit": "days" },
+      "extendedAbroad": true,
+      "extendedOverJudicialHolidays": false
+    },
+    {
+      "id": "opposition",
+      "type": "remedy",
+      "name": {
+        "nl": "termijn om verzet aan te tekenen",
+        "fr": "délai d'opposition"
+      },
+      "article": "art. 1048",
+      "length": { "amount": 1, "unit": "months" },
+      "extendedAbroad": true,
+      "extendedOverJudicialHolidays": true
+    },
+    {
+      "id": "appeal",
+      "type": "remedy",
+      "name": {
+        "nl": "termijn om hoger beroep aan te tekenen",
+        "fr": "délai pour interjeter appel"
+      },
+      "article": "art. 1051",
+      "length": { "amount": 1, "unit": "months" },
+      "extendedAbroad": true,
+      "extendedOverJudicialHolidays": true
+    },
+    {
+      "id": "cassation",
+      "type": "remedy",
+      "name": {
+        "nl": "termijn om zich in cassatie te voorzien",
+        "fr": "délai pour introduire le pourvoi en cassation"
+      },
+      "article": "art. 1073",
+      "length": { "amount": 3, "unit": "months" },
+      "extendedAbroad": true,
+      "extendedOverJudicialHolidays": false
+    }
+  ],
+  "abroadExtensions": [
+    {
+      "id": "neighbouring-country-or-united-kingdom",
+      "residence": {
+        "nl": "in een aangrenzend land of in het Verenigd Koninkrijk van Groot-Brittannië",
+        "fr": "dans un pays limitrophe ou dans le Royaume-Uni de Grande-Bretagne"
+      },
+      "days": 15
+    },
+    {
+      "id": "other-european-country",
+      "residence": {
+        "nl": "in een ander land van Europa",
+        "fr": "dans un autre pays d'Europe"
+      },
+      "days": 30
+    },
+    {
+      "id": "other-continent",
+      "residence": {
+        "nl": "in een ander werelddeel",
+        "fr": "dans une autre partie du monde"
+      },
+      "days": 80
+    }
+  ]
+}

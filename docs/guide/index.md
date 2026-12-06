@@ -18,6 +18,7 @@ map.
 | What is this court's official name, address and registry e-mail?  | [Courts](/data/courts)                                                                                              |
 | Which legal or commercial interest rate applied on a day?         | [Interest rates](/data/interest-rates)                                                                              |
 | When does a deadline that ends on a holiday end instead?          | [Public holidays](/data/public-holidays)                                                                            |
+| How long is the summons term, or the term to appeal?              | [Procedural terms](/data/procedural-terms)                                                                          |
 | Which municipality does a postal code belong to?                  | [Postal codes](/data/postal-codes)                                                                                  |
 | How do I reach a prison or a house of justice?                    | [Prisons](/data/prisons), [houses of justice](/data/houses-of-justice)                                              |
 | How do I draw the cantons or arrondissements on a map?            | [Canton boundaries](/data/canton-boundaries)                                                                        |

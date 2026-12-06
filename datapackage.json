@@ -481,6 +481,27 @@
       "temporalCoverage": {
         "start": "2008-01-01"
       }
+    },
+    {
+      "name": "procedural-terms",
+      "path": "data/procedural-terms.json",
+      "title": "Procedural terms",
+      "description": "The terms of the Judicial Code in civil matters: how long before the hearing a summons has to be served (8 days, 2 days in summary proceedings, 15 days on appeal), how long a party has for opposition and appeal (one month) and for cassation (three months), and the days art. 55 adds for a party without domicile or residence in Belgium (15, 30 or 80). The lengths as the law sets them, as it stands on the day of review; computing a deadline is not part of the data.",
+      "format": "json",
+      "mediatype": "application/json",
+      "jsonSchema": "schema/procedural-terms.schema.json",
+      "sources": [
+        {
+          "title": "Judicial Code, part I, art. 47 and 50 to 55: service and terms (numac 1967101052)",
+          "path": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel"
+        },
+        {
+          "title": "Judicial Code, part IV, art. 707 to 710, 860, 1035, 1040, 1048, 1051, 1062 and 1073: the terms (numac 1967101055)",
+          "path": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel"
+        }
+      ],
+      "lastReviewed": "2026-12-06",
+      "reviewEveryMonths": 6
     }
   ]
 }

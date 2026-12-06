@@ -49,6 +49,7 @@ export default defineConfig({
         'postal-codes': 'src/postal-codes.ts',
         'police-zones': 'src/police-zones.ts',
         'procedural-indemnities': 'src/procedural-indemnities.ts',
+        'procedural-terms': 'src/procedural-terms.ts',
         schemas: 'src/schemas/index.ts',
     },
     format: ['esm'],
