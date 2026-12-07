@@ -873,6 +873,7 @@ the articles and for what the data leaves to you.
 
 ```ts
 function getProceduralTerm(id: ProceduralTermId): ProceduralTerm
+function getProceduralTerm(id: string, options?: OnDay): ProceduralTerm | undefined
 
 interface ProceduralTerm {
     id: ProceduralTermId // 'summons', 'appeal', …
@@ -882,36 +883,48 @@ interface ProceduralTerm {
     length: { amount: number; unit: 'days' | 'months' }
     extendedAbroad: boolean
     extendedOverJudicialHolidays: boolean
+    sources: SourceRef[]
+    validFrom?: string
+    validTo?: string
 }
 ```
 
 A term of the Judicial Code by its id: `summons`, `summons-summary-proceedings`,
 `appearance-on-appeal`, `opposition`, `appeal` or `cassation`. The length is the one the article
-gives, not a last day. `undefined` for an unknown id.
+gives, not a last day. With `{ on }`, the term as on that day; today by default. `undefined` for
+an unknown id. The data covers the law from 9 June 2018 (`proceduralTermsCoverage`): an earlier
+day throws a `RangeError`.
 
 ```ts
 getProceduralTerm('summons').length // { amount: 8, unit: 'days' }
 getProceduralTerm('cassation').length // { amount: 3, unit: 'months' }
 getProceduralTerm('opposition').extendedOverJudicialHolidays // true
+getProceduralTerm('appeal', { on: '2020-03-02' })?.length // { amount: 1, unit: 'months' }
+getProceduralTerm('appeal', { on: '2018-06-08' }) // RangeError: before the coverage
 ```
 
 ### `getAbroadExtension` {#getabroadextension}
 
 ```ts
 function getAbroadExtension(id: AbroadExtensionId): AbroadExtension
+function getAbroadExtension(id: string, options?: OnDay): AbroadExtension | undefined
 
 interface AbroadExtension {
     id: AbroadExtensionId
     residence: Bilingual // in the words of art. 55
     days: number
+    sources: SourceRef[]
+    validFrom?: string
+    validTo?: string
 }
 ```
 
 One case of art. 55 by its id: `neighbouring-country-or-united-kingdom` (15 days),
 `other-european-country` (30) or `other-continent` (80). The days a term is extended by for a
 party without domicile, residence or elected domicile in Belgium, when the term's
-`extendedAbroad` is `true`. The article names no countries, and neither does the data.
-`undefined` for an unknown id.
+`extendedAbroad` is `true`. The data has no list of countries per case: the article names the
+United Kingdom and, for the rest, no countries. `{ on }` and the coverage work as in
+`getProceduralTerm`. `undefined` for an unknown id.
 
 ```ts
 getAbroadExtension('other-continent').days // 80
@@ -1116,8 +1129,9 @@ interface Coverage {
 | `arrondissementBoundariesCoverage` | `'2026-10-21'` | `belgica/arrondissement-boundaries`     |
 | `courtLocationsCoverage`           | `'2026-10-21'` | `belgica/court-locations`               |
 | `policeZonesCoverage`              | `'2026-11-02'` | `belgica/police-zones`                  |
+| `proceduralTermsCoverage`          | `'2018-06-09'` | `belgica/procedural-terms`              |
 
-Each is a `Coverage`, `{ from }`. The first five are also in the root. A lookup for a day before
+Each is a `Coverage`, `{ from }`. The first five and `proceduralTermsCoverage` are also in the root. A lookup for a day before
 `from` throws a `RangeError`.
 
 ### `appliesOn` {#applieson}

@@ -471,7 +471,7 @@ class ProceduralTermLength(TypedDict):
     unit: Literal['days', 'months']
 
 
-class ProceduralTerm(TypedDict):
+class ProceduralTerm(Validity):
     """One term of the Judicial Code: its length, and whether art. 55 and art. 50 extend it"""
 
     id: ProceduralTermId
@@ -482,6 +482,7 @@ class ProceduralTerm(TypedDict):
     length: ProceduralTermLength
     extendedAbroad: bool
     extendedOverJudicialHolidays: bool
+    sources: list[SourceRef]
 
 
 AbroadExtensionId: TypeAlias = Literal[
@@ -491,12 +492,13 @@ AbroadExtensionId: TypeAlias = Literal[
 ]
 
 
-class AbroadExtension(TypedDict):
+class AbroadExtension(Validity):
     """One case of art. 55: where the party lives, and the days its terms are extended by"""
 
     id: AbroadExtensionId
     residence: Bilingual
     days: int
+    sources: list[SourceRef]
 
 
 class ProceduralTerms(TypedDict):

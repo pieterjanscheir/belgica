@@ -17,14 +17,14 @@ special law says for the matter. Those depend on the case and are left to you;
 
 ## Source and updates
 
-|              |                                                                                                                                                                                                                                                                                   |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Source       | The Judicial Code on Justel: [part I](https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel) (art. 47 to 57) and [part IV](https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel) (art. 707 to 710, 860, 1035, 1040, 1048, 1051, 1062 and 1073) |
-| Built by     | Hand, from the Dutch and the French text                                                                                                                                                                                                                                          |
-| Changes when | A law changes one of the articles                                                                                                                                                                                                                                                 |
-| Covers       | The law as it stands: no earlier versions, so no lookup by day                                                                                                                                                                                                                    |
-| Checked      | On 6 December 2026, against Justel's text updated to 2 April 2026 (part I) and 27 October 2026 (part IV). The sentences are copied into `test/procedural-terms.test.ts`, which holds every length and name to them; reviewed every six months                                     |
-| Licence      | CC BY 4.0                                                                                                                                                                                                                                                                         |
+|              |                                                                                                                                                                                                                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source       | The Judicial Code on Justel: [part I](https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel) (art. 47 to 57) and [part IV](https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel) (art. 707 to 710, 860, 1035, 1040, 1048, 1051, 1062 and 1073)                             |
+| Built by     | Hand, from the Dutch and the French text                                                                                                                                                                                                                                                                      |
+| Changes when | A law changes one of the articles                                                                                                                                                                                                                                                                             |
+| Covers       | The law from 9 June 2018, the day the last change to one of these articles came into force (art. 1051, by the law of 25 May 2018), by the amendment notes on Justel. The lengths are older, but the file doesn't hold the earlier texts: a lookup for an earlier day throws a `RangeError`                    |
+| Checked      | On 6 December 2026, against Justel's text updated to 2 April 2026 (part I) and 27 October 2026 (part IV). The sentences are copied into `test/procedural-terms.test.ts`, which holds every length and name to them (the art. 1035 name without the words the file adds, see below); reviewed every six months |
+| Licence      | CC BY 4.0                                                                                                                                                                                                                                                                                                     |
 
 ## The terms
 
@@ -63,8 +63,9 @@ Belgium, when the law says so. Every term in the file says so (`extendedAbroad`)
 | Another country of Europe                    | `other-european-country`                 | 30   |
 | Another part of the world                    | `other-continent`                        | 80   |
 
-`residence` is the case in the words of art. 55. The article names no countries, so the file
-doesn't either: which case a country falls under is for you to decide.
+`residence` is the case in the words of art. 55. The article names one country, the United
+Kingdom, and describes the rest ("a neighbouring country", "another country of Europe"). The
+file has no list of countries per case: which case a country falls under is for you to decide.
 
 Which party's residence counts differs per term, and so do the exceptions:
 
@@ -116,7 +117,8 @@ cover the ones that depend on the calendar:
 - **Criminal procedure.** The terms of the Code of Criminal Procedure are not in the file.
 - **Other remedies**: third-party opposition (art. 1129) and the request for revocation
   (art. 1136).
-- **Earlier versions.** The file holds today's law.
+- **Earlier versions.** The file holds the law from 9 June 2018 (`proceduralTermsCoverage`).
+  The records have no `validFrom`: they applied since before that day.
 
 ## Use it
 
@@ -127,6 +129,8 @@ getProceduralTerm('summons').length // { amount: 8, unit: 'days' }
 getProceduralTerm('appeal').length // { amount: 1, unit: 'months' }
 getProceduralTerm('appeal').extendedOverJudicialHolidays // true: art. 50, second paragraph
 getAbroadExtension('other-european-country').days // 30
+getProceduralTerm('appeal', { on: '2020-03-02' })?.length // the term as on a day
+getProceduralTerm('appeal', { on: '2018-06-08' }) // RangeError: before the coverage
 
 previousWorkingDay('2026-04-06') // '2026-04-03': Easter Monday, back past the weekend
 ```
@@ -149,11 +153,17 @@ interface ProceduralTerm {
     length: { amount: number; unit: 'days' | 'months' }
     extendedAbroad: boolean // art. 55
     extendedOverJudicialHolidays: boolean // art. 50, second paragraph
+    sources: SourceRef[] // the parts of the Judicial Code on Justel
+    validFrom?: string
+    validTo?: string
 }
 
 interface AbroadExtension {
     id: AbroadExtensionId
     residence: Bilingual // where the party lives, in the words of art. 55
     days: number
+    sources: SourceRef[]
+    validFrom?: string
+    validTo?: string
 }
 ```

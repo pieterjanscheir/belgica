@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { abroadExtensionIdSchema, proceduralTermIdSchema } from '../src/schemas'
@@ -5,6 +6,7 @@ import {
     getAbroadExtension,
     getProceduralTerm,
     proceduralTerms,
+    proceduralTermsCoverage,
     type ProceduralTermId,
 } from '../src/procedural-terms'
 
@@ -153,6 +155,50 @@ describe('data/procedural-terms.json', () => {
     })
 })
 
+describe('provenance', () => {
+    const PART_I = 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel'
+    const PART_IV = 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel'
+
+    it('gives every term the part with its article, and part I for art. 50 and 55', () => {
+        for (const term of terms)
+            expect(term.sources, term.id).toEqual([
+                { url: PART_IV, retrieved: '2026-12-06' },
+                { url: PART_I, retrieved: '2026-12-06' },
+            ])
+    })
+
+    it('gives every extension part I, which holds art. 55', () => {
+        for (const extension of abroadExtensions)
+            expect(extension.sources, extension.id).toEqual([
+                { url: PART_I, retrieved: '2026-12-06' },
+            ])
+    })
+})
+
+describe('coverage', () => {
+    // The last change Justel notes on one of the articles: art. 1051, by the law of
+    // 25 May 2018 (W 2018-05-25/02, art. 41), in force on 9 June 2018
+    it('starts the day the last change to one of the articles came into force', () => {
+        expect(proceduralTermsCoverage.from).toBe('2018-06-09')
+    })
+
+    it('matches datapackage.json', () => {
+        const { resources } = JSON.parse(readFileSync('datapackage.json', 'utf8')) as {
+            resources: { name: string; temporalCoverage?: { start: string } }[]
+        }
+        expect(resources.find((r) => r.name === 'procedural-terms')?.temporalCoverage?.start).toBe(
+            proceduralTermsCoverage.from,
+        )
+    })
+
+    it('has no record that starts or ends: each applied since before the coverage', () => {
+        for (const record of [...terms, ...abroadExtensions]) {
+            expect(record.validFrom, record.id).toBeUndefined()
+            expect(record.validTo, record.id).toBeUndefined()
+        }
+    })
+})
+
 describe('getProceduralTerm', () => {
     it('finds a term by its id', () => {
         expect(getProceduralTerm('summons').length).toEqual({ amount: 8, unit: 'days' })
@@ -170,12 +216,37 @@ describe('getProceduralTerm', () => {
         expect(getProceduralTerm('third-party-opposition' as string)).toBeUndefined()
     })
 
+    it('finds a term as on a day in the coverage', () => {
+        expect(getProceduralTerm('appeal', { on: '2020-03-02' })?.length.amount).toBe(1)
+        expect(getProceduralTerm('appeal', { on: proceduralTermsCoverage.from })?.id).toBe('appeal')
+    })
+
+    it('throws a RangeError for a day before the coverage, or a day that is not one', () => {
+        expect(() => getProceduralTerm('appeal', { on: '2018-06-08' })).toThrow(RangeError)
+        expect(() => getProceduralTerm('appeal', { on: '2020-3-2' })).toThrow(RangeError)
+    })
+
+    it("answers from its own copy: changing the exported data doesn't change a lookup", () => {
+        const summons = proceduralTerms.terms[0]
+        expect(summons?.id).toBe('summons')
+        if (!summons) return
+        const { amount } = summons.length
+        try {
+            summons.length.amount = 1
+            expect(getProceduralTerm('summons').length.amount).toBe(8)
+        } finally {
+            summons.length.amount = amount
+        }
+    })
+
     it("returns copies: changing one doesn't change the next call", () => {
         const term = getProceduralTerm('summons')
         term.length.amount = 1
         term.name.nl = 'x'
+        term.sources.length = 0
         expect(getProceduralTerm('summons').length.amount).toBe(8)
         expect(getProceduralTerm('summons').name.nl).toBe('gewone termijn van dagvaarding')
+        expect(getProceduralTerm('summons').sources).toHaveLength(2)
     })
 })
 
@@ -190,11 +261,33 @@ describe('getAbroadExtension', () => {
         expect(getAbroadExtension('france' as string)).toBeUndefined()
     })
 
+    it('finds a case as on a day, and throws a RangeError before the coverage', () => {
+        expect(getAbroadExtension('other-continent', { on: '2020-03-02' })?.days).toBe(80)
+        expect(() => getAbroadExtension('other-continent', { on: '2018-06-08' })).toThrow(
+            RangeError,
+        )
+    })
+
+    it("answers from its own copy: changing the exported data doesn't change a lookup", () => {
+        const first = proceduralTerms.abroadExtensions[0]
+        expect(first?.id).toBe('neighbouring-country-or-united-kingdom')
+        if (!first) return
+        const { days } = first
+        try {
+            first.days = 1
+            expect(getAbroadExtension('neighbouring-country-or-united-kingdom').days).toBe(15)
+        } finally {
+            first.days = days
+        }
+    })
+
     it("returns copies: changing one doesn't change the next call", () => {
         const extension = getAbroadExtension('other-continent')
         extension.residence.fr = 'x'
+        extension.sources.length = 0
         expect(getAbroadExtension('other-continent').residence.fr).toBe(
             'dans une autre partie du monde',
         )
+        expect(getAbroadExtension('other-continent').sources).toHaveLength(1)
     })
 })

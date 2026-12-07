@@ -10,9 +10,22 @@
         "fr": "délai ordinaire des citations"
       },
       "article": "art. 707",
-      "length": { "amount": 8, "unit": "days" },
+      "length": {
+        "amount": 8,
+        "unit": "days"
+      },
       "extendedAbroad": true,
-      "extendedOverJudicialHolidays": false
+      "extendedOverJudicialHolidays": false,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel",
+          "retrieved": "2026-12-06"
+        },
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "summons-summary-proceedings",
@@ -22,9 +35,22 @@
         "fr": "délai de citation en référé"
       },
       "article": "art. 1035, tweede lid, en 1040",
-      "length": { "amount": 2, "unit": "days" },
+      "length": {
+        "amount": 2,
+        "unit": "days"
+      },
       "extendedAbroad": true,
-      "extendedOverJudicialHolidays": false
+      "extendedOverJudicialHolidays": false,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel",
+          "retrieved": "2026-12-06"
+        },
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "appearance-on-appeal",
@@ -34,9 +60,22 @@
         "fr": "délai ordinaire de comparution en appel"
       },
       "article": "art. 1062",
-      "length": { "amount": 15, "unit": "days" },
+      "length": {
+        "amount": 15,
+        "unit": "days"
+      },
       "extendedAbroad": true,
-      "extendedOverJudicialHolidays": false
+      "extendedOverJudicialHolidays": false,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel",
+          "retrieved": "2026-12-06"
+        },
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "opposition",
@@ -46,9 +85,22 @@
         "fr": "délai d'opposition"
       },
       "article": "art. 1048",
-      "length": { "amount": 1, "unit": "months" },
+      "length": {
+        "amount": 1,
+        "unit": "months"
+      },
       "extendedAbroad": true,
-      "extendedOverJudicialHolidays": true
+      "extendedOverJudicialHolidays": true,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel",
+          "retrieved": "2026-12-06"
+        },
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "appeal",
@@ -58,9 +110,22 @@
         "fr": "délai pour interjeter appel"
       },
       "article": "art. 1051",
-      "length": { "amount": 1, "unit": "months" },
+      "length": {
+        "amount": 1,
+        "unit": "months"
+      },
       "extendedAbroad": true,
-      "extendedOverJudicialHolidays": true
+      "extendedOverJudicialHolidays": true,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel",
+          "retrieved": "2026-12-06"
+        },
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "cassation",
@@ -70,9 +135,22 @@
         "fr": "délai pour introduire le pourvoi en cassation"
       },
       "article": "art. 1073",
-      "length": { "amount": 3, "unit": "months" },
+      "length": {
+        "amount": 3,
+        "unit": "months"
+      },
       "extendedAbroad": true,
-      "extendedOverJudicialHolidays": false
+      "extendedOverJudicialHolidays": false,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel",
+          "retrieved": "2026-12-06"
+        },
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     }
   ],
   "abroadExtensions": [
@@ -82,7 +160,13 @@
         "nl": "in een aangrenzend land of in het Verenigd Koninkrijk van Groot-Brittannië",
         "fr": "dans un pays limitrophe ou dans le Royaume-Uni de Grande-Bretagne"
       },
-      "days": 15
+      "days": 15,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "other-european-country",
@@ -90,7 +174,13 @@
         "nl": "in een ander land van Europa",
         "fr": "dans un autre pays d'Europe"
       },
-      "days": 30
+      "days": 30,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "other-continent",
@@ -98,7 +188,13 @@
         "nl": "in een ander werelddeel",
         "fr": "dans une autre partie du monde"
       },
-      "days": 80
+      "days": 80,
+      "sources": [
+        {
+          "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel",
+          "retrieved": "2026-12-06"
+        }
+      ]
     }
   ]
 }

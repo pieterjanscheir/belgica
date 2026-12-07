@@ -72,6 +72,30 @@
         "extendedOverJudicialHolidays": {
           "type": "boolean",
           "description": "Whether a term that starts and ends in the judicial holidays runs until the fifteenth day of the new judicial year, 15 September (art. 50, second paragraph)"
+        },
+        "sources": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SourceRef"
+          },
+          "description": "The parts of the Judicial Code on Justel the record is taken from: the part with the term's own article, and part I for art. 50 and 55"
+        },
+        "validFrom": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Day"
+            }
+          ],
+          "description": "First day the record applies, YYYY-MM-DD. No `validFrom`: since before the dataset's coverage starts."
+        },
+        "validTo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Day"
+            }
+          ],
+          "description": "Last day the record applies, YYYY-MM-DD"
         }
       },
       "required": [
@@ -81,7 +105,8 @@
         "article",
         "length",
         "extendedAbroad",
-        "extendedOverJudicialHolidays"
+        "extendedOverJudicialHolidays",
+        "sources"
       ],
       "additionalProperties": false,
       "description": "One term of the Judicial Code: its length, and whether art. 55 and art. 50 extend it"
@@ -138,6 +163,37 @@
       "additionalProperties": false,
       "description": "How long a term runs: a number of days, or of months (counted as art. 54 Judicial Code says)"
     },
+    "SourceRef": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "$ref": "#/definitions/Url",
+          "description": "The exact official page or file the data comes from"
+        },
+        "retrieved": {
+          "$ref": "#/definitions/Day",
+          "description": "Day the source was last checked, YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "url",
+        "retrieved"
+      ],
+      "additionalProperties": false,
+      "description": "Where a record's data was taken from"
+    },
+    "Url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "An http(s) URL"
+    },
+    "Day": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "A day as YYYY-MM-DD"
+    },
     "AbroadExtension": {
       "type": "object",
       "properties": {
@@ -153,12 +209,37 @@
           "minimum": 1,
           "maximum": 9007199254740991,
           "description": "The days added to the term"
+        },
+        "sources": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SourceRef"
+          },
+          "description": "Part I of the Judicial Code on Justel, which holds art. 55"
+        },
+        "validFrom": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Day"
+            }
+          ],
+          "description": "First day the record applies, YYYY-MM-DD. No `validFrom`: since before the dataset's coverage starts."
+        },
+        "validTo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Day"
+            }
+          ],
+          "description": "Last day the record applies, YYYY-MM-DD"
         }
       },
       "required": [
         "id",
         "residence",
-        "days"
+        "days",
+        "sources"
       ],
       "additionalProperties": false,
       "description": "One case of art. 55: where the party lives, and the days its terms are extended by"

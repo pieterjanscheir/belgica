@@ -80,17 +80,19 @@ describe('tables', () => {
     })
 
     it('has the procedural terms and the extensions of art. 55', () => {
-        expect(tables['procedural-terms']).toContainEqual({
-            id: 'appeal',
-            type: 'remedy',
-            name_nl: 'termijn om hoger beroep aan te tekenen',
-            name_fr: 'délai pour interjeter appel',
-            article: 'art. 1051',
-            amount: 1,
-            unit: 'months',
-            extended_abroad: true,
-            extended_over_judicial_holidays: true,
-        })
+        expect(tables['procedural-terms']).toContainEqual(
+            expect.objectContaining({
+                id: 'appeal',
+                type: 'remedy',
+                name_nl: 'termijn om hoger beroep aan te tekenen',
+                name_fr: 'délai pour interjeter appel',
+                article: 'art. 1051',
+                amount: 1,
+                unit: 'months',
+                extended_abroad: true,
+                extended_over_judicial_holidays: true,
+            }),
+        )
         expect(tables['procedural-term-abroad-extensions']?.map((r) => r['days'])).toEqual([
             15, 30, 80,
         ])

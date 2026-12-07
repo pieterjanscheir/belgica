@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { bilingualSchema } from './common.ts'
+import { bilingualSchema, sourceRefSchema, validityShape } from './common.ts'
 
 /** The terms on file: three for appearing at a hearing, three for bringing a remedy */
 export const proceduralTermIdSchema = z.enum([
@@ -49,6 +49,12 @@ export const proceduralTermSchema = z.strictObject({
      * of the new judicial year, 15 September (art. 50, second paragraph)
      */
     extendedOverJudicialHolidays: z.boolean(),
+    /**
+     * The parts of the Judicial Code on Justel the record is taken from: the part with the
+     * term's own article, and part I for art. 50 and 55
+     */
+    sources: z.array(sourceRefSchema).min(1),
+    ...validityShape,
 })
 /** One term of the Judicial Code: its length, and whether art. 55 and art. 50 extend it */
 export type ProceduralTerm = z.infer<typeof proceduralTermSchema>
@@ -69,6 +75,9 @@ export const abroadExtensionSchema = z.strictObject({
     residence: bilingualSchema,
     /** The days added to the term */
     days: z.int().min(1),
+    /** Part I of the Judicial Code on Justel, which holds art. 55 */
+    sources: z.array(sourceRefSchema).min(1),
+    ...validityShape,
 })
 /** One case of art. 55: where the party lives, and the days its terms are extended by */
 export type AbroadExtension = z.infer<typeof abroadExtensionSchema>

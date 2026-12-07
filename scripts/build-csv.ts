@@ -303,12 +303,14 @@ export const tables: Record<string, Row[]> = {
         unit: t.length.unit,
         extended_abroad: t.extendedAbroad,
         extended_over_judicial_holidays: t.extendedOverJudicialHolidays,
+        ...validity(t),
     })),
     'procedural-term-abroad-extensions': proceduralTerms.abroadExtensions.map((e) => ({
         id: e.id,
         residence_nl: e.residence.nl,
         residence_fr: e.residence.fr,
         days: e.days,
+        ...validity(e),
     })),
 }
 
