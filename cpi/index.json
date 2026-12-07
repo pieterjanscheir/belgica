@@ -4,11 +4,11 @@
         {
             "url": "https://bestat.statbel.fgov.be/bestat/api/views/59ce062b-c1d4-4347-bac5-d17440571068/result/JSON",
             "status": 200,
-            "contentType": "",
+            "contentType": "application/json;charset=UTF-8",
             "file": "bestat.statbel.fgov.be/bestat/api/views/59ce062b-c1d4-4347-bac5-d17440571068/result/JSON",
-            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "retrieved": "2026-12-06",
-            "checked": "2026-12-06"
+            "sha256": "41280ed5afe01261d56de4a97294e90cd6bff38aab7a01ed9e2a491b0fa07252",
+            "retrieved": "2026-12-07",
+            "checked": "2026-12-07"
         }
     ]
 }
