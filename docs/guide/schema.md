@@ -22,6 +22,7 @@ disagree.
 | `data/postal-codes.json`              | [`postal-codes.schema.json`](/schema/postal-codes.schema.json){target="_self"}                           |
 | `data/interest-rates.json`            | [`interest-rates.schema.json`](/schema/interest-rates.schema.json){target="_self"}                       |
 | `data/public-holidays.json`           | [`public-holidays.schema.json`](/schema/public-holidays.schema.json){target="_self"}                     |
+| `data/procedural-terms.json`          | [`procedural-terms.schema.json`](/schema/procedural-terms.schema.json){target="_self"}                   |
 
 Each schema's `$id` is its URL on this site, e.g.
 `https://pieterjanscheir.github.io/belgica/schema/courts.schema.json`. They're also in the

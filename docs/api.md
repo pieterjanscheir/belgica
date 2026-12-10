@@ -50,6 +50,7 @@ also has its own entry point, so an app loads only what it uses.
 | `belgica/interest-rates`            | Interest rates                                                                  |
 | `belgica/procedural-indemnities`    | [Procedural indemnity](#procedural-indemnity), only here: not in the root       |
 | `belgica/calendar`                  | Public and judicial holidays                                                    |
+| `belgica/procedural-terms`          | [Procedural terms](#procedural-terms)                                           |
 | `belgica/canton-boundaries`         | The cantons' geometry, and `findCantonsAt`                                      |
 | `belgica/arrondissement-boundaries` | The arrondissements' geometry, and `findArrondissementsAt`                      |
 | `belgica/court-locations`           | The justices of the peace as points on a map                                    |
@@ -819,6 +820,23 @@ nextWorkingDay('2026-04-03') // '2026-04-03': a Friday
 nextWorkingDay('2026-04-04') // '2026-04-07': Saturday, Sunday, then Easter Monday
 ```
 
+### `previousWorkingDay` {#previousworkingday}
+
+```ts
+function previousWorkingDay(date: Date | string): string
+```
+
+The last working day on or before a day: the day itself when it's a working day, otherwise the
+last working day before it. No writ may be served on a Saturday, a Sunday or a legal public
+holiday without a judge's leave (art. 47, 2° Ger.W. / C. jud.), so this is the last day, up to
+and including the given one, a bailiff can serve on without that leave. Throws a `RangeError`
+when the answer would fall before 1975.
+
+```ts
+previousWorkingDay('2026-04-07') // '2026-04-07': a Tuesday
+previousWorkingDay('2026-04-06') // '2026-04-03': Easter Monday, then Sunday and Saturday
+```
+
 ### `isJudicialHoliday` {#isjudicialholiday}
 
 ```ts
@@ -844,6 +862,72 @@ isn't an integer from 1975 to 9999.
 
 ```ts
 getEasterSunday(2026) // '2026-04-05'
+```
+
+## Procedural terms
+
+From `belgica/procedural-terms` and the root. See [procedural terms](/data/procedural-terms) for
+the articles and for what the data leaves to you.
+
+### `getProceduralTerm` {#getproceduralterm}
+
+```ts
+function getProceduralTerm(id: ProceduralTermId): ProceduralTerm
+function getProceduralTerm(id: string, options?: OnDay): ProceduralTerm | undefined
+
+interface ProceduralTerm {
+    id: ProceduralTermId // 'summons', 'appeal', …
+    type: 'appearance' | 'remedy'
+    name: Bilingual
+    article: string // 'art. 707'
+    length: { amount: number; unit: 'days' | 'months' }
+    extendedAbroad: boolean
+    extendedOverJudicialHolidays: boolean
+    sources: SourceRef[]
+    validFrom?: string
+    validTo?: string
+}
+```
+
+A term of the Judicial Code by its id: `summons`, `summons-summary-proceedings`,
+`appearance-on-appeal`, `opposition`, `appeal` or `cassation`. The length is the one the article
+gives, not a last day. With `{ on }`, the term as on that day; today by default. `undefined` for
+an unknown id. The data covers the law from 9 June 2018 (`proceduralTermsCoverage`): an earlier
+day throws a `RangeError`.
+
+```ts
+getProceduralTerm('summons').length // { amount: 8, unit: 'days' }
+getProceduralTerm('cassation').length // { amount: 3, unit: 'months' }
+getProceduralTerm('opposition').extendedOverJudicialHolidays // true
+getProceduralTerm('appeal', { on: '2020-03-02' })?.length // { amount: 1, unit: 'months' }
+getProceduralTerm('appeal', { on: '2018-06-08' }) // RangeError: before the coverage
+```
+
+### `getAbroadExtension` {#getabroadextension}
+
+```ts
+function getAbroadExtension(id: AbroadExtensionId): AbroadExtension
+function getAbroadExtension(id: string, options?: OnDay): AbroadExtension | undefined
+
+interface AbroadExtension {
+    id: AbroadExtensionId
+    residence: Bilingual // in the words of art. 55
+    days: number
+    sources: SourceRef[]
+    validFrom?: string
+    validTo?: string
+}
+```
+
+One case of art. 55 by its id: `neighbouring-country-or-united-kingdom` (15 days),
+`other-european-country` (30) or `other-continent` (80). The days a term is extended by for a
+party without domicile, residence or elected domicile in Belgium, when the term's
+`extendedAbroad` is `true`. The data has no list of countries per case: the article names the
+United Kingdom and, for the rest, no countries. `{ on }` and the coverage work as in
+`getProceduralTerm`. `undefined` for an unknown id.
+
+```ts
+getAbroadExtension('other-continent').days // 80
 ```
 
 ## Maps and geometry
@@ -1045,8 +1129,9 @@ interface Coverage {
 | `arrondissementBoundariesCoverage` | `'2026-10-21'` | `belgica/arrondissement-boundaries`     |
 | `courtLocationsCoverage`           | `'2026-10-21'` | `belgica/court-locations`               |
 | `policeZonesCoverage`              | `'2026-11-02'` | `belgica/police-zones`                  |
+| `proceduralTermsCoverage`          | `'2018-06-09'` | `belgica/procedural-terms`              |
 
-Each is a `Coverage`, `{ from }`. The first five are also in the root. A lookup for a day before
+Each is a `Coverage`, `{ from }`. The first five and `proceduralTermsCoverage` are also in the root. A lookup for a day before
 `from` throws a `RangeError`.
 
 ### `appliesOn` {#applieson}
@@ -1119,6 +1204,7 @@ The full datasets, typed. Each array holds every version of every record; filter
 | `interestRates`            | `Readonly<Record<InterestType, InterestRateSeries>>` | `belgica/interest-rates`                 |
 | `publicHolidays`           | `Readonly<PublicHolidays>`                           | `belgica/calendar`                       |
 | `proceduralIndemnities`    | `Readonly<ProceduralIndemnities>`                    | `belgica/procedural-indemnities` only    |
+| `proceduralTerms`          | `Readonly<ProceduralTerms>`                          | `belgica/procedural-terms`               |
 | `cantonBoundaries`         | `readonly CantonBoundary[]`                          | `belgica/canton-boundaries` only         |
 | `arrondissementBoundaries` | `readonly ArrondissementBoundary[]`                  | `belgica/arrondissement-boundaries` only |
 | `courtLocations`           | `readonly CourtLocation[]`                           | `belgica/court-locations` only           |
@@ -1146,6 +1232,7 @@ geometry and loader types from the root too. Record types are inferred from the
 | `Prison`, `HouseOfJustice`                                                                                                                                                                                                     | [Prisons](/data/prisons), [houses of justice](/data/houses-of-justice)                   |
 | `InterestType`, `InterestRatePeriod`, `InterestRateSeries`, `InterestRateResult`                                                                                                                                               | [Interest rates](/data/interest-rates#shape)                                             |
 | `PublicHoliday`, `PublicHolidays`, `PublicHolidayDefinition`, `PublicHolidayReplacement`, `PublicHolidayRule`                                                                                                                  | [Public holidays](/data/public-holidays#shape)                                           |
+| `ProceduralTerm`, `ProceduralTermId`, `ProceduralTermLength`, `ProceduralTerms`, `AbroadExtension`, `AbroadExtensionId`                                                                                                        | [Procedural terms](/data/procedural-terms#shape)                                         |
 | `CantonBoundary`, `ArrondissementBoundary`, `CourtLocation`, `MultiPolygon`, `Point`, `Position`                                                                                                                               | [Canton boundaries](/data/canton-boundaries#fields), [locations](/data/courts#locations) |
 
 ## Deprecated

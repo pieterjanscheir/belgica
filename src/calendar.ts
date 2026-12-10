@@ -133,6 +133,26 @@ export function nextWorkingDay(date: Date | string): string {
 }
 
 /**
+ * The last working day on or before a day: the day itself when it's a working day, otherwise
+ * the last working day before it. No writ may be served on a Saturday, a Sunday or a legal
+ * public holiday without a judge's leave (art. 47, 2° Ger.W. / C. jud.), so this is the last
+ * day, up to and including the given one, a bailiff can serve on without that leave.
+ *
+ * ```ts
+ * previousWorkingDay('2026-04-07') // '2026-04-07', a Tuesday
+ * previousWorkingDay('2026-04-06') // '2026-04-03': Easter Monday, then Sunday and Saturday
+ * ```
+ *
+ * Throws a `RangeError` like `isWorkingDay`, also when the answer would fall before 1975:
+ * 1 January 1975 is a holiday, and the day before it is not on file.
+ */
+export function previousWorkingDay(date: Date | string): string {
+    let day = toDay(date)
+    while (!isWorkingDay(day)) day = addDays(day, -1)
+    return day
+}
+
+/**
  * Whether a day falls in the judicial holidays, 1 July to 31 August (art. 334 Ger.W. / C. jud.).
  *
  * The holidays don't stop a deadline running. Only an appeal or opposition deadline that starts

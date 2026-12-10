@@ -32,6 +32,7 @@ import type {
     Validity,
 } from '../src/index.ts'
 import type { ProceduralIndemnities } from '../src/procedural-indemnities.ts'
+import type { ProceduralTerms } from '../src/procedural-terms.ts'
 
 const read = (file: string): unknown => JSON.parse(readFileSync(`data/${file}.json`, 'utf8'))
 const judicialAreas = read('judicial-areas') as JudicialArea[]
@@ -50,6 +51,7 @@ const postalCodes = read('postal-codes') as PostalCode[]
 const interestRates = read('interest-rates') as Record<InterestType, InterestRateSeries>
 const publicHolidays = read('public-holidays') as PublicHolidays
 const proceduralIndemnities = read('procedural-indemnities') as ProceduralIndemnities
+const proceduralTerms = read('procedural-terms') as ProceduralTerms
 
 type Cell = string | number | boolean | undefined
 type Row = Record<string, Cell>
@@ -290,6 +292,25 @@ export const tables: Record<string, Row[]> = {
         multiplier: i.method === 'steps' ? i.multiplier : undefined,
         index: i.method === 'formula' ? i.index : undefined,
         start_index: proceduralIndemnities.startIndex,
+    })),
+    'procedural-terms': proceduralTerms.terms.map((t) => ({
+        id: t.id,
+        type: t.type,
+        name_nl: t.name.nl,
+        name_fr: t.name.fr,
+        article: t.article,
+        amount: t.length.amount,
+        unit: t.length.unit,
+        extended_abroad: t.extendedAbroad,
+        extended_over_judicial_holidays: t.extendedOverJudicialHolidays,
+        ...validity(t),
+    })),
+    'procedural-term-abroad-extensions': proceduralTerms.abroadExtensions.map((e) => ({
+        id: e.id,
+        residence_nl: e.residence.nl,
+        residence_fr: e.residence.fr,
+        days: e.days,
+        ...validity(e),
     })),
 }
 

@@ -1,7 +1,7 @@
 # Public holidays
 
 File: `data/public-holidays.json`. Source: the law of 4 January 1974 on public holidays and its
-royal decree of 18 April 1974, art. 1; the Judicial Code, art. 50, 53 and 334.
+royal decree of 18 April 1974, art. 1; the Judicial Code, art. 47, 50, 53 and 334.
 
 ## Why it's useful
 
@@ -11,8 +11,13 @@ a Sunday or a legal public holiday, that day moves to the next working day (art.
 the ten holidays move with Easter, so a hard-coded list goes wrong the next year.
 `nextWorkingDay` applies the art. 53 rule; `getPublicHolidays` gives the holidays of any year.
 
+Service depends on it too: no writ may be served on a Saturday, a Sunday or a legal public
+holiday without a judge's leave (art. 47, 2°). `previousWorkingDay` gives the last day, up to a
+given day, on which that leave isn't needed.
+
 This is the building blocks, not a deadline calculator: when a deadline starts, how long it runs
-and whether it's extended depend on the procedure.
+and whether it's extended depend on the procedure. The lengths the Judicial Code sets are in
+[procedural terms](./procedural-terms).
 
 ## Source and updates
 
@@ -84,11 +89,17 @@ when the day has legal consequences.
 ## Use it
 
 ```ts
-import { getPublicHolidays, isJudicialHoliday, nextWorkingDay } from 'belgica/calendar'
+import {
+    getPublicHolidays,
+    isJudicialHoliday,
+    nextWorkingDay,
+    previousWorkingDay,
+} from 'belgica/calendar'
 
 getPublicHolidays(2026).map((h) => h.day) // ['2026-01-01', '2026-04-06', …, '2026-12-25']
 nextWorkingDay('2026-04-04') // '2026-04-07': Saturday, Sunday, then Easter Monday
 nextWorkingDay('2026-04-03') // '2026-04-03': already a working day
+previousWorkingDay('2026-04-06') // '2026-04-03': Easter Monday, back past the weekend
 isJudicialHoliday('2026-08-14') // true
 ```
 

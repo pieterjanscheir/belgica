@@ -79,6 +79,25 @@ describe('tables', () => {
         })
     })
 
+    it('has the procedural terms and the extensions of art. 55', () => {
+        expect(tables['procedural-terms']).toContainEqual(
+            expect.objectContaining({
+                id: 'appeal',
+                type: 'remedy',
+                name_nl: 'termijn om hoger beroep aan te tekenen',
+                name_fr: 'délai pour interjeter appel',
+                article: 'art. 1051',
+                amount: 1,
+                unit: 'months',
+                extended_abroad: true,
+                extended_over_judicial_holidays: true,
+            }),
+        )
+        expect(tables['procedural-term-abroad-extensions']?.map((r) => r['days'])).toEqual([
+            15, 30, 80,
+        ])
+    })
+
     it('has the years a holiday was moved, next to the rules', () => {
         expect(tables['public-holidays']).toHaveLength(10)
         expect(tables['public-holiday-replacements']).toContainEqual(

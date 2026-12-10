@@ -452,3 +452,57 @@ class ProceduralIndemnities(TypedDict):
     startIndex: float
     tariffs: list[ProceduralIndemnityTariff]
     indexations: list[ProceduralIndemnityStepsIndexation | ProceduralIndemnityFormulaIndexation]
+
+
+ProceduralTermId: TypeAlias = Literal[
+    'summons',
+    'summons-summary-proceedings',
+    'appearance-on-appeal',
+    'opposition',
+    'appeal',
+    'cassation',
+]
+
+
+class ProceduralTermLength(TypedDict):
+    """How long a term runs: a number of days, or of months (counted as art. 54 says)"""
+
+    amount: int
+    unit: Literal['days', 'months']
+
+
+class ProceduralTerm(Validity):
+    """One term of the Judicial Code: its length, and whether art. 55 and art. 50 extend it"""
+
+    id: ProceduralTermId
+    type: Literal['appearance', 'remedy']
+    """'appearance': between the service of the writ and the hearing; 'remedy': to bring it"""
+    name: Bilingual
+    article: str
+    length: ProceduralTermLength
+    extendedAbroad: bool
+    extendedOverJudicialHolidays: bool
+    sources: list[SourceRef]
+
+
+AbroadExtensionId: TypeAlias = Literal[
+    'neighbouring-country-or-united-kingdom',
+    'other-european-country',
+    'other-continent',
+]
+
+
+class AbroadExtension(Validity):
+    """One case of art. 55: where the party lives, and the days its terms are extended by"""
+
+    id: AbroadExtensionId
+    residence: Bilingual
+    days: int
+    sources: list[SourceRef]
+
+
+class ProceduralTerms(TypedDict):
+    description: str
+    legalBasis: str
+    terms: list[ProceduralTerm]
+    abroadExtensions: list[AbroadExtension]

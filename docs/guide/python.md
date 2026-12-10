@@ -120,7 +120,8 @@ starts, and a guess would look like an answer. The coverage is in `TERRITORY_COV
 The calendar functions (`getPublicHolidays`, `nextWorkingDay`, `isJudicialHoliday`, …) and the
 loaders of `belgica/courts/load`, which exist for browser bundles, have no Python version.
 The package does include `public-holidays.json`, the rules the calendar functions read, and
-`belgica.types` types it.
+`procedural-terms.json`, the [procedural terms](/data/procedural-terms); `belgica.types` types
+both.
 
 See [design decisions](./design) for why the functions work this way, and the
 [API reference](../api) for what each one does: the Python functions do the same.

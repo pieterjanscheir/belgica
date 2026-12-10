@@ -40,6 +40,7 @@ export interface Strings {
         usingTheData?: string
         project?: string
         courtFinder?: string
+        proceduralTerms?: string
     }
     editLink: string
     lastUpdated: string

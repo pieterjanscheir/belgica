@@ -23,6 +23,7 @@ the date it was last checked against them.
 | [Interest rates](./interest-rates)                                         | 2 series  | Calculating late-payment interest on a claim                                        |
 | [Public holidays](./public-holidays)                                       | 10 rules  | Moving the last day of a deadline to the next working day (art. 53 Ger.W.)          |
 | [Procedural indemnity](./procedural-indemnities)                           | 4 tariffs | The minimum, base and maximum indemnity for a claim on the day of the judgment      |
+| [Procedural terms](./procedural-terms)                                     | 6 terms   | How long before the hearing a summons is served, and how long to appeal             |
 
 ## How the datasets fit together
 

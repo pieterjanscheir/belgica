@@ -6,7 +6,8 @@ import { cantons, getCantonsForMunicipality } from 'belgica/territory'
 import { formatCourtName, getJusticeOfThePeace } from 'belgica/courts'
 import { getInterestRate } from 'belgica/interest-rates'
 import { getProceduralIndemnity } from 'belgica/procedural-indemnities'
-import { getPublicHolidays, nextWorkingDay } from 'belgica/calendar'
+import { getPublicHolidays, nextWorkingDay, previousWorkingDay } from 'belgica/calendar'
+import { getProceduralTerm } from 'belgica/procedural-terms'
 import { getPrison } from 'belgica/prisons'
 import { getHouseOfJustice } from 'belgica/houses-of-justice'
 import { getMunicipalitiesForPostalCode } from 'belgica/postal-codes'
@@ -36,6 +37,8 @@ assert.deepEqual(
 )
 assert.equal(getInterestRate('2024-06-15', 'legal').rate, 5.75)
 assert.equal(nextWorkingDay('2026-04-04'), '2026-04-07')
+assert.equal(previousWorkingDay('2026-04-06'), '2026-04-03')
+assert.equal(getProceduralTerm('summons').length.amount, 8)
 assert.equal(getPublicHolidays(2026).length, 10)
 assert.equal(getPrison('gevangenis-gent').address.postalCode, '9000')
 assert.equal(getHouseOfJustice('justitiehuis-gent').ovo, 'OVO001917')
