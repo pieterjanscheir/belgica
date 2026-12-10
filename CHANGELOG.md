@@ -12,6 +12,10 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
 - **Houses of justice**: Justitiehuis Veurne has its OVO number again. Its record in the
   Flemish page's data carries a note on its opening hours of over 200 characters, longer than
   the parser allowed for one field, so it was the one Flemish house left without a number.
+- **Sources**: etaamb no longer fails the Sources run when it can't be reached. Since 10 December
+  2026 GitHub's runners get no connection to it; its last snapshots are now kept with a warning,
+  as for the NGI's boundaries. A request that fails on the network now says why (a timeout, a
+  reset), where the log only said "fetch failed".
 
 ## [0.11.1] - 2026-11-22
 

@@ -2,7 +2,7 @@
  * The official sources and how to walk them. Each source fetches its pages through `get`,
  * which stores every response; the parsers in scripts/parse read the snapshots back.
  */
-import { DisallowedError, type Response } from './http.ts'
+import { DisallowedError, type Response, UnreachableError } from './http.ts'
 
 export type Get = (url: string) => Promise<Response>
 
@@ -322,61 +322,73 @@ const etaamb: Source = {
         'etaamb.openjustice.be (a copy of the Belgian Official Journal): the laws of the last 60 days, to notice one that changes the annex to the Judicial Code',
     hosts: ['etaamb.openjustice.be'],
     async fetch(get, keep, last) {
-        const today = new Date().toISOString().slice(0, 10)
-        const from = new Date(Date.now() - ANNEX_WINDOW_DAYS * 86_400_000)
-            .toISOString()
-            .slice(0, 10)
-        // etaamb answers 200 for a month or a day it has nothing for, so a list that comes back
-        // empty looks like a quiet journal, and the laws it stopped listing would be retired
-        // without a word. Each list is held to what the journal does: it fails the walk, which
-        // leaves the snapshots as they were and says the copy can't be read.
-        const days = new Set<string>()
-        for (const month of months(from, today)) {
-            const res = await get(`${ETAAMB}/nl/pub/${month}.html`)
-            const own = links(html(res), res.url).filter((url) =>
-                etaambDay(url)?.startsWith(month.replace('/', '-')),
-            )
-            if (res.status === 200 && own.length === 0) {
-                // A month that's over had publications
-                if (month !== months(today, today)[0])
-                    throw new Error(`etaamb lists no days for ${month}`)
-                // The running one may not have any yet, unless its days were read before
-                const reason = `etaamb lists no days for ${month} yet`
-                if (keep(`${ETAAMB}/nl/pub/${month}/`, reason) > 0)
-                    throw new Error(`etaamb lists no days for ${month}, and listed some before`)
-            }
-            for (const url of own) {
-                const day = etaambDay(url)
-                if (day !== undefined && day >= from && day <= today) days.add(url)
-            }
+        try {
+            await walkEtaamb(get, keep, last)
+        } catch (error) {
+            // Since December 2026 GitHub's runners can't connect to etaamb, and it has published
+            // nothing since 23 November. It only says when to look at the annex, so a copy that
+            // can't be reached keeps its last snapshots, with a warning, rather than fail every
+            // run. A copy that answers but can't be read, or nothing to keep, still fails.
+            if (!(error instanceof UnreachableError)) throw error
+            if (keep(`${ETAAMB}/`, error.message) === 0) throw error
         }
-        const laws = new Set<string>()
-        const empty: string[] = []
-        for (const day of [...days].sort()) {
-            const res = await get(day)
-            const texts = dayList(html(res), day)
-            // The month's page only links the days the journal published something, so an empty
-            // day is a gap in etaamb's copy (15 September 2026 is one). One gap keeps that day's
-            // last snapshot with a warning, and the laws it listed are still read from it, or the
-            // walk would prune them; most days empty means the lists can't be read.
-            let listed = texts
-            if (res.status === 200 && texts.length === 0) {
-                empty.push(day)
-                keep(day, `etaamb lists no texts for ${etaambDay(day) ?? day}`)
-                const before = last?.(day)
-                listed = before ? dayList(before.toString('utf8'), day) : []
-            }
-            for (const url of listed) if (isEtaambLaw(url)) laws.add(url)
-        }
-        if (empty.length > 0 && empty.length * 2 > days.size)
-            throw new Error(
-                `etaamb lists no texts for ${empty.length} of ${days.size} days since ${from}`,
-            )
-        // The journal publishes laws every week: none in the whole window means the lists
-        // can't be read any more
-        if (laws.size === 0) throw new Error(`etaamb lists no laws since ${from}`)
-        for (const law of [...laws].sort()) await get(law)
     },
+}
+
+/** Walks etaamb's lists of the last ANNEX_WINDOW_DAYS days, and the laws they list */
+async function walkEtaamb(get: Get, keep: Keep, last?: Last): Promise<void> {
+    const today = new Date().toISOString().slice(0, 10)
+    const from = new Date(Date.now() - ANNEX_WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10)
+    // etaamb answers 200 for a month or a day it has nothing for, so a list that comes back
+    // empty looks like a quiet journal, and the laws it stopped listing would be retired
+    // without a word. Each list is held to what the journal does: it fails the walk, which
+    // leaves the snapshots as they were and says the copy can't be read.
+    const days = new Set<string>()
+    for (const month of months(from, today)) {
+        const res = await get(`${ETAAMB}/nl/pub/${month}.html`)
+        const own = links(html(res), res.url).filter((url) =>
+            etaambDay(url)?.startsWith(month.replace('/', '-')),
+        )
+        if (res.status === 200 && own.length === 0) {
+            // A month that's over had publications
+            if (month !== months(today, today)[0])
+                throw new Error(`etaamb lists no days for ${month}`)
+            // The running one may not have any yet, unless its days were read before
+            const reason = `etaamb lists no days for ${month} yet`
+            if (keep(`${ETAAMB}/nl/pub/${month}/`, reason) > 0)
+                throw new Error(`etaamb lists no days for ${month}, and listed some before`)
+        }
+        for (const url of own) {
+            const day = etaambDay(url)
+            if (day !== undefined && day >= from && day <= today) days.add(url)
+        }
+    }
+    const laws = new Set<string>()
+    const empty: string[] = []
+    for (const day of [...days].sort()) {
+        const res = await get(day)
+        const texts = dayList(html(res), day)
+        // The month's page only links the days the journal published something, so an empty
+        // day is a gap in etaamb's copy (15 September 2026 is one). One gap keeps that day's
+        // last snapshot with a warning, and the laws it listed are still read from it, or the
+        // walk would prune them; most days empty means the lists can't be read.
+        let listed = texts
+        if (res.status === 200 && texts.length === 0) {
+            empty.push(day)
+            keep(day, `etaamb lists no texts for ${etaambDay(day) ?? day}`)
+            const before = last?.(day)
+            listed = before ? dayList(before.toString('utf8'), day) : []
+        }
+        for (const url of listed) if (isEtaambLaw(url)) laws.add(url)
+    }
+    if (empty.length > 0 && empty.length * 2 > days.size)
+        throw new Error(
+            `etaamb lists no texts for ${empty.length} of ${days.size} days since ${from}`,
+        )
+    // The journal publishes laws every week: none in the whole window means the lists
+    // can't be read any more
+    if (laws.size === 0) throw new Error(`etaamb lists no laws since ${from}`)
+    for (const law of [...laws].sort()) await get(law)
 }
 
 export const sources: Source[] = [
