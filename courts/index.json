@@ -3138,7 +3138,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-de-liege-division-dinant.html",
-            "sha256": "9e9bd3c6f1fb2d51e7776e78f6917c7efa5152c62349299508172a26033d8a85",
+            "sha256": "c500f2548dfb675f597bbbce0d02f7c627f75d75b7e1a6163377b3e26970ac2b",
             "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
@@ -3417,7 +3417,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-tournai/contact.html",
-            "sha256": "e6f6b52b2187adf0dcf53a1bdeb76c4c1cb3665b3bf4e264e3044b5051a7bc65",
+            "sha256": "52ce8dca713e0d525852324da78aad50c224039ee4ee7be8062ea582fca094f0",
             "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
@@ -4479,7 +4479,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/ondernemingsrechtbank-leuven.html",
-            "sha256": "377a3c37534984ee2c8cb67acf4cabbe07478a2f106b50d9dfe89190d4bf4d06",
+            "sha256": "4bb56fbfbf5be470b1983404830eeef7fd508be9f9ac3ce4a640902f8513a7c6",
             "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
@@ -4965,7 +4965,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen-afdeling-antwerpen/contact.html",
-            "sha256": "2fd781091f4e18e378755078d283486cec90d2dd6b44d9fcf27ca23a30e33e4e",
+            "sha256": "c77fcbb0a5ed90c905f399d926abce2a79f1e404a9796e26882ea3469c24be56",
             "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
@@ -4983,7 +4983,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen-afdeling-mechelen/contact.html",
-            "sha256": "9398b0144aa99ffba13edfbd9fc024ad22a2f30add6b5184c90f31099362bf6f",
+            "sha256": "3cba338e030917d33f9a03ff90b34f77112231a4b1c938da22c19322e846bd4c",
             "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
@@ -5100,8 +5100,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-oost-vlaanderen-afdeling-dendermonde.html",
-            "sha256": "d1bdcef6d2378fa6796eb134fe76944d4a330d4264424aa6f136916e83a0fc01",
-            "retrieved": "2026-12-09",
+            "sha256": "adc1424c160fe923aa4c25853e845187eaaf9f461376111b5a277d05f6312102",
+            "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
         {
@@ -5127,7 +5127,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-oost-vlaanderen-afdeling-gent/contact.html",
-            "sha256": "a39774aa2cfbdfb7c85e63e620fed1a3076e9b0631c66de7e8123bfb07df47c5",
+            "sha256": "091c785d85e0c65262993b61b66ec50dc8f0bcb5691dc96f7c6ad8f01cf81833",
             "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
@@ -5217,7 +5217,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-kortrijk/contact.html",
-            "sha256": "cb674133abcdbaec9ea2c74a88a4d77e1f32fa6cd428e5dbc1c2263eda0feeb6",
+            "sha256": "5005372bfb7161355038d411578c33e32b6ae5820daa757112c177a86cabeaa6",
             "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
@@ -5235,7 +5235,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-veurne/contact.html",
-            "sha256": "bb307cdc60147cbb6a6507459f0a0f5dedc7527ff9500e5897ce7dda40b4da32",
+            "sha256": "59bff20d0b262465caa34298b30202a6aafc1c9b956e2cdb1f0ee663491bbc46",
             "retrieved": "2026-12-10",
             "checked": "2026-12-10"
         },
