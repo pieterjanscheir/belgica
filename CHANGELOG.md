@@ -33,6 +33,11 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
   leave (art. 47, 2° of the Judicial Code), so it is the last day, up to a given day, a bailiff
   can serve on without that leave. `previousWorkingDay('2026-04-06')`, Easter Monday, gives
   `'2026-04-03'`.
+### Fixed
+
+- **Houses of justice**: Justitiehuis Veurne has its OVO number again. Its record in the
+  Flemish page's data carries a note on its opening hours of over 200 characters, longer than
+  the parser allowed for one field, so it was the one Flemish house left without a number.
 
 ## [0.11.1] - 2026-11-22
 
