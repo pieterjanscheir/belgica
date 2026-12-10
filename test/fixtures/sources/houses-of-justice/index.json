@@ -6,9 +6,9 @@
             "status": 200,
             "contentType": "text/html;charset=UTF-8",
             "file": "www.vlaanderen.be/agentschap-justitie-en-handhaving/justitie/justitiehuizen.html",
-            "sha256": "39bfc53fe79f337eb8e8611e76507c84cb5d36edd87efe336731859bbb6c5891",
-            "retrieved": "2026-10-20",
-            "checked": "2026-10-20"
+            "sha256": "b48942c3e89f7d042527da0ac595b6ca910105a3cdfb9ccc8ace0305e30f254c",
+            "retrieved": "2026-12-10",
+            "checked": "2026-12-10"
         },
         {
             "url": "https://www.maisonsdejustice.be/menu-de-droite/trouverunemj/maison-justice-arlon/",

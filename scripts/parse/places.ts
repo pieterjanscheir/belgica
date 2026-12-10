@@ -128,6 +128,27 @@ export function buildPrisons(root: string): { prisons: Prison[]; problems: strin
 
 const FLEMISH =
     'https://www.vlaanderen.be/agentschap-justitie-en-handhaving/justitie/justitiehuizen'
+
+/** The last path segment of an organisation page: '/organisaties/…/justitiehuis-gent' → 'justitiehuis-gent' */
+const orgSlug = (href: string) => /\/organisaties\/(?:[^/"]+\/)*([^/"?#]+)\/?$/.exec(href)?.[1]
+
+/**
+ * The OVO numbers in the page's embedded data, by organisation page. Since December 2026 the
+ * Flemish page no longer links a house to `/Organisation/OVO…`; its data lists each house as
+ * the OVO number, its phone, e-mail and address, then its organisation page.
+ */
+export function embeddedOvoNumbers(page: string): Map<string, string> {
+    const numbers = new Map<string, string>()
+    const unescaped = page.replace(/\\u002F/gi, '/')
+    // A field between the number and the page is never another OVO number: a record without one
+    // of its fields must not take the number of the record before it
+    const record = /"(OVO\d{6})"((?:,"(?!OVO\d{6}")[^"]{0,200}"){0,4}),"(\/organisaties\/[^"]+)"/g
+    for (const [, ovo, , href] of unescaped.matchAll(record)) {
+        const slug = href ? orgSlug(href) : undefined
+        if (ovo && slug && !numbers.has(slug)) numbers.set(slug, ovo)
+    }
+    return numbers
+}
 const FRENCH = 'https://www.maisonsdejustice.be/menu-de-droite/trouverunemj/'
 
 export function buildHousesOfJustice(root: string): {
@@ -140,6 +161,7 @@ export function buildHousesOfJustice(root: string): {
 
     const flemish = snapshots.text(FLEMISH)
     if (!flemish) throw new Error('No snapshot of the Flemish houses of justice')
+    const embedded = embeddedOvoNumbers(flemish)
     for (const block of parse(flemish).querySelectorAll(
         '[itemtype="http://schema.org/GovernmentBuilding"]',
     )) {
@@ -157,11 +179,18 @@ export function buildHousesOfJustice(root: string): {
             props.get('Telefoon')?.querySelector('a')?.getAttribute('href')?.replace('tel:', '') ??
                 '',
         )
-        const ovo = /\/Organisation\/(OVO\d+)/.exec(block.innerHTML)?.[1]
+        const slug = block
+            .querySelectorAll('a')
+            .map((a) => orgSlug(a.getAttribute('href') ?? ''))
+            .find(Boolean)
+        const ovo =
+            /\/Organisation\/(OVO\d+)/.exec(block.innerHTML)?.[1] ??
+            (slug ? embedded.get(slug) : undefined)
         if (!name || !address) {
             problems.push(`${FLEMISH}: no name or address for "${name}"`)
             continue
         }
+        if (!ovo) problems.push(`${FLEMISH}: ${name}: no OVO number`)
         houses.push({
             id: nameId(name),
             community: 'flemish',

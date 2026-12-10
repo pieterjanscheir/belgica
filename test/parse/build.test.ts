@@ -2,7 +2,11 @@
 import { describe, expect, it } from 'vitest'
 
 import { buildCourts, parseTitle, placeAndNumber } from '../../scripts/parse/courts.ts'
-import { buildHousesOfJustice, buildPrisons } from '../../scripts/parse/places.ts'
+import {
+    buildHousesOfJustice,
+    buildPrisons,
+    embeddedOvoNumbers,
+} from '../../scripts/parse/places.ts'
 
 const root = 'test/fixtures/sources'
 
@@ -245,6 +249,12 @@ describe('buildHousesOfJustice', () => {
         })
     })
 
+    it('reads every Flemish house its OVO number from the page data', () => {
+        const flemish = houses.filter((h) => h.community === 'flemish')
+        expect(flemish).toHaveLength(14)
+        for (const h of flemish) expect(h.ovo, h.id).toMatch(/^OVO\d{6}$/)
+    })
+
     it('reads a French-speaking house and its victims service', () => {
         const namur = houses.find((h) => h.id === 'maison-justice-namur')
         expect(namur?.address).toEqual({
@@ -257,5 +267,26 @@ describe('buildHousesOfJustice', () => {
             value: 'accueildesvictimes.namur@cfwb.be',
             label: "service d'accueil des victimes",
         })
+    })
+})
+
+describe('embeddedOvoNumbers', () => {
+    const org = '\\u002Forganisaties\\u002Fafdeling-justitiehuizen\\u002F'
+
+    it('pairs each OVO number with the organisation page that ends its record', () => {
+        const page = `["OVO049152","TWIT_card","OVO001914","050 44 24 10","justitiehuis.brugge@vlaanderen.be","Komvest 45, 8000 Brugge","${org}justitiehuis-brugge","OVO001915","justitiehuis.brussel@vlaanderen.be","Hertogstraat 63, 1000 Brussel","${org}justitiehuis-brussel"]`
+        expect(Object.fromEntries(embeddedOvoNumbers(page))).toEqual({
+            'justitiehuis-brugge': 'OVO001914',
+            'justitiehuis-brussel': 'OVO001915',
+        })
+    })
+
+    it('never takes the number of the record before, when a record has fewer fields', () => {
+        const page = `["OVO049152","TWIT_card","OVO001914","justitiehuis.brugge@vlaanderen.be","Komvest 45, 8000 Brugge","${org}justitiehuis-brugge"]`
+        expect(embeddedOvoNumbers(page).get('justitiehuis-brugge')).toBe('OVO001914')
+    })
+
+    it('finds none where no organisation page follows', () => {
+        expect(embeddedOvoNumbers('"OVO001914","Wp-Prd#Organisation|OVO001915"').size).toBe(0)
     })
 })
