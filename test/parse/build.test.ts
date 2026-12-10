@@ -286,6 +286,13 @@ describe('embeddedOvoNumbers', () => {
         expect(embeddedOvoNumbers(page).get('justitiehuis-brugge')).toBe('OVO001914')
     })
 
+    it('reads a record with a long note on its opening hours', () => {
+        const note =
+            '\\u003Cp\\u003EHet justitiehuis is telefonisch bereikbaar tussen 9 en 12u30 en tussen 13u30 tot 16u30. De justitiehuizen zijn beperkt toegankelijk voor bezoekers en enkel op gerichte afspraak.\\u003C\\u002Fp\\u003E'
+        const page = `["OVO001926","058 33 23 50","justitiehuis.veurne@vlaanderen.be","Ieperse Steenweg 87, 8630 Veurne","${note}","${org}justitiehuis-veurne"]`
+        expect(embeddedOvoNumbers(page).get('justitiehuis-veurne')).toBe('OVO001926')
+    })
+
     it('finds none where no organisation page follows', () => {
         expect(embeddedOvoNumbers('"OVO001914","Wp-Prd#Organisation|OVO001915"').size).toBe(0)
     })

@@ -135,14 +135,16 @@ const orgSlug = (href: string) => /\/organisaties\/(?:[^/"]+\/)*([^/"?#]+)\/?$/.
 /**
  * The OVO numbers in the page's embedded data, by organisation page. Since December 2026 the
  * Flemish page no longer links a house to `/Organisation/OVO…`; its data lists each house as
- * the OVO number, its phone, e-mail and address, then its organisation page.
+ * the OVO number, its phone, e-mail and address, sometimes a note on its opening hours, then
+ * its organisation page.
  */
 export function embeddedOvoNumbers(page: string): Map<string, string> {
     const numbers = new Map<string, string>()
     const unescaped = page.replace(/\\u002F/gi, '/')
     // A field between the number and the page is never another OVO number: a record without one
-    // of its fields must not take the number of the record before it
-    const record = /"(OVO\d{6})"((?:,"(?!OVO\d{6}")[^"]{0,200}"){0,4}),"(\/organisaties\/[^"]+)"/g
+    // of its fields must not take the number of the record before it. A field can be long: Veurne's
+    // note on its opening hours is over 200 characters
+    const record = /"(OVO\d{6})"((?:,"(?!OVO\d{6}")[^"]{0,1000}"){0,4}),"(\/organisaties\/[^"]+)"/g
     for (const [, ovo, , href] of unescaped.matchAll(record)) {
         const slug = href ? orgSlug(href) : undefined
         if (ovo && slug && !numbers.has(slug)) numbers.set(slug, ovo)
