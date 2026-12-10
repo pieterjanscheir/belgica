@@ -3,7 +3,7 @@
  * it's read, fetched or saved, is reported and leaves the other sources to their own walks.
  */
 import type { Source } from './catalog.ts'
-import { get as httpGet } from './http.ts'
+import { describeError, get as httpGet } from './http.ts'
 import { Store } from './store.ts'
 
 /** Walks one source into its snapshots under `root`; false when a page failed or the walk broke off */
@@ -31,7 +31,7 @@ export async function walk(source: Source, root: string, get = httpGet): Promise
         )
     } catch (error) {
         // An interrupted walk keeps the previous index whole, rather than drop what it missed
-        console.error(`${source.name}: ${String(error)}; snapshots left as they were`)
+        console.error(`${source.name}: ${describeError(error)}; snapshots left as they were`)
         return false
     }
     try {
@@ -42,7 +42,7 @@ export async function walk(source: Source, root: string, get = httpGet): Promise
         // The index is written last, so it still describes the last run that was saved whole.
         // The other sources are walked side by side, and keep their own run.
         console.error(
-            `${source.name}: couldn't be saved: ${String(error)}; index and unsaved snapshots left as they were`,
+            `${source.name}: couldn't be saved: ${describeError(error)}; index and unsaved snapshots left as they were`,
         )
         return false
     }

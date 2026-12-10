@@ -3,9 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { isCourtPage, type Source, sources } from '../../scripts/sources/catalog.ts'
 import {
+    describeError,
     DisallowedError,
     HostError,
     type Response,
+    UnreachableError,
     get as httpGet,
     isPublicUrl,
     onHosts,
@@ -174,6 +176,73 @@ describe('etaamb source', () => {
             }),
         )
         await expect(etaamb?.fetch(get, keep)).rejects.toThrow(/no texts for 3 of 4 days/)
+    })
+
+    const unreachable = () =>
+        Promise.reject(new UnreachableError("etaamb.openjustice.be couldn't be reached"))
+
+    it("keeps every last snapshot when etaamb can't be reached", async () => {
+        const { keep, kept } = site({})
+        await etaamb?.fetch(unreachable, keep)
+        expect(kept).toEqual(['https://etaamb.openjustice.be/'])
+    })
+
+    it("fails when etaamb can't be reached and there is nothing to keep", async () => {
+        const { keep } = site({}, 0)
+        await expect(etaamb?.fetch(unreachable, keep)).rejects.toThrow(/couldn't be reached/)
+    })
+
+    it('fails on any other error', async () => {
+        const { keep, kept } = site({})
+        await expect(
+            etaamb?.fetch(() => Promise.reject(new Error('HTTP 418')), keep),
+        ).rejects.toThrow(/HTTP 418/)
+        expect(kept).toEqual([])
+    })
+})
+
+describe('a host that can’t be reached', () => {
+    /** What undici rejects with when a connection isn't answered */
+    const timeout = () =>
+        new TypeError('fetch failed', {
+            cause: Object.assign(new Error('Connect Timeout Error'), {
+                code: 'UND_ERR_CONNECT_TIMEOUT',
+            }),
+        })
+
+    it('names the reason fetch keeps in its cause', () => {
+        expect(describeError(timeout())).toBe(
+            'TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT: Connect Timeout Error)',
+        )
+        expect(describeError(new Error('HTTP 418'))).toBe('Error: HTTP 418')
+    })
+
+    it('fails with UnreachableError and the reason, after the retries', async () => {
+        vi.useFakeTimers()
+        const fetch = vi.fn(() => Promise.reject(timeout()))
+        vi.stubGlobal('fetch', fetch)
+        try {
+            const state = { done: false }
+            const result = httpGet('https://etaamb.openjustice.be/nl/', ['etaamb.openjustice.be'])
+                .then(
+                    () => undefined,
+                    (error: unknown) => error,
+                )
+                .finally(() => {
+                    state.done = true
+                })
+            while (!state.done) await vi.advanceTimersByTimeAsync(1000)
+            const error = await result
+            expect(error).toBeInstanceOf(UnreachableError)
+            expect(String(error)).toMatch(
+                /etaamb\.openjustice\.be couldn't be reached in 4 attempts: .*UND_ERR_CONNECT_TIMEOUT/,
+            )
+            // robots.txt is asked first, and fails the same way
+            expect(fetch).toHaveBeenCalledTimes(4)
+        } finally {
+            vi.useRealTimers()
+            vi.unstubAllGlobals()
+        }
     })
 })
 

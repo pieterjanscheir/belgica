@@ -97,6 +97,34 @@ export class HostError extends Error {}
 /** Thrown for a response that weighs more than MAX_BYTES */
 export class TooLargeError extends Error {}
 
+/**
+ * Thrown when a host can't be reached, still after the retries: no connection, a reset or a
+ * timeout. Its message names the host and the reason `fetch` keeps in its cause.
+ */
+export class UnreachableError extends Error {}
+
+/** A request that failed on the way, not with an answer: what retrying may get past */
+const isNetworkError = (error: unknown) =>
+    (error instanceof TypeError && error.message === 'fetch failed') ||
+    (error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError'))
+
+/**
+ * An error with the reasons it carries in its causes. `fetch` only says "fetch failed" and
+ * keeps the reason (a timeout, a refused or reset connection, a certificate) in `cause`, as
+ * `UND_ERR_CONNECT_TIMEOUT: Connect Timeout Error`.
+ */
+export function describeError(error: unknown): string {
+    const reasons: string[] = []
+    let cause = error instanceof Error ? error.cause : undefined
+    // A cause that isn't an Error, or a long chain, says nothing more
+    for (let depth = 0; cause instanceof Error && depth < 5; depth++) {
+        const code = (cause as { code?: unknown }).code
+        reasons.push(typeof code === 'string' ? `${code}: ${cause.message}` : cause.message)
+        cause = cause.cause
+    }
+    return reasons.length > 0 ? `${String(error)} (${reasons.join('; ')})` : String(error)
+}
+
 /** Whether a URL is on one of these hosts, over HTTPS and on its default port */
 export function onHosts(url: string, hosts: readonly string[]): boolean {
     if (!URL.canParse(url)) return false
@@ -169,7 +197,14 @@ async function request(url: string, delay: number): Promise<Fetched> {
             }
         } catch (error) {
             // Asking again wouldn't make it smaller
-            if (error instanceof TooLargeError || attempt >= RETRIES) throw error
+            if (error instanceof TooLargeError) throw error
+            if (attempt >= RETRIES) {
+                if (!isNetworkError(error)) throw error
+                throw new UnreachableError(
+                    `${new URL(url).host} couldn't be reached in ${RETRIES + 1} attempts: ${describeError(error)}`,
+                    { cause: error },
+                )
+            }
             await sleep(2 ** attempt * 5000)
         }
     }
