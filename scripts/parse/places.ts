@@ -140,7 +140,9 @@ const orgSlug = (href: string) => /\/organisaties\/(?:[^/"]+\/)*([^/"?#]+)\/?$/.
 export function embeddedOvoNumbers(page: string): Map<string, string> {
     const numbers = new Map<string, string>()
     const unescaped = page.replace(/\\u002F/gi, '/')
-    const record = /"(OVO\d{6})"((?:,"[^"]{0,200}"){0,4}),"(\/organisaties\/[^"]+)"/g
+    // A field between the number and the page is never another OVO number: a record without one
+    // of its fields must not take the number of the record before it
+    const record = /"(OVO\d{6})"((?:,"(?!OVO\d{6}")[^"]{0,200}"){0,4}),"(\/organisaties\/[^"]+)"/g
     for (const [, ovo, , href] of unescaped.matchAll(record)) {
         const slug = href ? orgSlug(href) : undefined
         if (ovo && slug && !numbers.has(slug)) numbers.set(slug, ovo)

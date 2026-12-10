@@ -281,6 +281,11 @@ describe('embeddedOvoNumbers', () => {
         })
     })
 
+    it('never takes the number of the record before, when a record has fewer fields', () => {
+        const page = `["OVO049152","TWIT_card","OVO001914","justitiehuis.brugge@vlaanderen.be","Komvest 45, 8000 Brugge","${org}justitiehuis-brugge"]`
+        expect(embeddedOvoNumbers(page).get('justitiehuis-brugge')).toBe('OVO001914')
+    })
+
     it('finds none where no organisation page follows', () => {
         expect(embeddedOvoNumbers('"OVO001914","Wp-Prd#Organisation|OVO001915"').size).toBe(0)
     })
