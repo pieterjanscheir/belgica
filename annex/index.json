@@ -1,0 +1,23 @@
+{
+    "source": "annex",
+    "entries": [
+        {
+            "url": "https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=fr&lg_txt=f&cn_search=1967101007&caller=list",
+            "status": 200,
+            "contentType": "text/html; charset=ISO-8859-1",
+            "file": "www.ejustice.just.fgov.be/cgi_loi/article.pl_language_fr_lg_txt_f_cn_search_1967101007_caller_list.html",
+            "sha256": "29c878a1c8004c9a5db89f8de0fea9a0271ef200a0328dfeadf2b77b2bdeeef9",
+            "retrieved": "2026-12-11",
+            "checked": "2026-12-11"
+        },
+        {
+            "url": "https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&lg_txt=n&cn_search=1967101007&caller=list",
+            "status": 200,
+            "contentType": "text/html; charset=ISO-8859-1",
+            "file": "www.ejustice.just.fgov.be/cgi_loi/article.pl_language_nl_lg_txt_n_cn_search_1967101007_caller_list.html",
+            "sha256": "876093d63fb3042412ae8ce420615def1cef5347bc33e196311f2552f698d791",
+            "retrieved": "2026-12-11",
+            "checked": "2026-12-11"
+        }
+    ]
+}
