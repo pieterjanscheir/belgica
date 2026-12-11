@@ -97,7 +97,9 @@ changes unreviewed.
 **So.** Snapshots live on their own branch, so the package's history isn't weighed down by
 megabytes of HTML. The parsers are tested on trimmed copies of real pages. A page the parser
 can't place stops the build instead of producing a half-right record. Two sources refuse
-GitHub's servers (ejustice, police.be); they're fetched from a regular machine
+GitHub's servers (ejustice, police.be). The annex to the Judicial Code on ejustice is fetched
+once a week by a private repository with its own runner, and copied from there; no machine of
+ours runs this public repository's workflows
 ([#52](https://github.com/pieterjanscheir/belgica/issues/52)).
 
 ## 8. Distribution: ESM only, Node 22.12+, built on release

@@ -1,10 +1,12 @@
 name: Data freshness
 
 # Weekly: is a newly published interest rate missing, is a dataset overdue for review, are the
-# official sources still online? Opens (or updates) one issue labelled data-freshness when
-# something needs attention. The scraped datasets are rebuilt by the sources workflow; the
-# cantons need ejustice, which refuses GitHub's runners, so they're rebuilt by hand (pnpm
-# build:cantons).
+# official sources still online, is the annex to the Judicial Code's snapshot recent? Opens (or
+# updates) one issue labelled data-freshness when something needs attention. The scraped datasets
+# are rebuilt by the sources workflow; so are the cantons, from the annex's snapshots, which the
+# private repository belgica-snapshots fetches from ejustice every week and the sources run copies
+# (#52). A snapshot older than ANNEX_MAX_AGE_DAYS (scripts/sources/catalog.ts) means one of the
+# two stopped.
 on:
     schedule:
         - cron: '17 6 * * 1'
@@ -47,8 +49,23 @@ jobs:
                   set -o pipefail
                   pnpm vitest run --config vitest.freshness.config.ts test/freshness/sources.test.ts 2>&1 | tee sources.log
 
+            # The copy on the sources branch, with the date each page was last checked on Justel
+            - name: Annex snapshot
+              id: annex
+              continue-on-error: true
+              env:
+                  ANNEX_INDEX: annex-index.json
+              run: |
+                  set -o pipefail
+                  git fetch --depth=1 origin sources
+                  if ! git show FETCH_HEAD:annex/index.json > annex-index.json; then
+                    echo "Error: no snapshots of the annex on the sources branch yet: is SNAPSHOTS_TOKEN set, and has the sources run copied them?" | tee annex.log
+                    exit 1
+                  fi
+                  pnpm vitest run --config vitest.freshness.config.ts test/freshness/annex.test.ts 2>&1 | tee annex.log
+
             - name: Open or update the freshness issue
-              if: steps.rates.outcome == 'failure' || steps.sources.outcome == 'failure'
+              if: steps.rates.outcome == 'failure' || steps.sources.outcome == 'failure' || steps.annex.outcome == 'failure'
               env:
                   GH_TOKEN: ${{ github.token }}
                   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -56,10 +73,10 @@ jobs:
                   {
                     echo "The weekly freshness check found something to look at: $RUN_URL"
                     echo
-                    for step in rates sources; do
+                    for step in rates sources annex; do
                       echo "### $step"
                       echo '```'
-                      grep -E "FAIL|×|AssertionError|expected|Error|changed|insertion|deletion" "$step.log" | head -40 || true
+                      grep -E "FAIL|×|AssertionError|expected|Error|changed|insertion|deletion|last checked|no good snapshot" "$step.log" | head -40 || true
                       echo '```'
                     done
                   } > body.md
@@ -72,5 +89,5 @@ jobs:
                   fi
 
             - name: Fail the run when something is out of date
-              if: steps.rates.outcome == 'failure' || steps.sources.outcome == 'failure'
+              if: steps.rates.outcome == 'failure' || steps.sources.outcome == 'failure' || steps.annex.outcome == 'failure'
               run: exit 1

@@ -7,7 +7,8 @@ name: Sources
 on:
     schedule:
         # Monday and Thursday: every source, the large files included (the boundaries, Statbel's
-        # municipalities and postal codes, the police zones, the Official Journal's new laws).
+        # municipalities and postal codes, the police zones, the Official Journal's new laws), and
+        # the annex to the Judicial Code from belgica-snapshots, which fetches it on Tuesdays.
         # They change a few times a year, and a source that breaks is noticed within a few days
         - cron: '41 4 * * 1,4'
         # The other days: the pages that change from week to week (the courts, the prisons, the
@@ -18,8 +19,8 @@ on:
         - cron: '41 4 * * 0,2,3,5,6'
     workflow_dispatch:
         inputs:
-            # One source, or all of them. The options are the sources in scripts/sources/catalog.ts
-            # (test/parse/catalog.test.ts keeps them in step)
+            # One source, or all of them. The options are the sources in scripts/sources/catalog.ts,
+            # then its mirrors (test/parse/catalog.test.ts keeps them in step)
             sources:
                 description: Which sources to fetch
                 type: choice
@@ -35,6 +36,7 @@ on:
                     - police-zones
                     - cpi
                     - etaamb
+                    - annex
 
 concurrency:
     group: sources
@@ -77,9 +79,15 @@ jobs:
             # source's snapshots as they were, so the run goes on with the other sources: one
             # broken site doesn't hold back every update. The failures are listed in the data
             # pull request, and the last step fails the run so the sources issue says so too.
+            # The annex to the Judicial Code is copied from the private repository
+            # belgica-snapshots, which fetches it from ejustice (#52), with SNAPSHOTS_TOKEN: a
+            # fine-grained token that can only read that repository's contents. Without it, or when
+            # the copy fails, the last copy stays and the run says so, like a source that can't be
+            # read for now; the freshness workflow says when that copy grows too old.
             - name: Fetch
               id: fetch
               env:
+                  SNAPSHOTS_TOKEN: ${{ secrets.SNAPSHOTS_TOKEN }}
                   ONLY: ${{ github.event.schedule == '41 4 * * 0,2,3,5,6' && 'courts prisons houses-of-justice cpi' || inputs.sources != 'all' && inputs.sources || '' }}
               run: |
                   set -o pipefail
@@ -110,19 +118,31 @@ jobs:
                     git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" sources
                   fi
 
-            # Fails, and changes nothing, when a page can't be placed: that needs a person
+            # Fails, and changes nothing, when a page can't be placed: that needs a person. The
+            # cantons come first, since the other parsers read them; an annex they can't read leaves
+            # the cantons as they were (build-cantons.ts writes nothing then) and fails the run at
+            # the end, without holding back the rest of the data
             - name: Rebuild the data
               id: build
               run: |
                   set -o pipefail
+                  if [ -f .sources/annex/index.json ]; then
+                    if ! pnpm build:cantons 2>&1 | tee cantons.log; then
+                      tail -20 cantons.log > cantons-failed.log
+                      echo "cantons_failed=true" >> "$GITHUB_OUTPUT"
+                    fi
+                  else
+                    echo "::warning::No snapshots of the annex yet (is SNAPSHOTS_TOKEN set?): the cantons stay as they are"
+                  fi
                   pnpm build:data 2>&1 | tee build.log
                   pnpm generate
-                  git diff --quiet -- data schema src/ids.generated.ts src/canton-names.generated.ts src/data-files.generated.ts src/court-details-files.generated.ts ids.lock.json || echo "changed=true" >> "$GITHUB_OUTPUT"
+                  git diff --quiet -- data schema scripts/parse/annex-version.json src/ids.generated.ts src/canton-names.generated.ts src/data-files.generated.ts src/court-details-files.generated.ts ids.lock.json || echo "changed=true" >> "$GITHUB_OUTPUT"
 
-            # The cantons come from ejustice, which refuses GitHub's runners (#52), so they're
-            # rebuilt by hand. canton-signals.ts says when the other sources show they changed,
-            # and annex-amendments.ts when etaamb's copy of the Official Journal has a law that
-            # changes the annex.
+            # The cantons are rebuilt above from the annex's snapshots, which are only as new as
+            # Justel's text: a law that changes the annex is published weeks or months before Justel
+            # adds it. canton-signals.ts says when the other sources show the cantons changed, and
+            # annex-amendments.ts when etaamb's copy of the Official Journal has a law that changes
+            # the annex the cantons don't include yet; the issue remembers it until they do.
             - name: Open or update the cantons issue
               # Also after a failed rebuild: the signals are printed before the build stops
               if: always() && steps.build.outcome != 'skipped' && github.ref == 'refs/heads/main'
@@ -141,8 +161,11 @@ jobs:
                     echo '```'
                     echo
                     echo "The cantons and municipalities come from the annex to the Judicial Code on"
-                    echo "ejustice, which refuses GitHub's runners. Rebuild them on your own machine and"
-                    echo "open a pull request:"
+                    echo "Justel, which belgica-snapshots fetches every week and every sources run rebuilds"
+                    echo "them from: a change in the annex comes in through the data pull request. A signal"
+                    echo "that stays means the annex doesn't say it yet, or the snapshot is old (see the"
+                    echo "freshness issue), or the parser missed it: then rebuild by hand with the sources"
+                    echo "branch checked out in .sources/ and look at the diff:"
                     echo
                     echo '```'
                     echo 'pnpm build:cantons && pnpm generate'
@@ -153,16 +176,16 @@ jobs:
                       echo "An \`annex:\` line names a law that writes about the annex. Read it first: a law"
                       echo "that only cites the annex, or changes another code's, changes no canton. For one"
                       echo "that does, Justel adds it to the annex's text weeks or months after it's published,"
-                      echo "and the rebuild prints the date its text is updated to: until that date reaches the"
-                      echo "law's publication date the rebuild changes nothing, so keep this issue open and run"
-                      echo "it again later. The law leaves the sources run after 60 days; this issue is what"
-                      echo "remembers it."
+                      echo "and \`scripts/parse/annex-version.json\` has the date its text is updated to: until that"
+                      echo "date reaches the law's publication date the rebuild changes nothing, so keep this"
+                      echo "issue open until the data pull request brings the change. The law leaves the sources"
+                      echo "run after 60 days; this issue is what remembers it."
                       echo
                       echo "A line about etaamb itself (nothing published, a page that couldn't be read) needs"
                       echo "no rebuild: look at https://etaamb.openjustice.be/nl/ and at the law it names."
                     fi
                   }
-                  gh label create cantons --color 1D76DB --description "The cantons need a rebuild by hand" 2>/dev/null || true
+                  gh label create cantons --color 1D76DB --description "The cantons may have changed" 2>/dev/null || true
                   number=$(gh issue list --label cantons --state open --json number --jq '.[0].number')
                   if [ -n "$number" ]; then
                     # Only what the issue doesn't say yet: the same signals come back every run
@@ -174,7 +197,7 @@ jobs:
                     fi
                   else
                     write canton-signals.log > cantons.md
-                    gh issue create --title "The cantons may have changed: run pnpm build:cantons" --label cantons --body-file cantons.md
+                    gh issue create --title "The cantons may have changed" --label cantons --body-file cantons.md
                   fi
 
             - name: Test the new data
@@ -211,7 +234,7 @@ jobs:
                   git config user.name github-actions[bot]
                   git config user.email 41898282+github-actions[bot]@users.noreply.github.com
                   git switch -c data/sources
-                  git add data schema src/ids.generated.ts src/canton-names.generated.ts src/data-files.generated.ts src/court-details-files.generated.ts ids.lock.json
+                  git add data schema scripts/parse/annex-version.json src/ids.generated.ts src/canton-names.generated.ts src/data-files.generated.ts src/court-details-files.generated.ts ids.lock.json
                   git commit -q -m "Update the data from the official sources ($(date -u +%F))"
                   git push -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" data/sources
                   {
@@ -238,10 +261,19 @@ jobs:
                     echo '```'
                     echo
                     if [ -s canton-signals.log ]; then
-                      echo "The cantons may have changed (see the cantons issue): run \`pnpm build:cantons\` by hand."
+                      echo "The cantons may have changed (see the cantons issue). If this pull request doesn't"
+                      echo "change them, the annex's text doesn't include the change yet."
                       echo
                       echo '```'
                       cat canton-signals.log
+                      echo '```'
+                      echo
+                    fi
+                    if [ -s cantons-failed.log ]; then
+                      echo "**The cantons couldn't be rebuilt from the annex**, so they're as they were:"
+                      echo
+                      echo '```'
+                      cat cantons-failed.log
                       echo '```'
                       echo
                     fi
@@ -343,6 +375,13 @@ jobs:
                   cat fetch-failures.log
                   exit 1
 
+            - name: Fail when the cantons couldn't be rebuilt
+              if: steps.build.outputs.cantons_failed == 'true'
+              run: |
+                  echo "::error::The cantons couldn't be rebuilt from the annex; they stay as they were"
+                  cat cantons-failed.log
+                  exit 1
+
             # A source that failed, or a page the parser can't place: a person needs to look
             - name: Open or update the sources issue
               if: failure() && github.ref == 'refs/heads/main'
@@ -363,8 +402,20 @@ jobs:
                     if [ -s pr-by-hand.md ]; then
                       { echo; cat pr-by-hand.md; } >> issue.md
                     fi
+                    if [ -s cantons-failed.log ]; then
+                      { echo; echo "The cantons couldn't be rebuilt from the annex either:"; echo; echo '```'; cat cantons-failed.log; echo '```'; } >> issue.md
+                    fi
                   elif [ -s pr-by-hand.md ]; then
                     cp pr-by-hand.md issue.md
+                  elif [ -s cantons-failed.log ]; then
+                    {
+                      echo "The cantons couldn't be rebuilt from the annex in $RUN_URL, so they stay as they"
+                      echo "were; the rest of the data was rebuilt. The parser may have met a text it can't read:"
+                      echo
+                      echo '```'
+                      cat cantons-failed.log
+                      echo '```'
+                    } > issue.md
                   else
                     echo "The sources run failed, so the data wasn't rebuilt: $RUN_URL. The parser may have met a page it can't place, or the new data failed its tests." > issue.md
                   fi

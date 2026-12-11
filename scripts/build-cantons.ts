@@ -13,12 +13,15 @@
  * must be covered exactly once (or split over several cantons). The script refuses to write
  * anything otherwise.
  *
- * Run with `pnpm build:cantons`, by hand on a regular machine: it needs network access and the
- * `unzip` command, and ejustice refuses connections from GitHub's runners
- * (https://github.com/pieterjanscheir/belgica/issues/52), so the sources workflow can't
- * run it. Rerun it after a law changes the annex or municipalities merge. It also records the
- * date Justel's text of the annex is updated to in scripts/parse/annex-version.json, so the
- * sources run can tell which laws on etaamb the cantons don't include yet.
+ * Run with `pnpm build:cantons`. It reads the annex from the snapshots in $SOURCES_DIR, or
+ * .sources/ (the `annex` source: ejustice refuses GitHub's runners, so belgica-snapshots, a
+ * private repository with its own runner, fetches the two pages and the sources run copies them;
+ * https://github.com/pieterjanscheir/belgica/issues/52), and Statbel's file from the network
+ * (with the `unzip` command). The sources workflow runs it before the other parsers, so a law
+ * that changes the annex comes in through the data pull request once Justel's text includes it.
+ * It also records the date Justel's text of the annex is updated to in
+ * scripts/parse/annex-version.json, so the sources run can tell which laws on etaamb the cantons
+ * don't include yet.
  */
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'
@@ -26,8 +29,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { germanCantonNames } from './german-canton-names.ts'
 import { toId } from './id.ts'
+import { readAnnex } from './parse/annex.ts'
 
-const JUSTEL_ID = '1967101007'
 /** The annex's ELI: its own Belgian Official Journal number (numac), not the Justel file number */
 const ANNEX_ELI = 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101058/justel'
 const STATBEL_YEAR = 2026
@@ -142,41 +145,6 @@ const ordinals: Record<Lang, Record<string, number>> = {
 }
 
 // ---------------------------------------------------------------------------------------------
-
-async function fetchText(url: string, encoding = 'utf-8'): Promise<string> {
-    const res = await fetch(url)
-    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
-    return new TextDecoder(encoding).decode(await res.arrayBuffer())
-}
-
-/**
- * The annex's text in one language, with the last publication date that text includes
- * ("tekstbijwerking tot", "mise à jour au") as an ISO date, read from the same page: the sources
- * run compares the laws that change the annex against it (scripts/parse/annex-amendments.ts), so
- * it has to be the date of the text the cantons are read from.
- */
-async function fetchAnnex(lang: Lang): Promise<{ body: string; consolidatedTo: string }> {
-    const url = `https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=${lang}&lg_txt=${lang[0]}&cn_search=${JUSTEL_ID}&caller=list`
-    const html = await fetchText(url, 'windows-1252')
-    if (html.includes('HTTP Request throttled'))
-        throw new Error('Justel is throttling; try again in a minute')
-    const date =
-        /(?:tekstbijwerking tot|mise (?:à|&agrave;) jour au) (\d{2})-(\d{2})-(\d{4})/i.exec(html)
-    if (!date) throw new Error(`Annex text (${lang}): no "tekstbijwerking tot" date`)
-    const text = html
-        .replace(/<br\s*\/?>/gi, ' ')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&amp;/g, '&')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-        .replace(/\s+/g, ' ')
-    // The article text starts at the first fictive article; the table of contents doesn't list it
-    const start = text.indexOf('Art. M1.')
-    if (start === -1) throw new Error(`Annex text (${lang}) not found`)
-    return { body: text.slice(start), consolidatedTo: `${date[3]}-${date[2]}-${date[1]}` }
-}
 
 async function fetchMunicipalities(): Promise<Municipality[]> {
     const dir = mkdtempSync(join(tmpdir(), 'statbel-'))
@@ -387,14 +355,15 @@ function parseItem(item: Item, lang: Lang, municipalities: Municipality[]): Pars
 
 // ---------------------------------------------------------------------------------------------
 
+const root = process.env['SOURCES_DIR'] ?? '.sources'
 const municipalities = await fetchMunicipalities()
-const { body: nlBody, consolidatedTo } = await fetchAnnex('nl')
-await new Promise((r) => setTimeout(r, 2000))
-const { body: frBody, consolidatedTo: frConsolidatedTo } = await fetchAnnex('fr')
-// The cantons are read from the two texts together, so they have to be the same revision
+const { body: nlBody, consolidatedTo } = readAnnex(root, 'nl')
+const { body: frBody, consolidatedTo: frConsolidatedTo } = readAnnex(root, 'fr')
+// The cantons are read from the two texts together, so they have to be the same revision.
+// belgica-snapshots fetches them a minute apart, so a mismatch clears by the next week's fetch
 if (consolidatedTo !== frConsolidatedTo)
     throw new Error(
-        `Justel's Dutch text of the annex is updated to ${consolidatedTo}, the French one to ${frConsolidatedTo}: try again later`,
+        `Justel's Dutch text of the annex is updated to ${consolidatedTo}, the French one to ${frConsolidatedTo}: wait for the next snapshots`,
     )
 
 const nlItems = splitItems(nlBody, 'nl')

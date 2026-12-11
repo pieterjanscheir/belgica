@@ -187,7 +187,7 @@ new interest rate is missing, a dataset is overdue for review or a source is gon
 ```bash
 pnpm fetch:sources   # the official sources into .sources/
 pnpm build:data      # rebuild every scraped dataset from them
-pnpm build:cantons   # rebuild cantons and municipalities from the law and Statbel
+pnpm build:cantons   # rebuild cantons and municipalities from the annex's snapshots and Statbel
 pnpm check           # everything CI runs
 ```
 
