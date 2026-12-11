@@ -391,6 +391,51 @@ async function walkEtaamb(get: Get, keep: Keep, last?: Last): Promise<void> {
     for (const law of [...laws].sort()) await get(law)
 }
 
+/**
+ * A source belgica doesn't fetch itself: another repository fetches it and keeps the snapshots
+ * in the same format, and the sources run copies them (mirror.ts).
+ */
+export interface Mirror {
+    name: string
+    description: string
+    /** The GitHub repository the snapshots are in, as owner/name */
+    repository: string
+    /** The snapshots' directory in that repository */
+    path: string
+    /** Every page the snapshots hold: a copy that lists any other, or misses one, is refused */
+    urls: string[]
+}
+
+/** The annex to the Judicial Code on Justel: its Justel file number, not its numac */
+export const ANNEX_JUSTEL_ID = '1967101007'
+
+/** Justel's page of the annex's text in Dutch or French, which build-cantons.ts reads */
+export const annexUrl = (lang: 'nl' | 'fr') =>
+    `https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=${lang}&lg_txt=${lang[0]}&cn_search=${ANNEX_JUSTEL_ID}&caller=list`
+
+/**
+ * When the annex's snapshot was last checked longer ago than this, the freshness workflow opens
+ * an issue: belgica-snapshots checks it every week, so this is three weeks missed
+ */
+export const ANNEX_MAX_AGE_DAYS = 21
+
+/**
+ * The annex to the Judicial Code ("Gebiedsomschrijving en zetel van hoven en rechtbanken"), in
+ * Dutch and French: where the cantons and the municipalities they cover come from. ejustice
+ * refuses GitHub's runners, so a private repository with its own runner fetches the two pages
+ * once a week, and the sources run copies them from there (#52).
+ */
+export const annex: Mirror = {
+    name: 'annex',
+    description:
+        'ejustice (Justel), copied from belgica-snapshots: the annex to the Judicial Code, for the cantons',
+    repository: 'pieterjanscheir/belgica-snapshots',
+    path: 'justel-annex',
+    urls: [annexUrl('nl'), annexUrl('fr')],
+}
+
+export const mirrors: Mirror[] = [annex]
+
 export const sources: Source[] = [
     courts,
     prisons,

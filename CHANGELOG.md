@@ -7,6 +7,16 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
 
 ## [Unreleased]
 
+### Changed
+
+- **The cantons are rebuilt in every sources run**, no longer by hand. ejustice still refuses
+  GitHub's runners, so the private repository `belgica-snapshots` fetches the annex to the
+  Judicial Code (Dutch and French) once a week on its own runner, and the sources run copies
+  those snapshots with a read-only token (the new `annex` source) and runs `pnpm build:cantons`
+  on them. A change in the annex now comes in through the data pull request. The weekly
+  freshness check opens an issue when the annex's snapshot is more than three weeks old
+  ([#52](https://github.com/pieterjanscheir/belgica/issues/52)).
+
 ## [0.12.0] - 2026-12-10
 
 ### Added

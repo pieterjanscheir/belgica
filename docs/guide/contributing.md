@@ -26,22 +26,29 @@ parser; if the record ended, keep it with a `validTo`. See
 
 ### Cantons and municipalities
 
-`data/cantons.json` and `data/municipalities.json` are generated; don't edit them by hand. Run
-`pnpm build:cantons` (needs network access and `unzip`). It reads:
+`data/cantons.json` and `data/municipalities.json` are generated; don't edit them by hand. The
+sources run rebuilds them with `pnpm build:cantons`, which reads:
 
 - the annex to the Judicial Code, "Gebiedsomschrijving en zetel van hoven en rechtbanken"
   ([ELI, numac 1967101058](https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101058/justel)),
-  in Dutch and French;
-- Statbel's population-by-municipality file for the current municipalities and REFNIS codes.
+  in Dutch and French, from its snapshots in `.sources/annex/` (or `$SOURCES_DIR`);
+- Statbel's population-by-municipality file for the current municipalities and REFNIS codes,
+  from the network (with `unzip`).
+
+ejustice refuses GitHub's runners, so the annex's snapshots come from the private repository
+`belgica-snapshots`, whose own runner fetches the two pages once a week; the sources run copies
+them with the `SNAPSHOTS_TOKEN` secret, a token that can only read that repository
+([#52](https://github.com/pieterjanscheir/belgica/issues/52)). To run the script yourself, check
+out the `sources` branch in `.sources/` (`git worktree add .sources origin/sources`).
 
 It parses the Dutch and French texts separately and refuses to write anything unless they agree
 and every municipality is covered exactly once (or split over several cantons). Exonyms the annex
 uses but Statbel doesn't (`Gembloers`, `Saint-Nicolas`, …), typos in the annex, and boundary
 mentions it can't tell apart are listed at the top of the script.
 
-Rerun it after a law changes the annex or municipalities merge. To help you notice: ejustice
-refuses GitHub's runners ([#52](https://github.com/pieterjanscheir/belgica/issues/52)), so the sources run looks at
-the NGI's canton boundaries and Statbel's REFNIS register instead, and opens an issue labelled
+The annex's text on Justel is only as new as Justel makes it, so the sources run also looks for
+signs that the cantons changed before it says so. It looks at the NGI's canton boundaries and
+Statbel's REFNIS register, and opens an issue labelled
 [`cantons`](https://github.com/pieterjanscheir/belgica/issues?q=label%3Acantons) when a canton's
 boundary changes or the register no longer matches `data/municipalities.json`
 (`scripts/parse/canton-signals.ts`). The NGI may redraw a boundary weeks after the law changes,
