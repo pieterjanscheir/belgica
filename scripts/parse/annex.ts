@@ -28,14 +28,19 @@ export function annexText(html: string, lang: AnnexLang): AnnexText {
     const date =
         /(?:tekstbijwerking tot|mise (?:à|&agrave;) jour au) (\d{2})-(\d{2})-(\d{4})/i.exec(html)
     if (!date) throw new Error(`Annex text (${lang}): no "tekstbijwerking tot" date`)
-    const text = html
-        .replace(/<br\s*\/?>/gi, ' ')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&amp;/g, '&')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    // Tags until none are left (removing one can join the pieces of another), then the entities
+    // in one pass, so `&amp;lt;` stays the text `&lt;`
+    let stripped = html.replace(/<br\s*\/?>/gi, ' ')
+    for (let before = ''; before !== stripped;) {
+        before = stripped
+        stripped = stripped.replace(/<[^>]*>/g, '')
+    }
+    const text = stripped
+        .replace(/&(lt|gt|amp|nbsp|#\d+);/g, (_, name: string) =>
+            name.startsWith('#') ?
+                String.fromCodePoint(Number(name.slice(1)))
+            :   (({ lt: '<', gt: '>', amp: '&', nbsp: ' ' } as Record<string, string>)[name] ?? ''),
+        )
         .replace(/\s+/g, ' ')
     // The article text starts at the first fictive article; the table of contents doesn't list it
     const start = text.indexOf('Art. M1.')

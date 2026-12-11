@@ -59,3 +59,12 @@ describe('readAnnex', () => {
         expect(() => readAnnex(root, 'nl')).toThrow(/pnpm fetch:sources annex/)
     })
 })
+
+describe('annexText’s markup', () => {
+    it('removes a tag that removing another one puts together, and decodes each entity once', () => {
+        const html = JUSTEL.replace('Gebiedsomschrijving', '<<b>b>Gebied</b> &amp;lt; &#233;')
+        const { body } = annexText(html, 'nl')
+        expect(body).not.toContain('<')
+        expect(body).toContain('Gebied &lt; é')
+    })
+})
