@@ -400,15 +400,15 @@
     "sources": [
       {
         "url": "https://justitie.belgium.be/nl/themas_en_dossiers/gevangenissen/belgische_gevangenissen/gevangenissen/adres_gevangenis_antwerpen_de_kade",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-11"
       },
       {
         "url": "https://justitie.belgium.be/fr/themes_et_dossiers/prisons/prisons_belges/prisons/adresse_prison_danvers_de_kade",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-10"
       },
       {
         "url": "https://justitie.belgium.be/de/themen_und_akten/gefaengnisse/belgische_gefaengnisse/gefaengnisse/adresse_gefaengnis_antwerpen_de_kade",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-10"
       }
     ]
   },
@@ -1408,6 +1408,10 @@
         "value": "+3285236477"
       },
       {
+        "type": "email",
+        "value": "fmf.infoprison.huy@just.fgov.be"
+      },
+      {
         "type": "bank-account",
         "value": "BE24679200551338"
       }
@@ -1420,15 +1424,15 @@
     "sources": [
       {
         "url": "https://justitie.belgium.be/nl/themas_en_dossiers/gevangenissen/belgische_gevangenissen/gevangenissen/adres_gevangenis_hoei",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-07"
       },
       {
         "url": "https://justitie.belgium.be/fr/themes_et_dossiers/prisons/prisons_belges/prisons/adres_gevangenis_hoei",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-07"
       },
       {
         "url": "https://justitie.belgium.be/de/themen_und_akten/gefaengnisse/belgische_gefaengnisse/gefaengnisse/adresse_gefaengnis_huy",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-07"
       }
     ]
   },
