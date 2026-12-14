@@ -7,6 +7,16 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
 
 ## [Unreleased]
 
+### Added
+
+- **Consumer price index**: `data/consumer-price-index.json`, Statbel's monthly consumer price
+  index and health index since January 2000, in the base years 2004, 2013 and 2025, from its
+  open-data file "CPI All base years", fetched daily with the index the procedural indemnity
+  reads. `belgica/consumer-price-index` (not the root) gives `getIndex`, `getAverageIndex` and
+  `getLatestIndexMonth`. Base 2013 is what the bailiffs' tariff is indexed by: the average of
+  August to November 2023 is its starting index, 128.73. The build stops when the file and the
+  index the procedural indemnity reads give a month a different value in base 2004.
+
 ### Changed
 
 - **The cantons are rebuilt in every sources run**, no longer by hand. ejustice still refuses

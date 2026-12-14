@@ -2,7 +2,7 @@
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
   "name": "belgica",
   "title": "Belgian legal reference data",
-  "description": "Courts, prisons, houses of justice, judicial areas, arrondissements and cantons with their boundaries, regions, provinces, municipalities and postal codes, the legal and commercial interest rates, the procedural indemnity and the public holidays of Belgium, with their official sources.",
+  "description": "Courts, prisons, houses of justice, judicial areas, arrondissements and cantons with their boundaries, regions, provinces, municipalities and postal codes, the legal and commercial interest rates, the consumer price index, the procedural indemnity and the public holidays of Belgium, with their official sources.",
   "homepage": "https://pieterjanscheir.github.io/belgica/",
   "licenses": [
     {
@@ -414,6 +414,23 @@
       ],
       "lastReviewed": "2026-10-05",
       "reviewEveryMonths": 6
+    },
+    {
+      "name": "consumer-price-index",
+      "path": "data/consumer-price-index.json",
+      "title": "Consumer price index and health index",
+      "description": "Statbel's monthly consumer price index and health index since January 2000, in the base years 2004, 2013 and 2025: what Belgian law indexes amounts by, like the procedural indemnity (base 2004) and the bailiffs' tariff (base 2013).",
+      "format": "json",
+      "mediatype": "application/json",
+      "jsonSchema": "schema/consumer-price-index.schema.json",
+      "sources": [
+        {
+          "title": "Statbel: CPI All base years (open data)",
+          "path": "https://statbel.fgov.be/sites/default/files/files/opendata/Consumptieprijsindex%20en%20gezondheidsindex/CPI%20All%20base%20years.zip"
+        }
+      ],
+      "lastReviewed": "2026-12-14",
+      "reviewEveryMonths": 12
     },
     {
       "name": "public-holidays",

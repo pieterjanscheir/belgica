@@ -26,6 +26,7 @@ export default {
             prisons: '监狱',
             housesOfJustice: 'Justitiehuizen / maisons de justice',
             interestRates: '利率',
+            consumerPriceIndex: '消费者价格指数',
             publicHolidays: '公共假日',
             proceduralIndemnity: '诉讼补偿费',
             postalCodes: '邮政编码',

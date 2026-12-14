@@ -27,6 +27,7 @@ export default {
             prisons: 'السجون',
             housesOfJustice: 'Justitiehuizen / maisons de justice',
             interestRates: 'أسعار الفائدة',
+            consumerPriceIndex: 'مؤشر أسعار المستهلك',
             publicHolidays: 'العطل الرسمية',
             proceduralIndemnity: 'تعويض الإجراءات',
             postalCodes: 'الرموز البريدية',

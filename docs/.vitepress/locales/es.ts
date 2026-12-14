@@ -26,6 +26,7 @@ export default {
             prisons: 'Prisiones',
             housesOfJustice: 'Maisons de justice',
             interestRates: 'Tipos de interés',
+            consumerPriceIndex: 'Índice de precios al consumo',
             publicHolidays: 'Días festivos',
             proceduralIndemnity: 'Indemnización procesal',
             postalCodes: 'Códigos postales',

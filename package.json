@@ -90,6 +90,10 @@
             "types": "./dist/interest-rates.d.ts",
             "default": "./dist/interest-rates.js"
         },
+        "./consumer-price-index": {
+            "types": "./dist/consumer-price-index.d.ts",
+            "default": "./dist/consumer-price-index.js"
+        },
         "./calendar": {
             "types": "./dist/calendar.d.ts",
             "default": "./dist/calendar.js"

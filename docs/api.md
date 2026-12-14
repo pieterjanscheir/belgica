@@ -51,6 +51,7 @@ also has its own entry point, so an app loads only what it uses.
 | `belgica/procedural-indemnities`    | [Procedural indemnity](#procedural-indemnity), only here: not in the root       |
 | `belgica/calendar`                  | Public and judicial holidays                                                    |
 | `belgica/procedural-terms`          | [Procedural terms](#procedural-terms)                                           |
+| `belgica/consumer-price-index`      | [Consumer price index](#consumer-price-index), only here: not in the root       |
 | `belgica/canton-boundaries`         | The cantons' geometry, and `findCantonsAt`                                      |
 | `belgica/arrondissement-boundaries` | The arrondissements' geometry, and `findArrondissementsAt`                      |
 | `belgica/court-locations`           | The justices of the peace as points on a map                                    |
@@ -753,6 +754,60 @@ function getProceduralIndemnityTariff(id: ProceduralIndemnityTariffId): Procedur
 
 A tariff with the amounts as the KB sets them, not indexed; `undefined` for an unknown id.
 
+## Consumer price index
+
+From `belgica/consumer-price-index` only, not the root. See
+[consumer price index](/data/consumer-price-index).
+
+### `getIndex` {#getindex}
+
+```ts
+function getIndex(
+    month: string,
+    base: '2004' | '2013' | '2025',
+    kind?: 'cpi' | 'health',
+): number | null
+```
+
+The index of a month (YYYY-MM) in a base year: the consumer price index, or with `'health'` the
+health index. `null` when the month isn't on file: before January 2000, or not published yet.
+Throws a `RangeError` for a month that isn't YYYY-MM, or a base that isn't on file.
+
+```ts
+getIndex('2023-11', '2013') // 128.89
+getIndex('2023-11', '2013', 'health') // 128.55
+getIndex('2999-01', '2013') // null
+getIndex('2023-13', '2013') // RangeError
+```
+
+### `getAverageIndex` {#getaverageindex}
+
+```ts
+function getAverageIndex(
+    from: string,
+    to: string,
+    base: '2004' | '2013' | '2025',
+    kind?: 'cpi' | 'health',
+): number | null
+```
+
+The average index of the months from `from` to `to` (YYYY-MM, both included), not rounded, or
+`null` when one of them isn't on file. Throws a `RangeError` for a malformed month, `to` before
+`from`, or a base that isn't on file.
+
+```ts
+getAverageIndex('2023-08', '2023-11', '2013') // 128.7275: the bailiffs' starting index, 128.73
+getAverageIndex('2025-08', '2025-11', '2013') // 135.485
+```
+
+### `getLatestIndexMonth` {#getlatestindexmonth}
+
+```ts
+function getLatestIndexMonth(): string
+```
+
+The last month on file, YYYY-MM.
+
 ## Calendar
 
 From `belgica/calendar` and the root. See [public holidays](/data/public-holidays) for the rules
@@ -1205,6 +1260,7 @@ The full datasets, typed. Each array holds every version of every record; filter
 | `publicHolidays`           | `Readonly<PublicHolidays>`                           | `belgica/calendar`                       |
 | `proceduralIndemnities`    | `Readonly<ProceduralIndemnities>`                    | `belgica/procedural-indemnities` only    |
 | `proceduralTerms`          | `Readonly<ProceduralTerms>`                          | `belgica/procedural-terms`               |
+| `consumerPriceIndex`       | `Readonly<ConsumerPriceIndex>`                       | `belgica/consumer-price-index` only      |
 | `cantonBoundaries`         | `readonly CantonBoundary[]`                          | `belgica/canton-boundaries` only         |
 | `arrondissementBoundaries` | `readonly ArrondissementBoundary[]`                  | `belgica/arrondissement-boundaries` only |
 | `courtLocations`           | `readonly CourtLocation[]`                           | `belgica/court-locations` only           |
@@ -1233,6 +1289,7 @@ geometry and loader types from the root too. Record types are inferred from the
 | `InterestType`, `InterestRatePeriod`, `InterestRateSeries`, `InterestRateResult`                                                                                                                                               | [Interest rates](/data/interest-rates#shape)                                             |
 | `PublicHoliday`, `PublicHolidays`, `PublicHolidayDefinition`, `PublicHolidayReplacement`, `PublicHolidayRule`                                                                                                                  | [Public holidays](/data/public-holidays#shape)                                           |
 | `ProceduralTerm`, `ProceduralTermId`, `ProceduralTermLength`, `ProceduralTerms`, `AbroadExtension`, `AbroadExtensionId`                                                                                                        | [Procedural terms](/data/procedural-terms#shape)                                         |
+| `ConsumerPriceIndex`, `CpiMonth`, `CpiBase`, `IndexKind`                                                                                                                                                                       | [Consumer price index](/data/consumer-price-index#shape)                                 |
 | `CantonBoundary`, `ArrondissementBoundary`, `CourtLocation`, `MultiPolygon`, `Point`, `Position`                                                                                                                               | [Canton boundaries](/data/canton-boundaries#fields), [locations](/data/courts#locations) |
 
 ## Deprecated

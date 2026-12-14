@@ -26,6 +26,7 @@ export default {
             prisons: 'Cezaevleri',
             housesOfJustice: 'Justitiehuizen / maisons de justice',
             interestRates: 'Faiz oranları',
+            consumerPriceIndex: 'Tüketici fiyat endeksi',
             publicHolidays: 'Resmî tatiller',
             proceduralIndemnity: 'Yargılama tazminatı',
             postalCodes: 'Posta kodları',

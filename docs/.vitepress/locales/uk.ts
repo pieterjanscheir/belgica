@@ -26,6 +26,7 @@ export default {
             prisons: "В'язниці",
             housesOfJustice: 'Justitiehuizen / maisons de justice',
             interestRates: 'Процентні ставки',
+            consumerPriceIndex: 'Індекс споживчих цін',
             publicHolidays: 'Державні свята',
             proceduralIndemnity: 'Процесуальне відшкодування',
             postalCodes: 'Поштові індекси',
