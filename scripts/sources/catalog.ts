@@ -261,12 +261,23 @@ const policeZones: Source = {
 export const STATBEL_CPI =
     'https://bestat.statbel.fgov.be/bestat/api/views/59ce062b-c1d4-4347-bac5-d17440571068/result/JSON'
 
+/**
+ * Statbel's open-data file "CPI All base years": the consumer price index and the health index of
+ * every month since 1920 in every base year, a zip with one `|`-separated text file. It gives
+ * data/consumer-price-index.json its bases 2004, 2013 and 2025 (parse/consumer-price-index.ts).
+ * Listed on https://statbel.fgov.be/nl/open-data/consumptieprijsindex-en-gezondheidsindex
+ */
+export const STATBEL_CPI_ALL_BASES =
+    'https://statbel.fgov.be/sites/default/files/files/opendata/Consumptieprijsindex%20en%20gezondheidsindex/CPI%20All%20base%20years.zip'
+
 const cpi: Source = {
     name: 'cpi',
-    description: 'Statbel: the monthly consumer price index, for the procedural indemnity',
-    hosts: ['bestat.statbel.fgov.be'],
+    description:
+        'Statbel: the monthly consumer price index, for the procedural indemnity and data/consumer-price-index.json',
+    hosts: ['bestat.statbel.fgov.be', 'statbel.fgov.be'],
     async fetch(get) {
         await get(STATBEL_CPI)
+        await get(STATBEL_CPI_ALL_BASES)
     },
 }
 

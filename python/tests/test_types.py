@@ -78,6 +78,11 @@ def test_interest_rates_match_their_type() -> None:
     check(data, types.InterestRates, 'interest-rates')
 
 
+def test_consumer_price_index_matches_its_type() -> None:
+    data = json.loads((ROOT / 'data' / 'consumer-price-index.json').read_text(encoding='utf-8'))
+    check(data, types.ConsumerPriceIndex, 'consumer-price-index')
+
+
 def test_public_holidays_match_their_type() -> None:
     data = json.loads((ROOT / 'data' / 'public-holidays.json').read_text(encoding='utf-8'))
     check(data, types.PublicHolidays, 'public-holidays')
@@ -98,6 +103,7 @@ def test_every_data_file_has_a_type() -> None:
     assert names == {
         *FILES,
         'interest-rates',
+        'consumer-price-index',
         'public-holidays',
         'procedural-indemnities',
         'procedural-terms',

@@ -23,6 +23,7 @@ import {
 import { annexSignals, readAnnexAmendments, readAnnexVersion } from './annex-amendments.ts'
 import { cantonSignals } from './canton-signals.ts'
 import { buildCourtLocations } from './court-locations.ts'
+import { buildConsumerPriceIndex } from './consumer-price-index.ts'
 import { addIndexations, buildIndexations } from './cpi.ts'
 import { buildCourts } from './courts.ts'
 import { buildHousesOfJustice, buildPrisons } from './places.ts'
@@ -91,6 +92,9 @@ const indexations = buildIndexations(root, indemnities)
 for (const line of indexations.notes) console.warn(line)
 for (const i of indexations.due)
     console.warn(`indexation: from ${i.from}, index ${i.index} reached ${i.threshold}`)
+// The index itself, in the bases 2004, 2013 and 2025, from Statbel's open-data file
+const consumerPriceIndex = buildConsumerPriceIndex(root)
+for (const line of consumerPriceIndex.notes) console.warn(line)
 // Their validity comes from Statbel's register itself, so they aren't carried over below
 const { regions, provinces } = buildRegionsAndProvinces(root)
 
@@ -158,6 +162,7 @@ const problems = [
     ...locationReport.unmatched,
     ...policeZoneProblems,
     ...indexations.problems,
+    ...consumerPriceIndex.problems,
 ]
 for (const line of report.unreadable) console.warn(`unreadable: ${line}`)
 const withoutAddress = courts.filter((c) => !c.address).map((c) => c.id)
@@ -180,6 +185,7 @@ write('court-locations', locations)
 write('police-zones', policeZones)
 write('regions', regions)
 write('provinces', provinces)
+if (consumerPriceIndex.data) write('consumer-price-index', consumerPriceIndex.data)
 if (indexations.due.length > 0) {
     const file = 'data/procedural-indemnities.json'
     writeFileSync(file, await addIndexations(readFileSync(file, 'utf8'), indexations.due, file))

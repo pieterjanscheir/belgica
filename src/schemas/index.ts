@@ -19,6 +19,7 @@ import { houseOfJusticeSchema, prisonSchema } from './places.ts'
 import { postalCodeSchema } from './postal-codes.ts'
 import { policeZoneSchema } from './police-zones.ts'
 import { interestRateSeriesSchema } from './interest-rates.ts'
+import { consumerPriceIndexSchema } from './consumer-price-index.ts'
 import { publicHolidaysSchema } from './public-holidays.ts'
 import { proceduralIndemnitiesSchema } from './procedural-indemnities.ts'
 import { proceduralTermsSchema } from './procedural-terms.ts'
@@ -35,6 +36,7 @@ export * from './places.ts'
 export * from './postal-codes.ts'
 export * from './police-zones.ts'
 export * from './interest-rates.ts'
+export * from './consumer-price-index.ts'
 export * from './public-holidays.ts'
 export * from './procedural-indemnities.ts'
 export * from './procedural-terms.ts'
@@ -59,6 +61,7 @@ export const dataFileSchemas = {
         legal: interestRateSeriesSchema,
         commercial: interestRateSeriesSchema,
     }),
+    'consumer-price-index': consumerPriceIndexSchema,
     'public-holidays': publicHolidaysSchema,
     'procedural-indemnities': proceduralIndemnitiesSchema,
     'procedural-terms': proceduralTermsSchema,

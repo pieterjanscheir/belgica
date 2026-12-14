@@ -25,6 +25,7 @@ export interface Strings {
         prisons: string
         housesOfJustice: string
         interestRates: string
+        consumerPriceIndex: string
         publicHolidays: string
         proceduralIndemnity: string
         postalCodes: string

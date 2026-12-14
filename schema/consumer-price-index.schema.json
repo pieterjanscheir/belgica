@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pieterjanscheir.github.io/belgica/schema/consumer-price-index.schema.json",
+  "title": "belgica: data/consumer-price-index.json",
+  "$ref": "#/definitions/ConsumerPriceIndex",
+  "definitions": {
+    "ConsumerPriceIndex": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "What the series are, in Dutch"
+        },
+        "source": {
+          "$ref": "#/definitions/SourceRef",
+          "description": "Statbel's open-data file the values are taken from"
+        },
+        "months": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CpiMonth"
+          },
+          "description": "Every month on file, oldest first, without gaps"
+        }
+      },
+      "required": [
+        "description",
+        "source",
+        "months"
+      ],
+      "additionalProperties": false,
+      "description": "Statbel's monthly consumer price index and health index, in several base years"
+    },
+    "SourceRef": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "$ref": "#/definitions/Url",
+          "description": "The exact official page or file the data comes from"
+        },
+        "retrieved": {
+          "$ref": "#/definitions/Day",
+          "description": "Day the source was last checked, YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "url",
+        "retrieved"
+      ],
+      "additionalProperties": false,
+      "description": "Where a record's data was taken from"
+    },
+    "Url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "An http(s) URL"
+    },
+    "Day": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "A day as YYYY-MM-DD"
+    },
+    "CpiMonth": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "$ref": "#/definitions/Month",
+          "description": "The month, YYYY-MM"
+        },
+        "cpi": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/definitions/CpiBase"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "description": "The consumer price index (consumptieprijsindex, indice des prix à la consommation), by base year"
+        },
+        "health": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/definitions/CpiBase"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "description": "The health index (gezondheidsindex, indice santé), by base year; none before 1994"
+        }
+      },
+      "required": [
+        "month",
+        "cpi"
+      ],
+      "additionalProperties": false,
+      "description": "One month of the consumer price index and the health index"
+    },
+    "Month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+      "description": "A month, YYYY-MM"
+    },
+    "CpiBase": {
+      "type": "string",
+      "enum": [
+        "2004",
+        "2013",
+        "2025"
+      ],
+      "description": "The base years on file: 2004 (the procedural indemnity), 2013 (the bailiffs' tariff) and 2025"
+    }
+  }
+}

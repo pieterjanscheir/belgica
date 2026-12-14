@@ -12,7 +12,7 @@ import {
     toBase2004,
     type CpiMonth,
 } from '../../scripts/parse/cpi.ts'
-import { STATBEL_CPI, sources } from '../../scripts/sources/catalog.ts'
+import { STATBEL_CPI, STATBEL_CPI_ALL_BASES, sources } from '../../scripts/sources/catalog.ts'
 import { Store } from '../../scripts/sources/store.ts'
 import { proceduralIndemnities } from '../../src/procedural-indemnities'
 
@@ -251,7 +251,7 @@ describe('buildIndexations', () => {
 })
 
 describe('cpi source', () => {
-    it('fetches the bestat view', async () => {
+    it('fetches the bestat view and the open-data file with every base', async () => {
         const fetched: string[] = []
         await sources
             .find((s) => s.name === 'cpi')
@@ -267,7 +267,7 @@ describe('cpi source', () => {
                 },
                 () => 0,
             )
-        expect(fetched).toEqual([STATBEL_CPI])
+        expect(fetched).toEqual([STATBEL_CPI, STATBEL_CPI_ALL_BASES])
     })
 })
 
