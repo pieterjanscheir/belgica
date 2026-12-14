@@ -337,6 +337,33 @@ class InterestRates(TypedDict):
     commercial: InterestRateSeries
 
 
+CpiBase: TypeAlias = Literal['2004', '2013', '2025']
+"""The base years on file: 2004 (the procedural indemnity), 2013 (the bailiffs' tariff) and 2025"""
+
+CpiByBase = TypedDict(
+    'CpiByBase',
+    {'2004': float, '2013': float, '2025': float},
+    total=False,
+)
+"""One value per base year, for the bases Statbel gives a value in"""
+
+
+class CpiMonth(TypedDict):
+    """One month of the consumer price index and the health index"""
+
+    month: str
+    cpi: CpiByBase
+    health: NotRequired[CpiByBase]
+
+
+class ConsumerPriceIndex(TypedDict):
+    """Statbel's monthly consumer price index and health index, in the bases 2004, 2013 and 2025"""
+
+    description: str
+    source: SourceRef
+    months: list[CpiMonth]
+
+
 PublicHolidayId: TypeAlias = Literal[
     'new-year',
     'easter-monday',
