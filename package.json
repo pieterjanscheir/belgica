@@ -170,7 +170,7 @@
         "eslint-plugin-jsdoc": "^65.5.3",
         "globals": "^17.14.0",
         "maplibre-gl": "^6.19.0",
-        "node-html-parser": "^9.0.7",
+        "node-html-parser": "^9.0.22",
         "pkg-pr-new": "0.0.94",
         "polygon-clipping": "0.15.7",
         "prettier": "^3.10.1",
