@@ -6,20 +6,20 @@ each dataset.
 
 ## Where each dataset comes from
 
-| Dataset                           | Source                                | How it's built                              | Changes when                                        | Review every |
-| --------------------------------- | ------------------------------------- | ------------------------------------------- | --------------------------------------------------- | ------------ |
-| Judicial areas, arrondissements   | Judicial Code, annex art. 4–5         | By hand                                     | A law redraws the judicial map (rare; last in 2014) | 24 months    |
-| Cantons                           | Judicial Code, annex art. 1 (nl + fr) | Generated: `pnpm build:cantons`             | A law changes the annex; municipalities merge       | 12 months    |
-| Municipalities                    | Statbel open data                     | Generated: `pnpm build:cantons`             | Municipalities merge (2019, 2025)                   | 12 months    |
-| Regions, provinces                | Statbel REFNIS code list              | Twice a week: snapshots + `pnpm build:data` | Statbel changes its register (last in 1995)         | 12 months    |
-| Canton, arrondissement boundaries | NGI (geo.be)                          | Twice a week: snapshots + `pnpm build:data` | The NGI publishes a new version                     | 12 months    |
-| Courts                            | tribunaux-rechtbanken.be              | Every day: snapshots + `pnpm build:data`    | A court moves or changes its contacts or hours      | 12 months    |
-| Court locations                   | NGI (geo.be)                          | Twice a week: snapshots + `pnpm build:data` | The NGI moves a point                               | 12 months    |
-| Prisons                           | justitie.belgium.be                   | Every day: snapshots + `pnpm build:data`    | A prison opens, closes or changes its contacts      | 12 months    |
-| Houses of justice                 | vlaanderen.be, maisonsdejustice.be    | Every day: snapshots + `pnpm build:data`    | A house moves or changes its contacts               | 12 months    |
-| Postal codes                      | Statbel's conversion table            | Twice a week: snapshots + `pnpm build:data` | Statbel publishes a new table (mergers, new codes)  | 12 months    |
-| Interest rates                    | FOD Financiën, Belgisch Staatsblad    | By hand                                     | Every year (legal) and every semester (commercial)  | 6 months     |
-| Public holidays                   | Wet 4 januari 1974, KB 18 april 1974  | By hand                                     | A law or decree changes the list or moves a holiday | 12 months    |
+| Dataset                           | Source                                | How it's built                                 | Changes when                                        | Review every |
+| --------------------------------- | ------------------------------------- | ---------------------------------------------- | --------------------------------------------------- | ------------ |
+| Judicial areas, arrondissements   | Judicial Code, annex art. 4–5         | By hand                                        | A law redraws the judicial map (rare; last in 2014) | 24 months    |
+| Cantons                           | Judicial Code, annex art. 1 (nl + fr) | Twice a week: snapshots + `pnpm build:cantons` | A law changes the annex; municipalities merge       | 12 months    |
+| Municipalities                    | Statbel open data                     | Twice a week: snapshots + `pnpm build:cantons` | Municipalities merge (2019, 2025)                   | 12 months    |
+| Regions, provinces                | Statbel REFNIS code list              | Twice a week: snapshots + `pnpm build:data`    | Statbel changes its register (last in 1995)         | 12 months    |
+| Canton, arrondissement boundaries | NGI (geo.be)                          | Twice a week: snapshots + `pnpm build:data`    | The NGI publishes a new version                     | 12 months    |
+| Courts                            | tribunaux-rechtbanken.be              | Every day: snapshots + `pnpm build:data`       | A court moves or changes its contacts or hours      | 12 months    |
+| Court locations                   | NGI (geo.be)                          | Twice a week: snapshots + `pnpm build:data`    | The NGI moves a point                               | 12 months    |
+| Prisons                           | justitie.belgium.be                   | Every day: snapshots + `pnpm build:data`       | A prison opens, closes or changes its contacts      | 12 months    |
+| Houses of justice                 | vlaanderen.be, maisonsdejustice.be    | Every day: snapshots + `pnpm build:data`       | A house moves or changes its contacts               | 12 months    |
+| Postal codes                      | Statbel's conversion table            | Twice a week: snapshots + `pnpm build:data`    | Statbel publishes a new table (mergers, new codes)  | 12 months    |
+| Interest rates                    | FOD Financiën, Belgisch Staatsblad    | By hand                                        | Every year (legal) and every semester (commercial)  | 6 months     |
+| Public holidays                   | Wet 4 januari 1974, KB 18 april 1974  | By hand                                        | A law or decree changes the list or moves a holiday | 12 months    |
 
 "Review every" is how often a person checks the dataset against its sources, as
 `reviewEveryMonths` in `datapackage.json` sets it, on top of the scraped datasets being rebuilt twice a
@@ -67,11 +67,16 @@ official site ──fetch──> snapshots (sources branch) ──parse──> d
 
 To run it yourself: `pnpm fetch:sources` (writes `.sources/`), then `pnpm build:data`.
 
-The cantons and municipalities are rebuilt by hand with `pnpm build:cantons`: the Belgian
-Official Journal's site refuses GitHub's servers
-([#52](https://github.com/pieterjanscheir/belgica/issues/52)). The sources run says when to: it
-reads the laws of the last 60 days on [etaamb](https://etaamb.openjustice.be/nl/), a copy of the
-Official Journal, and opens a `cantons` issue for one that changes the annex.
+The cantons and municipalities are rebuilt in the same run with `pnpm build:cantons`, from
+snapshots of the annex to the Judicial Code. The Belgian Official Journal's site refuses GitHub's
+servers, so a private repository with its own runner fetches the annex's two pages (Dutch and
+French) once a week, and the sources run copies them to the `sources` branch
+([#52](https://github.com/pieterjanscheir/belgica/issues/52)). A change in the annex comes in
+through the data pull request. Justel adds a law to the annex's text weeks or months after it's
+published, so the run also reads the laws of the last 60 days on
+[etaamb](https://etaamb.openjustice.be/nl/), a copy of the Official Journal, and opens a
+`cantons` issue for one that changes the annex, until the annex's text includes it. The weekly
+freshness check opens an issue when the annex's snapshot is more than three weeks old.
 
 ## Automatic checks
 

@@ -10,20 +10,30 @@
  * source that can't be read for now keeps its last snapshots without failing the run, and says
  * so ("kept the last snapshots"). A source that can't be saved fails the run the same way, and the
  * others are still saved.
+ *
+ * The mirrors (catalog.ts) are copied from another repository instead, with the token in
+ * $SNAPSHOTS_TOKEN (mirror.ts). Without it they keep their last copy, and say so.
  */
-import { sources } from './catalog.ts'
+import { mirrors, sources } from './catalog.ts'
+import { copy, githubReader } from './mirror.ts'
 import { walk } from './walk.ts'
 
 const root = process.env['SOURCES_DIR'] ?? '.sources'
+const token = process.env['SNAPSHOTS_TOKEN'] ?? ''
 const wanted = process.argv.slice(2)
-const unknown = wanted.filter((name) => !sources.some((s) => s.name === name))
+const names = [...sources, ...mirrors].map((s) => s.name)
+const unknown = wanted.filter((name) => !names.includes(name))
 if (unknown.length > 0) throw new Error(`Unknown source: ${unknown.join(', ')}`)
+const isWanted = (name: string) => wanted.length === 0 || wanted.includes(name)
 
 // The sources are on different sites, so they're walked side by side; http.ts still sends
 // one request per second to each site
-const results = await Promise.all(
-    sources
-        .filter((s) => wanted.length === 0 || wanted.includes(s.name))
-        .map((source) => walk(source, root)),
-)
+const results = await Promise.all([
+    ...sources.filter((s) => isWanted(s.name)).map((source) => walk(source, root)),
+    ...mirrors
+        .filter((m) => isWanted(m.name))
+        .map((mirror) =>
+            copy(mirror, root, token ? githubReader(mirror.repository, token) : undefined),
+        ),
+])
 if (results.includes(false)) process.exitCode = 1

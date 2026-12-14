@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { isCourtPage, type Source, sources } from '../../scripts/sources/catalog.ts'
+import { isCourtPage, mirrors, type Source, sources } from '../../scripts/sources/catalog.ts'
 import {
     describeError,
     DisallowedError,
@@ -447,11 +447,26 @@ describe('a file a source moved to another host', () => {
 })
 
 describe('the sources workflow', () => {
-    // The dropdown of a manual run: 'all', then every source in the catalog, in its order
+    // The dropdown of a manual run: 'all', then every source in the catalog, in its order, then
+    // the mirrors
     it('offers every source in the catalog to a manual run', () => {
         const workflow = readFileSync('.github/workflows/sources.yml', 'utf8')
         const block = /^ {16}options:\n((?: {20}- .+\n)+)/m.exec(workflow)?.[1] ?? ''
         const options = [...block.matchAll(/- (\S+)/g)].map((m) => m[1])
-        expect(options).toEqual(['all', ...sources.map((s) => s.name)])
+        expect(options).toEqual(['all', ...[...sources, ...mirrors].map((s) => s.name)])
+    })
+
+    // The token only reaches the step that copies the mirrors, not the parsers after it
+    it('gives SNAPSHOTS_TOKEN to the fetch step only', () => {
+        const workflow = readFileSync('.github/workflows/sources.yml', 'utf8')
+        const uses = workflow.split('\n').filter((line) => line.includes('secrets.SNAPSHOTS_TOKEN'))
+        expect(uses).toEqual(['                  SNAPSHOTS_TOKEN: ${{ secrets.SNAPSHOTS_TOKEN }}'])
+        const step = /- name: Fetch\n[\s\S]*?(?=\n {12}- )/.exec(workflow)?.[0] ?? ''
+        expect(step).toContain('secrets.SNAPSHOTS_TOKEN')
+    })
+
+    it('names no source twice', () => {
+        const names = [...sources, ...mirrors].map((s) => s.name)
+        expect(new Set(names).size).toBe(names.length)
     })
 })
