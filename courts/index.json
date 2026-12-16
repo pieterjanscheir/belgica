@@ -501,7 +501,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/cour-du-travail-de-mons/contact.html",
-            "sha256": "46f7ee59675da79ccf197f451250ef6049bb3e94f6241b6f68fe191bf05ba832",
+            "sha256": "a74e8f77b993faff9836460bf05f3eda8d2fafa74ea1da074751287bc41db7bc",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3156,8 +3156,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-de-liege-division-huy.html",
-            "sha256": "2003cc9f3fbc3fd9c43b551487e8df300096e983e628aebbd55557d755b73fe8",
-            "retrieved": "2026-12-14",
+            "sha256": "5881c2eccd18a056464e69676d86a65bafda53bfec6009da39b22ca2f8a5c512",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -3192,8 +3192,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-de-liege-division-marche-en-famenne.html",
-            "sha256": "47f629d005b6e912b4d85d6b69587e169d8242e424ef08be52c206090f0fa462",
-            "retrieved": "2026-12-12",
+            "sha256": "cb7d878776e18ec9cbf4aa247f7beccde172a0fcab855ae9e8dc3da4f4faf82d",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -3210,8 +3210,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-de-liege-division-namur.html",
-            "sha256": "a2efac2d4a88f54111a424a754c4e3d52b585abf0cac0cbd53f5dd2e6251ddc3",
-            "retrieved": "2026-12-14",
+            "sha256": "99f631eb0e38e6354c4b453a68efe2de5f5474e07e9617eb76feb4f5d25b041e",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -3228,7 +3228,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-de-liege-division-neufchateau.html",
-            "sha256": "2eefc070ea32ce19efbcca198c246f43f78e76e6aad33b661064e52e56fc09e5",
+            "sha256": "c0615d37e9b35640101584d3edb63e71ea346cf3e8b2e0cf57171ac5336a80f0",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3327,7 +3327,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-binche/contact.html",
-            "sha256": "4dea4ef2c1fdc6ec3d78e35ba19c6a3eb0aa9ff669f479cacaed6fa4042b48c3",
+            "sha256": "3bf28ebe2ad846afa81085486ab1bdb9d62c1232e23c7c03715d8fed80e0004f",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3345,7 +3345,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-charleroi/contact.html",
-            "sha256": "f71bc3a90ca0e940a7609f412d4b33c531fb4a4a2a36fb92d8466cb0d5e981cf",
+            "sha256": "215883cfc3e682b5e8e57576736d38703eed6f06d67112ec7b9f361b7a4ebe66",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3363,7 +3363,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-la-louviere/contact.html",
-            "sha256": "7c56bfc8bc275996637b25b1938ba6934a553080449fccb8ccfd659a8b2f07f8",
+            "sha256": "02ea5f2f959ac4186297d3ef5cae766c0ff4bc2cefb7e5ed7f5c9a5ee90096d6",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3381,7 +3381,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-mons/contact.html",
-            "sha256": "2d6879a0943f9e8d40565a8943e57822fad98f8dff0fa9186c31e2cebe5d97d8",
+            "sha256": "c50b0c0a02de3386d4fc8f6a8bc7c8107dee981cc9a9e3d76c00b620df023939",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3399,7 +3399,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-mouscron/contact.html",
-            "sha256": "79ae63a06c20fb590d3db8ffc7549a9b81f6ce91884f92ca441e88f7dce06790",
+            "sha256": "eb0df57d189a6ef8d1fa37484eff487c340ff0f99225c25409ba48990166731b",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3417,7 +3417,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut-division-tournai/contact.html",
-            "sha256": "52874365cc1168a58c71ac0dc49120858f54e726cca49bf6217ba1751894f069",
+            "sha256": "1ead8012ea3101c05e5c6dd8fb966c7e70e82b372057e6cb6cdd9c262beff121",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3426,7 +3426,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/fr/tribunal-du-travail-du-hainaut/contact.html",
-            "sha256": "be9ab07342b3b03262f65fd32376da368af837dc0a4236d9c6dd9def5cef2575",
+            "sha256": "df70e6e77d56b08d607762be64bf508daa2df9315f54d56cfaf186600556afba",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3516,7 +3516,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidshof-antwerpen-afdeling-antwerpen/contact.html",
-            "sha256": "3a7f608bdcf4d6964b392f8abbf27d1a9d00a88de8934b1134cc6105f2412285",
+            "sha256": "4a0ab6a05e1d03830ca95cf134530f2708ca216d51d7ec030cf3cf29ca5e932b",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3534,7 +3534,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidshof-antwerpen-afdeling-hasselt/contact.html",
-            "sha256": "976b18896ebe0f7ffcd27fb9fee3399fa9a8bda32ee491713f7e3477df529f24",
+            "sha256": "06b0342ee9085fd1f39c84e56585129d34b2c161abafa525186b10f4e2e91066",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3543,7 +3543,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidshof-antwerpen/contact.html",
-            "sha256": "5388030047beb65ec37b96fb43e3ddf04d13748d89c945e12ba692844d159300",
+            "sha256": "c6b629b3442635fed62665aa82c51e6707ef057d1a1d8adc376b0d887621fb88",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -3597,8 +3597,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidshof-gent-afdeling-gent.html",
-            "sha256": "ea694ecb84a73a62e216d0e8d7e05332bf80e3907006eec09806858a6683f3f6",
-            "retrieved": "2026-12-08",
+            "sha256": "83426f78f1afe2b973af921cfbf80b41f48da8b63cb5cfd4846abc85363b22dd",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -3723,7 +3723,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/arbeidsrechtbank-antwerpen/contact.html",
-            "sha256": "588701cd6310c863d00708b934632d9e70ef6fecf44cf7af900b8d7bc3310581",
+            "sha256": "be034e268608dfe74026a78c4598b4b12d3b33bbb011fd45e5929516c209ac08",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -4065,7 +4065,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/hof-van-beroep-antwerpen/contact.html",
-            "sha256": "42d873f23151c34575a49d666d49e3d72dde9022c8c06ca616f82ae170dc4fe3",
+            "sha256": "ef7e3f0f9c98b6432c21a7ca6c4e6539cab129782f220b24699fca4fdb526f75",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -4479,8 +4479,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/ondernemingsrechtbank-leuven.html",
-            "sha256": "4bb56fbfbf5be470b1983404830eeef7fd508be9f9ac3ce4a640902f8513a7c6",
-            "retrieved": "2026-12-12",
+            "sha256": "db666b13a5f3324d3619a88a261fe6c617dfa2ceeb0d6befdbf12abe0dce3172",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -4614,8 +4614,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/politierechtbank-limburg-afdeling-beringen.html",
-            "sha256": "f35b5d7a6f1e349460c3b8ef59b5be01d83e03e92c923c4a694d96ec56553ba8",
-            "retrieved": "2026-12-13",
+            "sha256": "ba796ce1024890316cba6cb419e84c387c911c1b28780d3c7077935c18793fbd",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -4965,7 +4965,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen-afdeling-antwerpen/contact.html",
-            "sha256": "c2e923918bffc6594bf8d609b7bd8a44e0ccfeefdcb17a706e478884e37628b3",
+            "sha256": "481b85bf59f7767a9f2f5c9c340413d673a21c5451e6c3b96d67b5adbd2373a7",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -4983,7 +4983,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen-afdeling-mechelen/contact.html",
-            "sha256": "80ef45b07408ced5d50e4dabcab27c7803977efa81fde900b788ac70b373bf25",
+            "sha256": "8591f7366920779001f91a55e141bf9e5e6a2b90b6d41f09e2c88fe50dad05fe",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5001,7 +5001,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen-afdeling-turnhout/contact.html",
-            "sha256": "ca82f54b220b98e2ab855d4b73ffbbb94beda565f90f539271e3c6c27364c65b",
+            "sha256": "3bce510c626e97c7b5b3d3ad21a4eefacc3c9eee17cca6cbc205f83928304075",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5010,7 +5010,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-antwerpen/contact.html",
-            "sha256": "3d8d1ec64701006f996ce6076f6586e4aef4acaab66d5421fe84cb08c5636543",
+            "sha256": "0c00fe843e18510fcb5366b96510838daac0fb44ea9331abe1bbff069b056f64",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5100,8 +5100,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-oost-vlaanderen-afdeling-dendermonde.html",
-            "sha256": "d1bdcef6d2378fa6796eb134fe76944d4a330d4264424aa6f136916e83a0fc01",
-            "retrieved": "2026-12-13",
+            "sha256": "adc1424c160fe923aa4c25853e845187eaaf9f461376111b5a277d05f6312102",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -5127,7 +5127,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-oost-vlaanderen-afdeling-gent/contact.html",
-            "sha256": "f7a116cab6ead0195b79fba0eabe98b1c41ac3d87dc54b33a0c33662b8c4085c",
+            "sha256": "8da9edb48925b705ac2c723e20aa6f36b99f0ea431d672ed76f49f4bca2f4f0f",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5181,7 +5181,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-brugge/contact.html",
-            "sha256": "72e9111910d35868f902812fb445d31a34190c503d1552432c5339ddbb44ed34",
+            "sha256": "7cc827b5b700456a26b710087caa26665ea21085c016e7747ad1acb9d495056f",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5199,7 +5199,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-ieper/contact.html",
-            "sha256": "20344bc236d2d4c1a39b081dc837da684e82c4f9f70beae71119d594a8dcee0b",
+            "sha256": "21f3b6e48598a92f96aa32fa7254437535901134816a7c007ddcd59d4219c191",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5217,7 +5217,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-kortrijk/contact.html",
-            "sha256": "d4e14c46072af58631b5309b93456c14f9407c591c14ed50c318cfffd13b4e61",
+            "sha256": "6f79a757bc82c6a18ff2faf2ece284eeb71c4729b3f31a02e91e398134332d22",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5235,7 +5235,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen-afdeling-veurne/contact.html",
-            "sha256": "2231d8189385bdfe9ef103bc68ccbcb192b9923723f843ab6ef43625625dc15c",
+            "sha256": "f01b0704b99bab4650567f909ad04dd7c6b5f369fd65988e0a0f29fad1dc26d0",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5244,7 +5244,7 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/rechtbank-eerste-aanleg-west-vlaanderen/contact.html",
-            "sha256": "c4054565cb58f10a7912cd3e3fbb7d09a29e2784eef4a6e8a6ee8c265e6a5261",
+            "sha256": "ab6185dbc01be9e58eccc10e251ad2a9861adfcd1ab7cf751a173844456551f9",
             "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
@@ -5298,8 +5298,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-aalst-1.html",
-            "sha256": "945339d43055308a6ef1ba683d3767181d3c6c8193dde14d9b8c63ee03306615",
-            "retrieved": "2026-11-23",
+            "sha256": "93ac058e94d07f197615af375f956cf7967430749b778f1fc188beab55e53c2e",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -5316,8 +5316,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-aalst-2.html",
-            "sha256": "1c280a9db39f5cf43d2543388af039438c4e5d0897768868b61849562009787d",
-            "retrieved": "2026-11-23",
+            "sha256": "7e33e06abd9475359fb0c6cfdfec144494933f6bfacf5140e3aec4f08cd4a553",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -5550,8 +5550,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-beveren-kruibeke-zwijndrecht.html",
-            "sha256": "0c3e07c5a8e4a35dbe62911c72be53bbe87e7615043f15853b0dc8874932744a",
-            "retrieved": "2026-11-23",
+            "sha256": "b30a5863cf086c8011572ad71bafb7396aa204aaa20f473808e45ec2f17c1edb",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -5784,8 +5784,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-deinze.html",
-            "sha256": "38132d0578ae3537898a18ebecc0eb0a0775ccb09e71f3869cdc8da7ee2dfb59",
-            "retrieved": "2026-11-23",
+            "sha256": "25088c34153f48d698ba6f81a5f4ce2f893d5761d8d8f95a95faac36bb6980c6",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -5802,8 +5802,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-dendermonde.html",
-            "sha256": "7993f626c0666bb2fadc35e2235895a83eac996f1b73e41728e7a2ea765117a5",
-            "retrieved": "2026-11-23",
+            "sha256": "0889b51e9d7d297ea88b6a68540afd4cbb7d7628327404feccca570b4eecbf9e",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -5856,8 +5856,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-eeklo.html",
-            "sha256": "61e9fed4662771f52dbad917aa5bebf72333af598a613dd10a7f23aca6f5732a",
-            "retrieved": "2026-11-23",
+            "sha256": "8f9a2c10fb9730f54652950f467f80b900859af9d31c343a5908fa6f18a94921",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -5982,8 +5982,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-gent-1.html",
-            "sha256": "f73c1ce26f26661a4921e07fd6ab25c8d1614a5a01d952f8b5905c4142aa4c86",
-            "retrieved": "2026-11-23",
+            "sha256": "fce30453a1f35472d0a4610c33bd6d654b66f1db8f5f1ff37a0ae1058bc3e027",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6000,8 +6000,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-gent-2.html",
-            "sha256": "c735e2115eb79f68bf5dcd195cfa7c4eaaefe09bc8836b5c85a288a927f39924",
-            "retrieved": "2026-11-23",
+            "sha256": "8d50dfbc1649d72588573570e4d7728d21f5759b406e02f12a13dccc8aa1b09e",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6018,8 +6018,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-gent-3.html",
-            "sha256": "a989f8ea319ef2b641753d297bd3ba61a5e01c46c416fa123824f3cf722e43a6",
-            "retrieved": "2026-11-23",
+            "sha256": "dc4b3689b05768637c9dd25ddc0333edcb9125c3632fe0e824ab8c0e19bd51a6",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6036,8 +6036,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-gent-4.html",
-            "sha256": "554022c6f1a23c93ddb978add3472c52a19628827cec1c417f38a6cef4b4ff7c",
-            "retrieved": "2026-11-23",
+            "sha256": "ba7f88d93138f38aa61db75c8af33d739925ea381e197f9ea7df3c3f4b5a7411",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6054,8 +6054,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-gent-5.html",
-            "sha256": "2d26494e507a93ae38e68b0d96d510b447cf0be3f0841ee2278af35afe07042a",
-            "retrieved": "2026-11-23",
+            "sha256": "573eaf04b9443c837e59f23e7a246e42d1db411fb3ba66a9ab68769e378f4ddc",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6072,8 +6072,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-geraardsbergen.html",
-            "sha256": "865ae54762dc927b4afd6ae2dae9295b1b9fab6586b7f21f3af9bd8ba75262c2",
-            "retrieved": "2026-11-23",
+            "sha256": "0112df221bc2e0fd44c3ca2ff7bc365365b059f351fec723ff0aa8e0cf60ee90",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6108,8 +6108,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-hamme.html",
-            "sha256": "13eb357c8f9055f70ddcab10b8003e0c3a0b35f625d3791ae805e9d9b70de84c",
-            "retrieved": "2026-11-23",
+            "sha256": "131802da99f7ffba1db31d9c74900276bb43b7f4254d558fdb337ab049c8c5ac",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6180,8 +6180,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-herzele.html",
-            "sha256": "1c82fa15f0dd0e5fde4f6f2f13e42c5dcb28135c49ac44ea89006a4d3bb875c9",
-            "retrieved": "2026-11-23",
+            "sha256": "4a961993c8454faaa8db7d0533c5a963aec1499719732cefbc49bfcff94098db",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6432,8 +6432,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-lokeren.html",
-            "sha256": "729e0b5bdae5cab470453ff1c15eba39f53db47299091666986c61b2fa4a2b41",
-            "retrieved": "2026-11-23",
+            "sha256": "1398f4ea1f9500aff07056dbcb1c94e959c9e071c94b90940fa087eb7333e476",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6522,8 +6522,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-merelbeke-melle.html",
-            "sha256": "49016ef66cbe2fe6e6782d81092753fd39ce14df8a69ba70fe14f89d7be4821a",
-            "retrieved": "2026-11-23",
+            "sha256": "759880a97ea893eef52d855a716b7ba2929a19f531b09f6bd73c688b80bf8451",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6558,8 +6558,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-ninove.html",
-            "sha256": "377a033377175b0a763adc4b2985da274e9c8b575f04624f4a7cba0ce13831bd",
-            "retrieved": "2026-11-23",
+            "sha256": "ee3a79d522d76b3229dbf82814b1712af743fcd1d766a945c423ffb861ce7769",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6612,8 +6612,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-oudenaarde.html",
-            "sha256": "5348f49431f231dee1966d717237ebe128c3ae74839f5d119e0d386363c71beb",
-            "retrieved": "2026-11-23",
+            "sha256": "ffd9d6943ba9482b85edd7cba28af5e8993afd460e7bf7f5663be750716e18e6",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -6810,8 +6810,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-sint-niklaas.html",
-            "sha256": "7b9ccc8ab0e2695cbdab8511e1cc5d7d883428e71e8b5dcfe3fac247f84c67b9",
-            "retrieved": "2026-11-23",
+            "sha256": "ad6f5a3b6d6b77cbe0c947436c0aec165e61726328116e8deea242fc44f88ad3",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -7080,8 +7080,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-wetteren.html",
-            "sha256": "37e8a7e7271f4dde291b214c76ce96c85079a2cbfdf750ceb77e70fc43129c21",
-            "retrieved": "2026-11-23",
+            "sha256": "8c90a03ecc85f10c62867aaffe8843e1c8e882ef68ea9bcc039a786fca82d45e",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -7152,8 +7152,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerecht-zelzate.html",
-            "sha256": "bab0751bf5cf39326ce2a461f3aaae5a138bbd8fcc8f9d72f78899e0057f8beb",
-            "retrieved": "2026-11-23",
+            "sha256": "2c69c8178538868baa97cfc6e8cc0c117a3cd38460afd5e04cf20df1d227be7d",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -7260,8 +7260,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "www.tribunaux-rechtbanken.be/nl/vredegerechten-oost-vlaanderen.html",
-            "sha256": "58390b3086c90282d9a7709b2924f84e09143b3032fbed873b1a67a9173d8457",
-            "retrieved": "2026-11-23",
+            "sha256": "90d4f545f2a8c2b79623f703f6c10c7e010623f56c22ada57f157ead5357659e",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {

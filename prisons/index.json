@@ -367,8 +367,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "justitie.belgium.be/de/themen/gefaengnisse/belgische_gefaengnisse/haftanstalt/haftanstalt_forest.html",
-            "sha256": "4be9cd80a5a5299bfdba62d298c6fbc92a1840c6a914e0bd67fd5d4fda2267c0",
-            "retrieved": "2026-11-23",
+            "sha256": "d9bfa5affc95ede8c80bae3931a8b204ab4d91a441cc84a36a2dfaf359a3268d",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -417,8 +417,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "justitie.belgium.be/fr/themes_et_dossiers/prisons/prisons_belges/maisons_de_d_tention/adres_maison_de_d_tention_forest.html",
-            "sha256": "c96ed6de3b36207ba7ab054e9fdaf9f55437434bc41805f95514d19157732dfb",
-            "retrieved": "2026-11-23",
+            "sha256": "b626ec69514fff9fa2a7f845562614315b29a4391ec86c3f3daa8188681e4f99",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
@@ -833,8 +833,8 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "justitie.belgium.be/nl/themas_en_dossiers/gevangenissen/belgische_gevangenissen/detentiehuizen/adres_detentiehuis_vorst.html",
-            "sha256": "2dcead4a1b88683e4dea09c42a0cf7b68ea98fddbaa1608919e6488d7504b339",
-            "retrieved": "2026-11-23",
+            "sha256": "461b50bd6c54c4a18273ae2a49d3b30384398380de3b1688372c3ee8d63c30df",
+            "retrieved": "2026-12-16",
             "checked": "2026-12-16"
         },
         {
