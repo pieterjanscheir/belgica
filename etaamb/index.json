@@ -6,261 +6,243 @@
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10.html",
-            "sha256": "1bcb2d3d0d1ddf18de77ec7f667653a57c8dac3d09ff5cb1cceec8cc87b8ec77",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
-        },
-        {
-            "url": "https://etaamb.openjustice.be/nl/pub/2026/10/15.html",
-            "status": 200,
-            "contentType": "text/html; charset=UTF-8",
-            "file": "etaamb.openjustice.be/nl/pub/2026/10/15.html",
-            "sha256": "5d0a9cece8b278568b433545ae1ca0047cbcef4c55da18a6901d99e11b6f8dd0",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
-        },
-        {
-            "url": "https://etaamb.openjustice.be/nl/pub/2026/10/16.html",
-            "status": 200,
-            "contentType": "text/html; charset=UTF-8",
-            "file": "etaamb.openjustice.be/nl/pub/2026/10/16.html",
-            "sha256": "c0b293894f95408d40c6ad269f9530087413c9d35e4914b70e00c4633a1cfdcc",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "f1993f3fd53a0612a2651bf7ca36efc38a4db05ede80e056f2b69f5b032ed67c",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/19.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/19.html",
-            "sha256": "8457593f91f170dc7100b617b6aca9ed6a3570a033900d7e862d921423480cc3",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "d04b085656882ee967b28027d73e22b026ec009176a13b462798b5526efeeb7e",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/20.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/20.html",
-            "sha256": "b6ab45db3c918782c4c8a4a8144788439243bb8f104694ca9b88ad2121d38834",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "e766c268b2054b0dcd999e0efa26ce86ef52f2a2680c17f38e0a9d2b9c44a139",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/21.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/21.html",
-            "sha256": "93162ae05aa002d0460d1615c802d06e71c0d6d1f624652c9f39bd6c27d18bd5",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "d1c4e75165080fa1c228c897898f7f122a5111a1e3051277ab8a2877eee177ea",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/22.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/22.html",
-            "sha256": "172c5ab81290e4a185e5b45b8af6927f3bcb860aa92ff43690708fce237c5b52",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "da9f3163c734771056b1559b2fbd1fd8e00118ddcffb30acd0d0b740b59dc654",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/23.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/23.html",
-            "sha256": "49e6b17a05a0bf00f5f286ef44d1cc436270ff39fe108ee8337e392ddd2c67ec",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "6408906dcb4728434e9309862c87b871825335bfe04c31dcca960223c6ca37e1",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/26.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/26.html",
-            "sha256": "4b740efe463fd9676b0978f9b2f75e4f23f9f54b230690830505570d3f6605aa",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "a50589a341169e62a54531efb41a8a3719fbd98db68dc3615cc5babff8e4a5f8",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/27.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/27.html",
-            "sha256": "c6495a58ffe42f09e1705ff46dcd00404813dc94dc512ac5205b493021540d04",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "f3aa7fce025a6b6674c4fa2aa2dfddc1b557450710f5abed102fd8977bc665d0",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/28.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/28.html",
-            "sha256": "a42b8c87079e452ec160360e0d3c210299c1820dd58686e51358bf9a48bfc2c6",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "02a69925ec8ce59c927455ff219f366be559d53bfb11a5e85faa42f5e0962811",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/29.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/29.html",
-            "sha256": "b1df548717133bb0f1e323b627b7b43e3dc9e294ab7ce8ece8b8f777899edcfa",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "cdf13e0faa73e42be7994825495e68aa32b757cb3f61dd81018bfff6664f7e63",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/10/30.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/10/30.html",
-            "sha256": "82a801c34b87e613484f18b492d24543e1f4b01374c9def7049c4700986bcf94",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "e159db34672a89fd3946e3750e45db0e374ff3d3cd966b021f6d2c4fe7de6f00",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11.html",
-            "sha256": "b5bb71b7f6fabf46ce2e8ba7223d34743710f432654b90f9688477bdaf112f12",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "be1a3fd76a30c216db21e071a33551468e33f8fc21ae9917e4acff8175be8e2f",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/03.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/03.html",
-            "sha256": "a66939b73109a4cc177e48511608496828df828558685a65b5d09d6b0ee09be7",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "182f19019e73fe6aa0942d4c264c1ba74edf9421358a2328a8bd2dd151d8eb1a",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/04.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/04.html",
-            "sha256": "9fb2ed768f08a5809334df65eba89e0fc75094f3e8e870257a58be19d9491527",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "c01e4d455e7fc89980f786a0e036d1d625b6e8666d367492884527f436222215",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/05.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/05.html",
-            "sha256": "7a18cc3600e6820e1253db87cd2583d256d97feb9534c2e54cab16698ab2a127",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "e41db04887b7ded017b4e494d38d0fb678521b7c86c1b6ba786f1cc52321f350",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/06.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/06.html",
-            "sha256": "2d346d5551cc3ef99b08ef8b7bbc7d4733af06ee191a5ba7bbc950859bce49eb",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "e9517cef070ec7999d6dd9a6cc6e9ae5e8dbecc7f1da79d7bc27af3805225f31",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/09.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/09.html",
-            "sha256": "ec9bf79154512f8721c0e1aa28e4826a184a18072b72504e24a894212c4e28a5",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "4382323beab31c11b1c14d328984aa9d8c0116924fea2cd4f0373c6fc32e85e4",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/10.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/10.html",
-            "sha256": "f59682f2d9318969ff46c8b7a8e545767bf34cbbabc89bf84ed7d3cdc79ee42e",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "d9f921adf28b122be1daa6f42b3f5b034c88ec850c9dcdb5251fb782d3d49ae2",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/12.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/12.html",
-            "sha256": "1f31d45f28be64afed0785c0e35458d392614f2dc62b2ed47ec1f48e15371cad",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "0e8c00787022f11d4af453a111ef59db37f41b717b559899300e197a75394adc",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/13.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/13.html",
-            "sha256": "15abd87fbdde2c87fca3a1709a1a6fdefa2aa50784d598bb4f681f0d25ccde81",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "c0a57d2f5ee2979a22c7af507f419f022f074aab440a37d98f9432379ebffdff",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/16.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/16.html",
-            "sha256": "1ec7aae4404e6c026b1bb1cad7f0a80cf666d8dff0cc46583fae8005d3cdf255",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "5f0d4eece4a625fdd0075d6ddcae9bce749d99c07187a6a88709f5936a6ec0f9",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/17.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/17.html",
-            "sha256": "2fcf60577c79859f0b2da24431f192a8ad2aa9fd70972c6576d194f36b6815e9",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "039d460227803108532bf115b624eb46edfc6d4492b159ee93cdab58bafaa65c",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/18.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/18.html",
-            "sha256": "545d04c587536f5dfd4727a4cfbfc1a2a4990d63bb0bbe4865d0d418b3e187a5",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "b11cdcf39190eb576ef9a208bdad06f92914c3417225c42625bb69efbf3005be",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/19.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/19.html",
-            "sha256": "31f776c3b2cf07aa9739e5a3ba5646dddd09e3f9c3e2ce1aa19c6288f5383103",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "e7acaad07d4fc6604a5c04fe8497dff5b1902beb56dfcb70713338d7b9baf332",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/20.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/20.html",
-            "sha256": "c6691575285ab098f4d17d5998d158432e1a344b30b84e4b1031b2a70f42b541",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "d6004e9819b156108d81f317312f4a4c85ccae1eb4b4ffc928779cd241d447ec",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/11/23.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/11/23.html",
-            "sha256": "28db425ea6cad4fe143c3fe21ff93a9bfc05eb1a38f6c73ff5ab7dd411f7ba1f",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "16ddc5e905b67f8ad4c41690febcbf671975f553ab1e0b0faa1325cb0df72b91",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/pub/2026/12.html",
             "status": 200,
             "contentType": "text/html; charset=UTF-8",
             "file": "etaamb.openjustice.be/nl/pub/2026/12.html",
-            "sha256": "cc5e3e46780f12f9f6910adc63187f125fc8cae194312329faaee258f80b3d8f",
-            "retrieved": "2026-12-14",
-            "checked": "2026-12-14"
+            "sha256": "9fce80bf6a47fa1ef1256f9a75ba422b1f283ed052d6571c9830fef3195ff08e",
+            "retrieved": "2026-12-17",
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-03-mei-2024_n2026007467.html",
@@ -269,7 +251,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-03-mei-2024_n2026007467.html",
             "sha256": "91b258c2054b1863bfd1922442b39c9778dccec748ff3cefae93092bfc1fc2a2",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-08-oktober-2026_n2026007652.html",
@@ -278,7 +260,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-08-oktober-2026_n2026007652.html",
             "sha256": "ce4da12798ae709da1bc2e45efde32d0b93b552cabfd0d878ac0be30b7ba1f44",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-11-december-2025_n2026007509.html",
@@ -287,7 +269,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-11-december-2025_n2026007509.html",
             "sha256": "5a65797982b1c90b5246a607f33c30c29f9f830fd5336cc2a5ea236b118b7de8",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-12-juni-2026_n2026007629.html",
@@ -296,7 +278,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-12-juni-2026_n2026007629.html",
             "sha256": "90d4dc896911cd496732c3523cee252563d26edc308ebbf0e262fb3dd23c71aa",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-13-november-2026_n2026008400.html",
@@ -305,7 +287,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-13-november-2026_n2026008400.html",
             "sha256": "e5ddd3bbd762e96af02eae2e00434ff0ea52a52a53d5acfef27c53ad554fa9ff",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-15-juli-2026_n2026007508.html",
@@ -314,7 +296,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-15-juli-2026_n2026007508.html",
             "sha256": "cb70517c0d301fc1a0f6d6e3c9c708bdef366e36f1c356961b405dc58d55ace1",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-15-oktober-2026_n2026007869.html",
@@ -323,7 +305,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-15-oktober-2026_n2026007869.html",
             "sha256": "bdc2e1b3f250c235fb01c9da0c71b92effd8da338261b936c36566c18fed208f",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-15-oktober-2026_n2026008029.html",
@@ -332,7 +314,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-15-oktober-2026_n2026008029.html",
             "sha256": "bcad1def0205c719e47bcaf5ca40eef59c520931856671c0ffef03738cc0854f",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-16-oktober-2025_n2026007492.html",
@@ -341,7 +323,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-16-oktober-2025_n2026007492.html",
             "sha256": "427a5226818eebe78a372ee54a8bbeecd66853adc3fa4b8d049d6aa9cdbb1020",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-18-mei-2024_n2026007568.html",
@@ -350,7 +332,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-18-mei-2024_n2026007568.html",
             "sha256": "fdc2500e83487ad47a0a3afde21ada4f51dffff76467fe061c770be728b306d8",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-19-december-2025_n2026007755.html",
@@ -359,7 +341,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-19-december-2025_n2026007755.html",
             "sha256": "fe7902c65c7dee026896c5561a6ca1b4ba1c81df42afb3f21ba24e21293525a4",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-19-oktober-2026_n2026007940.html",
@@ -368,7 +350,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-19-oktober-2026_n2026007940.html",
             "sha256": "6deff24c2ad879ed3c8eb51c5e438b1e9744931b0b25d39d4e51384105fa4b62",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-20-juli-2026_n2026007893.html",
@@ -377,7 +359,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-20-juli-2026_n2026007893.html",
             "sha256": "570ae730b2190c36704fd0ec9340368cff686ebf6197c26aaaf34836af2e658c",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-23-april-2026_n2026007682.html",
@@ -386,7 +368,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-23-april-2026_n2026007682.html",
             "sha256": "3be86a6ebefce9f81cb3783c67c11e232d1ca31617ce4cb86a20f69b50f827c7",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-25-oktober-2026_n2026007968.html",
@@ -395,7 +377,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-25-oktober-2026_n2026007968.html",
             "sha256": "853bbc0106f417855fee68f1d022b73471c8da06ddac764840965b2cf6e4b439",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-25-oktober-2026_n2026007970.html",
@@ -404,7 +386,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-25-oktober-2026_n2026007970.html",
             "sha256": "7a979233468fe884fb23b9cdf1e0f32a4ccd266fce139aa3361110b02e3a04a9",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-25-oktober-2026_n2026007979.html",
@@ -413,7 +395,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-25-oktober-2026_n2026007979.html",
             "sha256": "0b4138d7cadd22a93b6765568febef4dafae4bcdecd801a7e13518a8cda10f4a",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-25-oktober-2026_n2026007980.html",
@@ -422,7 +404,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-25-oktober-2026_n2026007980.html",
             "sha256": "0adf4e2d4943d676597e3e2208f001da1e31477177f4d00b77f086ae25349ec6",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-26-april-2024_n2026007305.html",
@@ -431,7 +413,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-26-april-2024_n2026007305.html",
             "sha256": "225c041cae8699b7f999228aabe37ed80efc49ca78be7cc249c935dba290725c",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-27-oktober-2026_n2026007801.html",
@@ -440,7 +422,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-27-oktober-2026_n2026007801.html",
             "sha256": "628b295c9a300e64dcec307196d2c618db0bd06a91a9fef6579b9ae5ee83fd5f",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-27-september-2026_n2026007560.html",
@@ -449,7 +431,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-27-september-2026_n2026007560.html",
             "sha256": "4664dcaf5cc7e5ac24bea4fff5f2b20b5f04c8a5175378d7135058edb17110aa",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-28-juni-2026_n2026008298.html",
@@ -458,7 +440,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-28-juni-2026_n2026008298.html",
             "sha256": "d00935cb0dc701bc1e9ce55464cb6d8e37a7c77d47ccf6881c76502d615ad5a2",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-28-oktober-2026_n2026008351.html",
@@ -467,7 +449,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-28-oktober-2026_n2026008351.html",
             "sha256": "30831a12ccc90b539db80a3692331822271a18de7542ec47ae151ae61221f439",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-28-oktober-2026_n2026008352.html",
@@ -476,7 +458,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-28-oktober-2026_n2026008352.html",
             "sha256": "3e501fc1f2d0e09fa34bb3a7ac2a262ac69390e6591385c7ff792896a8176422",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-29-oktober-1846_n2026008209.html",
@@ -485,7 +467,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-29-oktober-1846_n2026008209.html",
             "sha256": "98c97ddfdfd41d13edcdac3f7fb002d23de40e7e83753b663fb5f021f19e459a",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-30-april-2026_n2026007799.html",
@@ -494,7 +476,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-30-april-2026_n2026007799.html",
             "sha256": "36643b6e96a50dae1566cd686d735ef56ef7d1324dabcefa24b427c2e17777c0",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-30-mei-2026_n2026008148.html",
@@ -503,7 +485,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-30-mei-2026_n2026008148.html",
             "sha256": "5e806a56001cc611a70abab375411363872837c76d84ceb84af6fbc0819fda90",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         },
         {
             "url": "https://etaamb.openjustice.be/nl/wet-van-30-oktober-2026_n2026008479.html",
@@ -512,7 +494,7 @@
             "file": "etaamb.openjustice.be/nl/wet-van-30-oktober-2026_n2026008479.html",
             "sha256": "549debe7f12986ab363caa6d06c1bab4f7c0fe0545bca428ea0d3a4ea3b8fb2d",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-14"
+            "checked": "2026-12-17"
         }
     ]
 }
