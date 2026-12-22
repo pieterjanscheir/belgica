@@ -129,14 +129,22 @@ point-in-polygon 判定であり、1 回の検索は約 1 ミリ秒です。住�
 
 ```python
 import json
+from datetime import date
 from shapely.geometry import Point, shape
 
 boundaries = json.load(open("data/canton-boundaries.json"))
-polygons = {b["canton"]: shape(b["geometry"]) for b in boundaries}
 
-def cantons_at(lon: float, lat: float) -> list[str]:
+def applies_on(record: dict, day: str) -> bool:
+    return record.get("validFrom", day) <= day <= record.get("validTo", day)
+
+def cantons_at(lon: float, lat: float, day: str | None = None) -> list[str]:
+    day = day or date.today().isoformat()
     point = Point(lon, lat)
-    return [canton for canton, polygon in polygons.items() if polygon.covers(point)]
+    return [
+        b["canton"]
+        for b in boundaries
+        if applies_on(b, day) and shape(b["geometry"]).covers(point)
+    ]
 
 cantons_at(3.7268, 51.053)  # ['gent-1']
 ```

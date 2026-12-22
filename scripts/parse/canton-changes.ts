@@ -28,8 +28,8 @@ export interface CantonArea {
 export interface CantonChange {
     /** The first day the law applies */
     from: string
-    /** The law: its numac in the Official Journal, its title, and where to read it */
-    law: { numac: string; title: string; url: string }
+    /** The law: its numac in the Official Journal, its title, where to read it and when it was read */
+    law: { numac: string; title: string; url: string; retrieved: string }
     /** The cantons it changes, by id */
     cantons: Record<string, { before: CantonArea; after: CantonArea }>
 }
@@ -46,6 +46,7 @@ export const CANTON_CHANGES: readonly CantonChange[] = [
             numac: '2026009528',
             title: 'Wet van 9 december 2026, art. 2',
             url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/12/09/2026009528/staatsblad',
+            retrieved: '2026-12-22',
         },
         cantons: {
             tielt: {
@@ -133,9 +134,14 @@ export function applyCantonChanges(
             const version = (area: CantonArea, validity: Validity) =>
                 dated({ ...canton, ...area }, validity)
             const annex = { municipalities: canton.municipalities, territory: canton.territory }
+            // The annex's text may not have the change yet: the new version cites the law itself
+            const source = { url: law.url, retrieved: law.retrieved }
             versions.set(id, [
                 version(side === 'before' ? annex : before, { validTo: dayBefore(from) }),
-                version(side === 'after' ? annex : after, { validFrom: from }),
+                {
+                    ...version(side === 'after' ? annex : after, { validFrom: from }),
+                    sources: [...(canton.sources ?? []), source],
+                },
             ])
         }
         if (sides.size > 1)

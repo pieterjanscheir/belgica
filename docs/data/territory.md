@@ -108,7 +108,7 @@ has `getCantonTerritory(id)`; `belgica/territory` keeps the full records.
 | `municipalities`       | `{ municipality, partial? }[]` | Municipalities covered, by REFNIS code; `partial: true` when only part is                                      |
 | `territory`            | `{ nl, fr }`                   | The canton's area, verbatim from the annex                                                                     |
 | `legalBasis`           | `{ url, provision }`           | Where the law defines it: the annex's ELI and the section, e.g. `Bijvoegsel art. 1, afdeling 6.15` (Gent 4)    |
-| `sources`              | `{ url, retrieved }[]`?        | The official German text the German name is taken from                                                         |
+| `sources`              | `{ url, retrieved }[]`?        | The official German text a German name is taken from; the law that gave the canton its new area                |
 
 ```ts
 interface Canton {
@@ -122,7 +122,7 @@ interface Canton {
     municipalities: { municipality: MunicipalityId; partial?: boolean }[]
     territory: Bilingual // the canton's area, verbatim from the annex
     legalBasis: { url: string; provision: string } // the annex's ELI, and the section
-    sources?: SourceRef[] // the official German text, for a canton with a German name
+    sources?: SourceRef[] // the official German text of a German name, or the law that changed the area
 }
 ```
 
