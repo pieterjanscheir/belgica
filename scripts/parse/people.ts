@@ -86,6 +86,17 @@ const NAME_SHAPED_LABEL = new RegExp(
     'u',
 )
 
+/** Two capitalised words with only a name's particles between them, or a title before a word */
+const NAME_IN_TEXT = new RegExp(`\\p{Lu}[\\p{L}'-]*\\.?\\s${PARTICLE}\\p{Lu}[\\p{L}'-]+`, 'u')
+const TITLE_IN_TEXT =
+    /(?<!\p{L})(?:mr|mme|madame|monsieur|mevr|mevrouw|dhr|de heer|herr|frau)\.?\s+\p{L}/iu
+
+/**
+ * Whether a text may name a person. Errs on the side of yes, for text that would be published
+ * as it is: "Hof van Beroep" counts too.
+ */
+export const mayNamePerson = (raw: string) => NAME_IN_TEXT.test(raw) || TITLE_IN_TEXT.test(raw)
+
 /** A label's words, each also with only its letters: 'Fosses-la-Ville' is 'fosseslaville' too */
 const labelWords = (part: string) =>
     fold(part)

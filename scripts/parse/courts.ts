@@ -210,6 +210,9 @@ const ASSIZE_AREAS: Record<string, string> = {
     'vlaams-brabant': 'brussel',
 }
 
+/** Whether a page is one under this contact page */
+export const isUnder = (contactUrl: string, url: string) => url.startsWith(contactUrl + '/')
+
 export interface Report {
     unreadable: string[]
     unmatched: string[]
@@ -289,8 +292,16 @@ export function buildCourts(root: string, dataDir = 'data'): { courts: Court[]; 
         }
         const subPages = contactSubPages(contact, contactUrl).flatMap((url) => {
             const body = snapshots.text(url)
-            if (body === undefined) report.unreadable.push(`${url}: no good snapshot`)
-            return body === undefined ? [] : [{ url, body }]
+            if (body === undefined) {
+                report.unreadable.push(`${url}: no good snapshot`)
+                return []
+            }
+            // A link that redirects may end at another court's page
+            if (!isUnder(contactUrl, snapshots.entry(url)?.finalUrl ?? url)) {
+                report.unreadable.push(`${url}: leads to a page that isn't this court's`)
+                return []
+            }
+            return [{ url, body }]
         })
         const page = readCourtPage(entry.url, home, contact, subPages)
         report.unreadable.push(...page.unreadable.map((u) => `${entry.url}: ${u}`))

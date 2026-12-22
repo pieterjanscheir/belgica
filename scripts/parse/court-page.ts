@@ -18,7 +18,7 @@
 import { parse, type HTMLElement } from 'node-html-parser'
 
 import { clean, toAddress, toE164, toEmail, toIban } from './normalize.ts'
-import { withoutPeople } from './people.ts'
+import { mayNamePerson, withoutPeople } from './people.ts'
 import type { Address, Contact, ContactType } from './types.ts'
 
 export interface CourtPage {
@@ -215,21 +215,44 @@ const SERVICE_NUMBER =
 /** The page on the opening hours, by its title */
 const HOURS_TITLE = /^(openingsuren|heures d'ouverture|öffnungszeiten)(?!\p{L})/iu
 
-/** The address in a link to Google Maps, when the text around the link has its street and number */
-function mapsAddress(block: HTMLElement): Address | undefined {
+/** A label that opens with what a service is called */
+const SERVICE_LABEL =
+    /^(?:dienst|griffie|service|greffe|secretariaat|secrétariat|onthaal|accueil|kanzlei)(?!\p{L})/iu
+const FAX_LABEL = /^(?:(?:tele)?fax|télécopie)$/i
+
+/** Whether a label names a service, and nothing in it may be a person's name */
+const namesService = (label: string) => SERVICE_LABEL.test(label) && !mayNamePerson(label)
+
+const escaped = (raw: string) => raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** Whether a text gives this street with this number right after it: "Koophandelsplein (nr. 23)" */
+function saysStreet(raw: string, street: string): boolean {
+    const [, name, number] = /^(.*\D)\s+(\d\S*)$/.exec(street) ?? []
+    if (!name || !number) return false
+    return new RegExp(
+        `(?<!\\p{L})${escaped(name)}[\\s,(]*(?:(?:nr|nummer|numéro|no|n°)\\.?\\s*)?${escaped(number)}(?![\\p{L}\\d]|\\s*[-–/]\\s*\\d)`,
+        'iu',
+    ).test(raw)
+}
+
+/**
+ * The address in a link to Google Maps, when the text around the link gives the same street and
+ * number; a link that says something else is reported
+ */
+function mapsAddress(block: HTMLElement, url: string, unreadable: string[]): Address | undefined {
     for (const a of block.querySelectorAll('a[href*="/maps/place/"]')) {
-        const place = /\/maps\/place\/([^/?#]+)/.exec(a.getAttribute('href') ?? '')?.[1]
-        if (!place) continue
-        let lines: string[]
+        const place = /\/maps\/place\/([^/?#]+)/.exec(a.getAttribute('href') ?? '')?.[1] ?? ''
+        let lines: string[] = []
         try {
             lines = decodeURIComponent(place.replaceAll('+', ' ')).split(',')
         } catch {
-            continue
+            // Not an address: reported below
         }
         const address = toAddress(lines)
-        const words = new Set(text(a.parentNode).split(/[^\p{L}\p{N}]+/u))
-        if (address?.street.split(/[^\p{L}\p{N}]+/u).every((word) => words.has(word)))
-            return address
+        if (address && saysStreet(text(a.parentNode), address.street)) return address
+        unreadable.push(
+            `${url}: a map link's address isn't in the text beside it, and was not read`,
+        )
     }
     return undefined
 }
@@ -237,8 +260,8 @@ function mapsAddress(block: HTMLElement): Address | undefined {
 /**
  * One page under the contact page: the numbers in its text, the address it links to on a map,
  * and, on the page about them, the opening hours. A number gets the service named beside it, or
- * else the page's own subject when it's the only one there ("Onthaal hof van beroep Gent"); any
- * other number is reported and left out.
+ * else the page's own subject when it's the only one on the page ("Onthaal hof van beroep
+ * Gent"); any other number is reported and left out, as is one beside what may be a person's name.
  */
 function readSubPage(
     { url, body }: { url: string; body: string },
@@ -248,37 +271,45 @@ function readSubPage(
     const doc = parse(body)
     const title = clean(doc.querySelector('title')?.textContent ?? '').replace(SITE_SUFFIX, '')
     const at = title.toLowerCase().indexOf(court.toLowerCase())
-    const subject = at > 0 ? title.slice(0, at).trim() : undefined
+    const subject = title.slice(0, Math.max(at, 0)).trim()
     const blocks = doc.querySelectorAll('main .paragraph--type--text')
     const contacts: Contact[] = []
+    /** Numbers with a label that doesn't name a service: never the page's subject instead */
+    const refused = new Set<string>()
+    const add = (label: string, number: string) => {
+        const value = toE164(number)
+        if (!value) return
+        if (FAX_LABEL.test(label)) contacts.push({ type: 'fax', value })
+        else if (namesService(label)) contacts.push({ type: 'phone', value, label })
+        else refused.add(value)
+    }
     let address: Address | undefined
+    const published = new Set<string>()
     for (const block of blocks) {
-        address ??= mapsAddress(block)
-        const found = new Map<string, string>()
+        address ??= mapsAddress(block, url, unreadable)
         for (const item of block.querySelectorAll('li')) {
             const [, label, number] = LABELLED_NUMBER.exec(text(item)) ?? []
-            const phone = toE164(number ?? '')
-            if (label && phone) found.set(phone, label)
+            if (label && number) add(label, number)
         }
-        for (const [, label = '', number = ''] of text(block).matchAll(SERVICE_NUMBER)) {
-            const phone = toE164(number)
-            if (phone) found.set(phone, label)
-        }
-        const others = [
-            ...new Set(
-                block
-                    .querySelectorAll('p, li')
-                    .flatMap((line) => numbers(text(line)))
-                    .filter((phone) => !found.has(phone)),
-            ),
-        ]
-        const [only] = others
-        if (only && others.length === 1 && found.size === 0 && subject) found.set(only, subject)
-        else if (others.length > 0)
-            unreadable.push(`${url}: ${others.length} numbers written as text were not read`)
-        for (const [value, label] of found) contacts.push({ type: 'phone', value, label })
+        for (const [, label = '', number = ''] of text(block).matchAll(SERVICE_NUMBER))
+            add(label, number)
+        for (const line of block.querySelectorAll('p, li'))
+            for (const phone of numbers(text(line))) published.add(phone)
     }
-    const hours = HOURS_TITLE.test(title) ? clean(blocks.map((b) => text(b)).join(' ')) : ''
+    const read = new Set(contacts.map((c) => c.value))
+    const others = [...published].filter((phone) => !read.has(phone))
+    const [only] = others
+    if (only && published.size === 1 && refused.size === 0 && namesService(subject))
+        contacts.push({ type: 'phone', value: only, label: subject })
+    else if (others.length > 0)
+        unreadable.push(`${url}: ${others.length} numbers written as text were not read`)
+
+    let hours = HOURS_TITLE.test(title) ? clean(blocks.map((b) => text(b)).join(' ')) : ''
+    // The text is published as it is, so nothing in it may be about a person
+    if (hours.includes('@') || numbers(hours).length > 0 || mayNamePerson(hours)) {
+        unreadable.push(`${url}: the opening hours may hold a name or a contact, and were not read`)
+        hours = ''
+    }
     return { ...(address ? { address } : {}), contacts, ...(hours ? { hours } : {}) }
 }
 
@@ -344,19 +375,20 @@ export function readCourtPage(
 
     // What the contact page doesn't give, from the pages under it
     const usedSubPages: string[] = []
-    const had = { address: !!address, contacts: contacts.length > 0, hours: hours !== '' }
+    const had = new Set(contacts.map((c) => c.type))
     for (const subPage of subPages) {
         const read = readSubPage(subPage, title, unreadable)
         let used = false
-        if (!had.address && !address && read.address) {
+        if (!address && read.address) {
             address = read.address
             used = true
         }
-        if (!had.contacts && read.contacts.length > 0) {
-            contacts.push(...read.contacts)
+        const missing = read.contacts.filter((c) => !had.has(c.type))
+        if (missing.length > 0) {
+            contacts.push(...missing)
             used = true
         }
-        if (!had.hours && !hours && read.hours) {
+        if (!hours && read.hours) {
             hours = read.hours
             used = true
         }

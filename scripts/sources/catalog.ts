@@ -90,7 +90,7 @@ const courts: Source = {
     name: 'courts',
     description: 'tribunaux-rechtbanken.be: every court and division, with its contact pages',
     hosts: ['www.tribunaux-rechtbanken.be'],
-    async fetch(get) {
+    async fetch(get, keep) {
         const pages = new Set<string>()
         for (const list of COURT_LISTS) {
             const res = await get(list)
@@ -107,7 +107,17 @@ const courts: Source = {
         for (const page of [...pages].sort()) {
             await get(page)
             const contact = await get(page + '/contact')
-            for (const url of contactSubPages(html(contact), page + '/contact')) await get(url)
+            for (const url of contactSubPages(html(contact), page + '/contact')) {
+                try {
+                    await get(url)
+                } catch (error) {
+                    // One of these pages only adds to its court's record: without it, the walk
+                    // still saves every other court, and the page keeps its last snapshot
+                    if (!(error instanceof DisallowedError || error instanceof UnreachableError))
+                        throw error
+                    keep(url, error.message)
+                }
+            }
         }
     },
 }

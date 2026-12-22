@@ -1,7 +1,7 @@
 // The parsers end to end, on trimmed copies of real pages in test/fixtures/sources
 import { describe, expect, it } from 'vitest'
 
-import { buildCourts, parseTitle, placeAndNumber } from '../../scripts/parse/courts.ts'
+import { buildCourts, isUnder, parseTitle, placeAndNumber } from '../../scripts/parse/courts.ts'
 import {
     buildHousesOfJustice,
     buildPrisons,
@@ -9,6 +9,14 @@ import {
 } from '../../scripts/parse/places.ts'
 
 const root = 'test/fixtures/sources'
+
+describe('isUnder', () => {
+    it("refuses a redirect to another court's page", () => {
+        const contact = 'https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact'
+        expect(isUnder(contact, `${contact}/4852`)).toBe(true)
+        expect(isUnder(contact, contact.replace('gent', 'antwerpen') + '/4852')).toBe(false)
+    })
+})
 
 describe('buildCourts', () => {
     const { courts, report } = buildCourts(root)

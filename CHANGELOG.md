@@ -9,7 +9,7 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
 
 ### Fixed
 
-- The court of appeal of Ghent has its address, phone numbers and opening hours again. They were
+- The court of appeal of Ghent has its address, phone numbers and published opening hours again. They were
   missing since 0.12.0: its contact page became a menu to pages under it, which the parser now
   reads. The data build now also reports a court that loses its address, contacts or opening
   hours, instead of dropping them without a word.

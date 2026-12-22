@@ -289,6 +289,41 @@ describe('contactSubPages', () => {
     })
 })
 
+describe('courts source', () => {
+    const courts = sources.find((s) => s.name === 'courts')
+    const portal = 'https://www.tribunaux-rechtbanken.be'
+    const gent = `${portal}/nl/hof-van-beroep-gent`
+    const mons = `${portal}/nl/hof-van-beroep-mons`
+    const pages = {
+        [`${portal}/nl/hoven/hof-van-beroep`]: {
+            body: `<main><a href="${gent}">Gent</a><a href="${mons}">Mons</a></main>`,
+        },
+        [`${gent}/contact`]: { body: `<main><a href="${gent}/contact/1">x</a></main>` },
+    }
+    const failing = (error: Error) => {
+        const { get, ...rest } = site(pages, 0)
+        return {
+            ...rest,
+            get: (url: string) => (url === `${gent}/contact/1` ? Promise.reject(error) : get(url)),
+        }
+    }
+
+    it.each([new DisallowedError('disallowed'), new UnreachableError('unreachable')])(
+        "goes on when a page under a contact page can't be fetched: %s",
+        async (error) => {
+            const { get, keep, fetched, kept } = failing(error)
+            await courts?.fetch(get, keep)
+            expect(kept).toEqual([`${gent}/contact/1`])
+            expect(fetched).toContain(`${mons}/contact`)
+        },
+    )
+
+    it('stops on any other error', async () => {
+        const { get, keep } = failing(new Error('another host'))
+        await expect(courts?.fetch(get, keep)).rejects.toThrow(/another host/)
+    })
+})
+
 describe('every source', () => {
     it('lists the hosts it may request, and starts on one of them', async () => {
         for (const source of sources) {
