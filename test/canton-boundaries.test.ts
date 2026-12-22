@@ -12,7 +12,7 @@ import {
 import { NGI_CANTONS } from '../scripts/sources/catalog'
 import { CANTON_CORRECTIONS, STATBEL_SECTORS } from '../scripts/parse/canton-corrections'
 import { appliesOn, cantons, getMunicipality } from '../src'
-import { today as todayInBelgium } from '../src/time'
+import { today as todayInBelgium, type Validity } from '../src/time'
 
 const today = todayInBelgium()
 const current = cantonBoundaries.filter((b) => appliesOn(b, today))
@@ -57,16 +57,28 @@ function interiorPoint([exterior = []]: Ring[]): [number, number] {
 
 describe('canton boundaries', () => {
     it('has one boundary for every canton, and a canton for every boundary', () => {
-        expect(current.map((b) => b.id).sort()).toEqual(cantons.map((c) => c.id).sort())
+        // On every day a version starts or ends, and today
+        const days = [...cantons, ...cantonBoundaries]
+            .flatMap((x) => [x.validFrom, x.validTo])
+            .filter((day) => day !== undefined && day >= cantonBoundariesCoverage.from)
+        for (const day of new Set([today, ...days] as string[])) {
+            const ids = (list: readonly ({ id: string } & Validity)[]) =>
+                list
+                    .filter((x) => appliesOn(x, day))
+                    .map((x) => x.id)
+                    .sort()
+            expect(ids(cantonBoundaries), day).toEqual(ids(cantons))
+        }
         for (const b of cantonBoundaries) expect(b.canton, b.id).toBe(b.id)
     })
 
     it("carries the NGI's object id and canton code, prefixed per language around Brussels", () => {
-        const ids = new Set<string>()
+        // The versions of a canton are made from one object
+        const ids = new Map<string, string>()
         for (const b of cantonBoundaries) {
             expect(b.ngiId, b.id).toMatch(/^\{[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}\}$/)
-            expect(ids.has(b.ngiId), b.id).toBe(false)
-            ids.add(b.ngiId)
+            expect(ids.get(b.ngiId) ?? b.id, b.id).toBe(b.id)
+            ids.set(b.ngiId, b.id)
             // The same six digits in both languages; an N/F prefix in Brussels-Capital, and in
             // Sint-Genesius-Rode
             expect(b.cantonCode.nl, b.id).toMatch(/^N?\d{6}$/)
@@ -85,9 +97,6 @@ describe('canton boundaries', () => {
 
     it('cites the NGI file every record was read from, and the law and outline of a correction', () => {
         // From the data, not the list: a correction the NGI has caught up with applies nowhere
-        const urls = new Map<string, string[]>(
-            cantonBoundaries.map((b) => [b.id, b.sources.map((s) => s.url)]),
-        )
         for (const b of cantonBoundaries) {
             const laws = CANTON_CORRECTIONS.filter((c) => c.from === b.id || c.to === b.id).map(
                 (c) => c.law.url,
@@ -95,12 +104,14 @@ describe('canton boundaries', () => {
             expect(
                 [[NGI_CANTONS], ...laws.map((law) => [NGI_CANTONS, law, STATBEL_SECTORS])],
                 b.id,
-            ).toContainEqual(urls.get(b.id))
+            ).toContainEqual(b.sources.map((s) => s.url))
             expect(b.sources[0]?.retrieved, b.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
         }
         // Both cantons of a correction cite it, or neither does
+        const cited = (id: string) =>
+            cantonBoundaries.filter((b) => b.id === id).map((b) => b.sources.length)
         for (const { from, to } of CANTON_CORRECTIONS)
-            expect(urls.get(from)?.length, `${from} → ${to}`).toBe(urls.get(to)?.length)
+            expect(cited(from), `${from} → ${to}`).toEqual(cited(to))
     })
 
     // A million positions: collected in plain loops, with one assertion at the end
@@ -158,13 +169,15 @@ describe('canton boundaries', () => {
         // A point of one canton inside the edge of another leaves a gap or sliver where they
         // meet: the cut of a correction must keep the points the neighbours share
         const corrected = new Set(CANTON_CORRECTIONS.flatMap((c) => [c.from, c.to]))
+        // The last versions: those the dated corrections made
+        const latest = cantonBoundaries.filter((b) => b.validTo === undefined)
         const points = new Set(
-            current.flatMap((b) =>
+            latest.flatMap((b) =>
                 b.geometry.coordinates.flat(2).map(([lon, lat]) => `${lon},${lat}`),
             ),
         )
         const onEdge: string[] = []
-        for (const b of current.filter((x) => corrected.has(x.canton)))
+        for (const b of latest.filter((x) => corrected.has(x.canton)))
             for (const ring of b.geometry.coordinates.flat())
                 for (let i = 1; i < ring.length; i++) {
                     const [p, q] = [ring[i - 1], ring[i]]
@@ -207,6 +220,18 @@ describe('getCantonBoundary', () => {
 })
 
 describe('findCantonsAt', () => {
+    // Law of 9 December 2026: the whole municipality, so its four villages
+    it.each([
+        ['Dentergem', 3.4166, 50.9645],
+        ['Markegem', 3.4, 50.9467],
+        ['Oeselgem', 3.4317, 50.9345],
+        ['Wakken', 3.3994, 50.9325],
+    ])('puts %s in Tielt until 2026, in Waregem from 2027', (_, lon, lat) => {
+        const at = (on: string) => findCantonsAt(lon, lat, { on }).map((c) => c.id)
+        expect(at('2026-12-31')).toEqual(['tielt'])
+        expect(at('2027-01-01')).toEqual(['waregem'])
+    })
+
     // Places in split cities whose canton the annex's text settles, and what the NGI's
     // boundaries say about them. The text is quoted in each canton's `territory`.
     it.each([

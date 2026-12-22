@@ -19,6 +19,8 @@
  * https://github.com/pieterjanscheir/belgica/issues/52), and Statbel's file from the network
  * (with the `unzip` command). The sources workflow runs it before the other parsers, so a law
  * that changes the annex comes in through the data pull request once Justel's text includes it.
+ * A law that moves municipalities from a given day on is listed in scripts/parse/canton-changes.ts,
+ * which gives the cantons it changes a version before and one after that day.
  * It also records the date Justel's text of the annex is updated to in
  * scripts/parse/annex-version.json, so the sources run can tell which laws on etaamb the cantons
  * don't include yet.
@@ -30,6 +32,8 @@ import { join } from 'node:path'
 import { germanCantonNames } from './german-canton-names.ts'
 import { toId } from './id.ts'
 import { readAnnex } from './parse/annex.ts'
+import { applyCantonChanges } from './parse/canton-changes.ts'
+import type { Canton } from '../src/territory.ts'
 
 /** The annex's ELI: its own Belgian Official Journal number (numac), not the Justel file number */
 const ANNEX_ELI = 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101058/justel'
@@ -442,6 +446,8 @@ const ids = parsed.map((c) => c.id)
 for (const id of Object.keys(germanCantonNames))
     if (!ids.includes(id)) errors.push(`German name for unknown canton ${id}`)
 for (const id of ids.filter((id, i) => ids.indexOf(id) !== i)) errors.push(`Duplicate id ${id}`)
+const dated = applyCantonChanges(parsed as Canton[])
+errors.push(...dated.problems)
 
 if (errors.length) {
     console.error(errors.join('\n'))
@@ -460,11 +466,12 @@ write(
         region,
     })),
 )
-write('cantons.json', parsed)
+write('cantons.json', dated.cantons)
 writeFileSync(
     new URL('parse/annex-version.json', import.meta.url),
     JSON.stringify({ eli: ANNEX_ELI, consolidatedTo }, null, 4) + '\n',
 )
+for (const note of dated.notes) console.log(`change: ${note}`)
 console.log(
     `${parsed.length} cantons, ${municipalities.length} municipalities, from the annex as updated to ${consolidatedTo}`,
 )

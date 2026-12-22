@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { CANTON_CHANGES } from '../scripts/parse/canton-changes.ts'
 import { germanCantonNames } from '../scripts/german-canton-names.ts'
 import { isPersonalEmail, withoutPersonName } from '../scripts/parse/people.ts'
 
@@ -185,7 +186,7 @@ describe('data integrity', () => {
         const served = current
             .filter((c) => c.type === 'justice-of-the-peace' && c.kind === 'court')
             .map((c) => c.canton)
-        expect([...served].sort()).toEqual(cantons.map((c) => c.id).sort())
+        expect([...served].sort()).toEqual([...new Set(cantons.map((c) => c.id))].sort())
         for (const c of courts.filter((c) => c.type === 'justice-of-the-peace')) {
             const canton = cantons.find((k) => k.id === c.canton)
             expect(canton?.arrondissement, c.id).toBe(c.arrondissement)
@@ -337,7 +338,19 @@ describe('German canton names', () => {
             expect(canton.name.de).toBe(german?.name)
             expect(canton.sources).toEqual(german?.sources)
         }
-        expect(cantons.filter((c) => c.sources !== undefined)).toEqual(withGerman)
+        // The only other sources: the law that changed a canton, on its version from that day
+        const changed = CANTON_CHANGES.flatMap(({ from, law, cantons: areas }) =>
+            Object.keys(areas).map((id) => ({ id, from, law })),
+        )
+        for (const { id, from, law } of changed)
+            expect(
+                cantons.find((c) => c.id === id && c.validFrom === from)?.sources,
+                id,
+            ).toContainEqual({ url: law.url, retrieved: law.retrieved })
+        const others = cantons.filter((c) => c.sources && !withGerman.includes(c))
+        expect(others.map((c) => `${c.id} ${c.validFrom}`).sort()).toEqual(
+            changed.map(({ id, from }) => `${id} ${from}`).sort(),
+        )
     })
 })
 

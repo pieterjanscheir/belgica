@@ -8,6 +8,7 @@
  */
 import { readFileSync } from 'node:fs'
 
+import { appliesOn, today, type Validity } from '../../src/time.ts'
 import { toId } from '../id.ts'
 import { isCourtPage } from '../sources/catalog.ts'
 import { Snapshots } from '../sources/store.ts'
@@ -113,7 +114,7 @@ interface Named {
     id: string
     name: Partial<Record<Lang, string>>
 }
-interface Canton extends Named {
+interface Canton extends Named, Validity {
     arrondissement: string
     number?: number
     municipalities: { municipality: string }[]
@@ -226,7 +227,9 @@ export interface Report {
 
 export function buildCourts(root: string, dataDir = 'data'): { courts: Court[]; report: Report } {
     const snapshots = new Snapshots(root, 'courts')
-    const cantons = read(`${dataDir}/cantons.json`) as Canton[]
+    // One version of each canton: the areas below name cantons by id
+    const day = today()
+    const cantons = (read(`${dataDir}/cantons.json`) as Canton[]).filter((c) => appliesOn(c, day))
     const arrondissements = read(`${dataDir}/arrondissements.json`) as Arrondissement[]
     const report: Report = {
         unreadable: [],

@@ -172,6 +172,18 @@ describe('annexSignals', () => {
         ])
     })
 
+    it('leaves out a law the cantons already include', () => {
+        expect(
+            annexSignals({
+                amendments: [law],
+                lastPublication: '2026-11-04',
+                version: { eli: '', consolidatedTo: '2023-01-12' },
+                included: [law.numac],
+                today,
+            }),
+        ).toEqual([])
+    })
+
     it('says so when etaamb went quiet or could not be read', () => {
         const version = { eli: '', consolidatedTo: '2024-05-28' }
         expect(

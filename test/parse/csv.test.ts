@@ -41,7 +41,8 @@ describe('toCsv', () => {
 describe('tables', () => {
     it('has a row for every record', () => {
         expect(tables['courts']).toHaveLength(347)
-        expect(tables['cantons']).toHaveLength(162)
+        // 162 cantons; Tielt and Waregem have two versions, before and from 1 January 2027
+        expect(tables['cantons']).toHaveLength(164)
         for (const [name, rows] of Object.entries(tables))
             expect(rows.length, name).toBeGreaterThan(0)
     })

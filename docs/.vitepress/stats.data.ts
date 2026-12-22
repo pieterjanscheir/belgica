@@ -120,6 +120,7 @@ export default {
     load(): Stats {
         const today = toDay(new Date())
         const current = courts.filter((c) => appliesOn(c, today))
+        const currentCantons = cantons.filter((c) => appliesOn(c, today))
         const currentPostalCodes = postalCodes.filter((p) => appliesOn(p, today))
         const codes = new Map<string, number>()
         for (const p of currentPostalCodes)
@@ -131,8 +132,9 @@ export default {
             divisions: current.filter((c) => c.type === type && c.kind !== 'court').length,
         }))
         return {
-            cantons: cantons.length,
-            splitCantons: cantons.filter((c) => c.municipalities.some((m) => m.partial)).length,
+            cantons: currentCantons.length,
+            splitCantons: currentCantons.filter((c) => c.municipalities.some((m) => m.partial))
+                .length,
             municipalities: municipalities.length,
             courts: {
                 total: current.length,

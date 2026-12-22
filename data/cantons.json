@@ -3185,6 +3185,7 @@
   },
   {
     "id": "tielt",
+    "validTo": "2026-12-31",
     "arrondissement": "west-vlaanderen",
     "name": {
       "nl": "Tielt",
@@ -3219,6 +3220,47 @@
       "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101058/justel",
       "provision": "Bijvoegsel art. 1, afdeling 7.7"
     }
+  },
+  {
+    "id": "tielt",
+    "validFrom": "2027-01-01",
+    "arrondissement": "west-vlaanderen",
+    "name": {
+      "nl": "Tielt",
+      "fr": "Tielt"
+    },
+    "seat": {
+      "nl": "Tielt",
+      "fr": "Tielt"
+    },
+    "municipalities": [
+      {
+        "municipality": "37011"
+      },
+      {
+        "municipality": "37020"
+      },
+      {
+        "municipality": "37021"
+      },
+      {
+        "municipality": "37022"
+      }
+    ],
+    "territory": {
+      "nl": "De stad Tielt en de gemeenten Ardooie, Pittem en Wingene",
+      "fr": "La ville de Tielt et les communes d'Ardooie, de Pittem et de Wingene"
+    },
+    "legalBasis": {
+      "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101058/justel",
+      "provision": "Bijvoegsel art. 1, afdeling 7.7"
+    },
+    "sources": [
+      {
+        "url": "https://www.ejustice.just.fgov.be/eli/wet/2026/12/09/2026009528/staatsblad",
+        "retrieved": "2026-12-22"
+      }
+    ]
   },
   {
     "id": "torhout",
@@ -3504,6 +3546,7 @@
   },
   {
     "id": "waregem",
+    "validTo": "2026-12-31",
     "arrondissement": "west-vlaanderen",
     "name": {
       "nl": "Waregem",
@@ -3535,6 +3578,50 @@
       "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101058/justel",
       "provision": "Bijvoegsel art. 1, afdeling 7.16"
     }
+  },
+  {
+    "id": "waregem",
+    "validFrom": "2027-01-01",
+    "arrondissement": "west-vlaanderen",
+    "name": {
+      "nl": "Waregem",
+      "fr": "Waregem"
+    },
+    "seat": {
+      "nl": "Waregem",
+      "fr": "Waregem"
+    },
+    "municipalities": [
+      {
+        "municipality": "34013"
+      },
+      {
+        "municipality": "34040"
+      },
+      {
+        "municipality": "37002"
+      },
+      {
+        "municipality": "37010"
+      },
+      {
+        "municipality": "37017"
+      }
+    ],
+    "territory": {
+      "nl": "De steden Harelbeke en Waregem en de gemeenten Dentergem, Oostrozebeke en Wielsbeke",
+      "fr": "Les villes de Harelbeke et de Waregem et les communes de Dentergem, d'Oostrozebeke et de Wielsbeke"
+    },
+    "legalBasis": {
+      "url": "https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101058/justel",
+      "provision": "Bijvoegsel art. 1, afdeling 7.16"
+    },
+    "sources": [
+      {
+        "url": "https://www.ejustice.just.fgov.be/eli/wet/2026/12/09/2026009528/staatsblad",
+        "retrieved": "2026-12-22"
+      }
+    ]
   },
   {
     "id": "veurne",

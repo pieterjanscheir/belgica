@@ -4,7 +4,7 @@
  * the build moves the area itself.
  *
  * Each correction names a sub-municipality (deelgemeente, the former municipality before the
- * 1977 mergers) whose outline is kept in scripts/parse/corrections/, made from Statbel's
+ * 1977 mergers) or a whole municipality, whose outline is kept in scripts/parse/corrections/, made from Statbel's
  * statistical sectors by `pnpm build:correction-areas`. The part of that outline that lies in the
  * `from` canton moves to the `to` canton, so the cantons still cover Belgium once, without gaps or
  * overlaps. Where the NGI's line and Statbel's differ by a few metres, the cut leaves slivers of
@@ -13,29 +13,40 @@
  * Once the NGI's `from` canton no longer holds the area, the correction does nothing. When the
  * `to` canton holds it, the build says the correction can be removed; when it doesn't, the NGI
  * drew the area somewhere else, and the build stops.
+ *
+ * A correction with a `since` is for a law that applies from a day the boundaries cover: both
+ * cantons get a version until the day before, with the area in the `from` canton, and one from
+ * that day on, with the area in the `to` canton. The NGI's file has one of the two, and the build
+ * makes the other, so such a correction stays when the NGI catches up (canton-changes.ts does the
+ * same for the cantons themselves).
  */
 import { readFileSync } from 'node:fs'
 import polygonClipping from 'polygon-clipping'
 
-import { area } from './boundaries.ts'
+import { area, signedArea } from './boundaries.ts'
 import type { MultiPolygonRings, Position } from './geopackage.ts'
+import { dated, dayBefore } from './retire.ts'
 import type { CantonBoundary, MultiPolygon } from './types.ts'
 
 /** Where the outlines of the sub-municipalities come from */
 export const STATBEL_SECTORS =
     'https://statbel.fgov.be/sites/default/files/files/opendata/Statistische%20sectoren/sh_statbel_statistical_sectors_3812_20260101.geojson.zip'
-/** The day the outlines were made from STATBEL_SECTORS, and the laws last checked */
-export const STATBEL_SECTORS_RETRIEVED = '2026-11-04'
-
 export interface CantonCorrection {
     /** The canton the NGI still draws the area in */
     from: string
     /** The canton the law puts it in */
     to: string
-    /** The sub-municipality that moved: Statbel's code (`cd_sub_munty`) and its name */
-    subMunicipality: { code: string; name: string }
+    /** The first day the law applies, for a day the boundaries cover (cantonBoundariesCoverage) */
+    since?: string
+    /**
+     * What moved: the code Statbel gives the sub-municipality (`cd_sub_munty`, '44021L') or the
+     * whole municipality (its REFNIS code, '37002'), and its name
+     */
+    place: { code: string; name: string }
     /** The law that moved it, and where to read it */
     law: { title: string; url: string }
+    /** The day the outline was made from STATBEL_SECTORS, and the law last checked */
+    retrieved: string
 }
 
 export const CANTON_CORRECTIONS: readonly CantonCorrection[] = [
@@ -46,19 +57,33 @@ export const CANTON_CORRECTIONS: readonly CantonCorrection[] = [
         // Mariakerke, het" opens the third
         from: 'gent-2',
         to: 'gent-3',
-        subMunicipality: { code: '44021L', name: 'Mariakerke' },
+        place: { code: '44021L', name: 'Mariakerke' },
         law: {
             title: 'Wet van 15 mei 2024, art. 90',
             url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/05/15/2024004698/justel',
         },
+        retrieved: '2026-11-04',
+    },
+    {
+        // Bijvoegsel art. 1, afdeling 7, 7° and 16°, as amended by art. 2 of the law of
+        // 9 December 2026: Dentergem leaves the canton of Tielt for that of Waregem
+        from: 'tielt',
+        to: 'waregem',
+        since: '2027-01-01',
+        place: { code: '37002', name: 'Dentergem' },
+        law: {
+            title: 'Wet van 9 december 2026, art. 2',
+            url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/12/09/2026009528/staatsblad',
+        },
+        retrieved: '2026-12-22',
     },
 ]
 
-/** The file that holds a sub-municipality's outline, by its Statbel code */
+/** The file that holds a place's outline, by its Statbel code */
 export const correctionAreaPath = (code: string) =>
     new URL(`corrections/${code}.json`, import.meta.url)
 
-/** A sub-municipality's outline, as `pnpm build:correction-areas` wrote it */
+/** A place's outline, as `pnpm build:correction-areas` wrote it */
 export function readCorrectionArea(code: string): MultiPolygon {
     return JSON.parse(readFileSync(correctionAreaPath(code), 'utf8')) as MultiPolygon
 }
@@ -147,6 +172,15 @@ export function restoreVertices(
         )
 }
 
+/** Below this area, in square degrees, a hole is an error of the arithmetic: about 0.01 m² */
+const NO_AREA = 1e-12
+
+/** Without the holes that hold nothing, which the union leaves where two lines meet */
+const withoutEmptyHoles = (polygons: MultiPolygonRings): MultiPolygonRings =>
+    polygons.map((polygon) =>
+        polygon.filter((ring, i) => i === 0 || Math.abs(signedArea(ring)) / 2 > NO_AREA),
+    )
+
 const percent = (share: number) => `${(share * 100).toFixed(1)}%`
 
 const rings = (geometry: MultiPolygon) => geometry.coordinates as MultiPolygonRings
@@ -168,13 +202,13 @@ export function applyCorrections(
     const notes: string[] = []
     const problems: string[] = []
     for (const correction of corrections) {
-        const { from, to, subMunicipality } = correction
-        const label = `${subMunicipality.name} (${from} → ${to}, ${correction.law.title})`
+        const { from, to, place } = correction
+        const label = `${place.name} (${from} → ${to}, ${correction.law.title})`
         const source = byId.get(from)
         const target = byId.get(to)
         // A canton without a boundary is reported as missing already
         if (!source || !target) continue
-        const outline = readArea(subMunicipality.code)
+        const outline = readArea(place.code)
         const moved = polygonClipping.intersection(rings(source.geometry), rings(outline))
         const movedArea = area(multiPolygon(moved))
         const share = movedArea / area(outline)
@@ -214,27 +248,79 @@ export function applyCorrections(
         // The law, then where the outline comes from, after the NGI's file
         const sources = (boundary: CantonBoundary) => [
             ...boundary.sources,
-            { url: correction.law.url, retrieved: STATBEL_SECTORS_RETRIEVED },
-            { url: STATBEL_SECTORS, retrieved: STATBEL_SECTORS_RETRIEVED },
+            { url: correction.law.url, retrieved: correction.retrieved },
+            { url: STATBEL_SECTORS, retrieved: correction.retrieved },
         ]
         // The neighbours share the cantons' points, so the cut puts back those it dropped
         const restore = restoreVertices([source.geometry, target.geometry])
         byId.set(from, {
             ...source,
-            geometry: multiPolygon(restore(kept)),
+            geometry: multiPolygon(restore(withoutEmptyHoles(kept))),
             sources: sources(source),
         })
         byId.set(to, {
             ...target,
             geometry: multiPolygon(
-                restore(polygonClipping.union(rings(target.geometry), moved, ...slivers)),
+                restore(
+                    withoutEmptyHoles(
+                        polygonClipping.union(rings(target.geometry), moved, ...slivers),
+                    ),
+                ),
             ),
             sources: sources(target),
         })
         notes.push(
-            `${label}: moved ${percent(share)} of the sub-municipality, ` +
-                `the NGI still draws it in ${from}`,
+            `${label}: moved ${percent(share)} of the area, ` + `the NGI still draws it in ${from}`,
         )
     }
     return { boundaries: boundaries.map((b) => byId.get(b.id) ?? b), notes, problems }
+}
+
+/**
+ * The boundaries with two versions of each canton that a correction with a `since` names: the
+ * area in the `from` canton until the day before, in the `to` canton from that day on. Whichever
+ * of the two the NGI draws, `applyCorrections` makes the other, in one direction or the reverse.
+ */
+export function applyDatedCorrections(
+    boundaries: readonly CantonBoundary[],
+    corrections: readonly CantonCorrection[],
+    readArea: (code: string) => MultiPolygon = readCorrectionArea,
+): { boundaries: CantonBoundary[]; notes: string[]; problems: string[] } {
+    const versions = new Map<string, CantonBoundary[]>()
+    const notes: string[] = []
+    const problems: string[] = []
+    for (const correction of corrections) {
+        const { from, to, since, place, law } = correction
+        if (since === undefined) continue
+        const label = `${place.name} (${from} → ${to} on ${since}, ${law.title})`
+        // The NGI's file has one shape per canton, so it can't tell more than one change apart
+        if (versions.has(from) || versions.has(to)) {
+            problems.push(`${label}: another dated correction names ${from} or ${to} too`)
+            continue
+        }
+        const after = applyCorrections(boundaries, [correction], readArea)
+        const before = applyCorrections(
+            boundaries,
+            [{ ...correction, from: to, to: from }],
+            readArea,
+        )
+        const failed = [...after.problems, ...before.problems]
+        if (failed.length > 0) {
+            problems.push(...failed)
+            continue
+        }
+        for (const id of [from, to]) {
+            const old = before.boundaries.find((b) => b.id === id)
+            const now = after.boundaries.find((b) => b.id === id)
+            // A canton without a boundary is reported as missing already
+            if (!old || !now) continue
+            versions.set(id, [
+                dated(old, { validTo: dayBefore(since) }),
+                dated(now, { validFrom: since }),
+            ])
+        }
+        const moved = after.boundaries.some((b, i) => b !== boundaries[i])
+        notes.push(`${label}: the NGI ${moved ? 'still' : 'now'} draws it in ${moved ? from : to}`)
+    }
+    return { boundaries: boundaries.flatMap((b) => versions.get(b.id) ?? [b]), notes, problems }
 }

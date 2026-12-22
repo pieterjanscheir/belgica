@@ -74,15 +74,20 @@ The geometry is the NGI's, vertex for vertex, apart from the [corrections](#wher
 When a law moves an area to another canton and the NGI hasn't redrawn it yet, the build moves
 it, so a lookup follows the law in force. Each correction is listed in
 `scripts/parse/canton-corrections.ts` with the law that made it. It names a former municipality
-(deelgemeente), whose outline is the union of its statistical sectors in
+(deelgemeente) or a whole municipality, whose outline is the union of its statistical sectors in
 [Statbel's open data](https://statbel.fgov.be/nl/open-data/statistische-sectoren-2026) (CC BY
 4.0). The part of that outline in the old canton goes to the new one, so the cantons still
 cover Belgium once, without gaps or overlaps. Once the NGI redraws the area, the build says the
 correction can go.
 
-| Area       | NGI    | Law    | Since          | Law                                                                                                                                    |
-| ---------- | ------ | ------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Mariakerke | Gent 2 | Gent 3 | 1 January 2025 | [Law of 15 May 2024, art. 90](https://www.ejustice.just.fgov.be/eli/wet/2024/05/15/2024004698/justel) (annex, afdeling 6, 13° and 14°) |
+For a law that applies from a day after the coverage starts, both cantons get two versions: the
+old boundary with a `validTo`, the new one with a `validFrom`. That correction stays, since the
+NGI's file only ever has one of the two.
+
+| Area       | NGI    | Law     | Since          | Law                                                                                                                                          |
+| ---------- | ------ | ------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mariakerke | Gent 2 | Gent 3  | 1 January 2025 | [Law of 15 May 2024, art. 90](https://www.ejustice.just.fgov.be/eli/wet/2024/05/15/2024004698/justel) (annex, afdeling 6, 13° and 14°)       |
+| Dentergem  | Tielt  | Waregem | 1 January 2027 | [Law of 9 December 2026, art. 2](https://www.ejustice.just.fgov.be/eli/wet/2026/12/09/2026009528/staatsblad) (annex, afdeling 7, 7° and 16°) |
 
 ### How cantons are matched to the NGI's features
 
@@ -170,14 +175,22 @@ The file is plain GeoJSON geometry per record, so any GIS reads it. In Python wi
 
 ```python
 import json
+from datetime import date
 from shapely.geometry import Point, shape
 
 boundaries = json.load(open("data/canton-boundaries.json"))
-polygons = {b["canton"]: shape(b["geometry"]) for b in boundaries}
 
-def cantons_at(lon: float, lat: float) -> list[str]:
+def applies_on(record: dict, day: str) -> bool:
+    return record.get("validFrom", day) <= day <= record.get("validTo", day)
+
+def cantons_at(lon: float, lat: float, day: str | None = None) -> list[str]:
+    day = day or date.today().isoformat()
     point = Point(lon, lat)
-    return [canton for canton, polygon in polygons.items() if polygon.covers(point)]
+    return [
+        b["canton"]
+        for b in boundaries
+        if applies_on(b, day) and shape(b["geometry"]).covers(point)
+    ]
 
 cantons_at(3.7268, 51.053)  # ['gent-1']
 ```

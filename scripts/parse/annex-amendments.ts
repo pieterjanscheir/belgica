@@ -13,12 +13,15 @@
  * etaamb is a volunteer project, not the official journal: it says when to look, the cantons
  * still come from Justel. When etaamb stops publishing, the signals say so, since a silent copy
  * would look like a quiet journal.
+ *
+ * A law listed in canton-changes.ts gives no signal: the cantons already include it, from its day.
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { etaambDay, isEtaambLaw } from '../sources/catalog.ts'
 import { Snapshots } from '../sources/store.ts'
+import { CANTON_CHANGES } from './canton-changes.ts'
 
 export interface AnnexVersion {
     /** The annex's ELI on Justel */
@@ -135,16 +138,19 @@ export function annexSignals({
     lastPublication,
     unreadable = [],
     version,
+    included = CANTON_CHANGES.map((change) => change.law.numac),
     today = new Date().toISOString().slice(0, 10),
 }: {
     amendments: readonly Amendment[]
     lastPublication: string | undefined
     unreadable?: readonly string[]
     version: AnnexVersion
+    /** The numacs of the laws the cantons already include, ahead of the annex's text */
+    included?: readonly string[]
     today?: string
 }): string[] {
     const signals = amendments
-        .filter((law) => law.published > version.consolidatedTo)
+        .filter((law) => law.published > version.consolidatedTo && !included.includes(law.numac))
         .map(
             (law) =>
                 `annex: "${law.title}" (numac ${law.numac}, published ${law.published}) ${

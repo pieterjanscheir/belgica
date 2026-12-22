@@ -10,6 +10,8 @@
  *   first build there is no previous data, and no record gets a `validFrom`.
  * - A record that returns after it was retired becomes a new version of the same id: the
  *   retired version stays, the fresh one starts on the day of the walk.
+ * - A record the fresh build has several versions of was dated by the build itself, from a law
+ *   (canton-corrections.ts): those versions replace the previous ones.
  */
 import type { Validity } from '../../src/time.ts'
 
@@ -24,8 +26,8 @@ export function dayBefore(day: string): string {
     return date.toISOString().slice(0, 10)
 }
 
-/** The validity fields first, then the rest, for stable diffs */
-function dated<T extends Dated>(record: T, validity: Validity): T {
+/** The record with this validity: its fields first, then the rest, for stable diffs */
+export function dated<T extends Dated>(record: T, validity: Validity): T {
     const { id, ...rest } = record
     const fields: Partial<Record<keyof Validity, unknown>> = rest
     delete fields.validFrom
@@ -44,12 +46,16 @@ export function carryOver<T extends Dated>(
     day: string,
 ): T[] {
     const freshById = new Map(fresh.map((record) => [record.id, record]))
-    const out: T[] = []
-    const seen = new Set<string>()
+    const count = new Map<string, number>()
+    for (const { id } of fresh) count.set(id, (count.get(id) ?? 0) + 1)
+    const versioned = fresh.filter(({ id }) => (count.get(id) ?? 0) > 1)
+    const out: T[] = [...versioned]
+    const seen = new Set(versioned.map(({ id }) => id))
     const versions = new Map<string, T[]>()
     for (const record of previous)
         versions.set(record.id, [...(versions.get(record.id) ?? []), record])
     for (const [id, list] of versions) {
+        if (seen.has(id)) continue
         seen.add(id)
         const sorted = [...list].sort((a, b) =>
             (a.validFrom ?? '').localeCompare(b.validFrom ?? ''),

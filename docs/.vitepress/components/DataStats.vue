@@ -4,7 +4,7 @@ import {
     appliesOn,
     judicialAreas,
     arrondissements,
-    cantons,
+    cantons as allCantons,
     municipalities,
     findCourts,
     prisons as allPrisons,
@@ -78,6 +78,7 @@ const courts = findCourts({})
 const prisons = allPrisons.filter((p) => appliesOn(p, today))
 const housesOfJustice = allHouses.filter((h) => appliesOn(h, today))
 const postalCodes = allPostalCodes.filter((p) => appliesOn(p, today))
+const cantons = allCantons.filter((c) => appliesOn(c, today))
 const postalCodeCounts = new Map<string, number>()
 for (const p of postalCodes)
     postalCodeCounts.set(p.postalCode, (postalCodeCounts.get(p.postalCode) ?? 0) + 1)
