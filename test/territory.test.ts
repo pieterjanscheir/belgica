@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
+import { dayBefore } from '../scripts/parse/retire'
 import {
+    appliesOn,
     arrondissements,
     cantons,
+    findDivisionsWithJurisdiction,
     getArrondissementForMunicipality,
     getCanton,
     getCantonsForMunicipality,
@@ -16,6 +19,16 @@ import {
     regions,
     territoryCoverage,
 } from '../src'
+import { today } from '../src/time'
+
+// The days a canton starts or ends, and today
+const days = [
+    ...new Set([
+        territoryCoverage.from,
+        today(),
+        ...cantons.flatMap((c) => [c.validFrom, c.validTo].filter((day) => day !== undefined)),
+    ]),
+]
 
 // Statbel province codes per arrondissement. Brussels also has the Halle-Vilvoorde cantons.
 const provincesOf: Record<string, string[]> = {
@@ -41,25 +54,38 @@ describe('territory', () => {
         for (const a of arrondissements) expect(areas, a.id).toContain(a.judicialArea)
     })
 
-    it('has all 162 cantons with unique ids', () => {
-        expect(cantons).toHaveLength(162)
-        expect(new Set(cantons.map((c) => c.id)).size).toBe(cantons.length)
+    it.each(days)('has all 162 cantons with unique ids on %s', (day) => {
+        const on = cantons.filter((c) => appliesOn(c, day))
+        expect(on).toHaveLength(162)
+        expect(new Set(on.map((c) => c.id)).size).toBe(162)
+    })
+
+    it('gives the versions of a canton days that follow each other', () => {
+        for (const id of new Set(cantons.map((c) => c.id))) {
+            const versions = cantons.filter((c) => c.id === id)
+            expect(versions[0]?.validFrom, id).toBeUndefined()
+            versions.slice(1).forEach((version, i) => {
+                expect(version.validFrom, id).toBeDefined()
+                expect(versions[i]?.validTo, id).toBe(dayBefore(version.validFrom ?? ''))
+            })
+        }
     })
 
     it('has the number of cantons per arrondissement that art. 4 of the annex lists', () => {
-        const count = (id: string) => cantons.filter((c) => c.arrondissement === id).length
+        const count = (id: string) =>
+            cantons.filter((c) => c.arrondissement === id && appliesOn(c, today())).length
         expect(count('brussel')).toBe(26)
         expect(count('leuven')).toBe(7)
         expect(count('brabant-wallon')).toBe(5)
         expect(count('eupen')).toBe(2)
     })
 
-    it('puts every municipality wholly in one canton, or splits it over several', () => {
+    it.each(days)('puts every municipality wholly in one canton, or splits it, on %s', (day) => {
         expect(municipalities).toHaveLength(565)
         for (const m of municipalities) {
-            const entries = cantons.flatMap((c) =>
-                c.municipalities.filter((x) => x.municipality === m.id),
-            )
+            const entries = cantons
+                .filter((c) => appliesOn(c, day))
+                .flatMap((c) => c.municipalities.filter((x) => x.municipality === m.id))
             const whole = entries.filter((e) => !e.partial).length
             const partial = entries.filter((e) => e.partial).length
             const label = `${m.name.nl} (${m.id})`
@@ -89,6 +115,23 @@ describe('territory', () => {
             'gent-4',
             'gent-5',
         ])
+    })
+
+    // Law of 9 December 2026, in force on 1 January 2027
+    it('moves Dentergem from the canton of Tielt to that of Waregem on 1 January 2027', () => {
+        const ids = (on: string) => getCantonsForMunicipality('37002', { on }).map((c) => c.id)
+        expect(ids('2026-12-31')).toEqual(['tielt'])
+        expect(ids('2027-01-01')).toEqual(['waregem'])
+        expect(getCanton('tielt', { on: '2026-12-31' })?.territory.nl).toContain('Dentergem')
+        expect(getCanton('tielt', { on: '2027-01-01' })?.territory.nl).not.toContain('Dentergem')
+        expect(getCanton('waregem', { on: '2027-01-01' })?.territory.fr).toContain('de Dentergem,')
+        // The divisions follow the cantons: Brugge has Tielt, Kortrijk has Waregem
+        const division = (on: string) =>
+            findDivisionsWithJurisdiction('37002', 'court-of-first-instance', { on }).map(
+                (c) => c.id,
+            )
+        expect(division('2026-12-31')).toEqual(['court-of-first-instance-west-vlaanderen-brugge'])
+        expect(division('2027-01-01')).toEqual(['court-of-first-instance-west-vlaanderen-kortrijk'])
     })
 
     it('distinguishes a canton name from its seat', () => {

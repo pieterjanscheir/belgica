@@ -21,6 +21,7 @@ import { NGI_CANTONS } from '../sources/catalog.ts'
 import { Snapshots } from '../sources/store.ts'
 import {
     applyCorrections,
+    applyDatedCorrections,
     CANTON_CORRECTIONS,
     type CantonCorrection,
 } from './canton-corrections.ts'
@@ -278,20 +279,29 @@ export function buildCantonBoundaries(
         })
     }
     report.missing = cantons.filter((c) => !boundaries.has(c.id)).map((c) => c.id)
-    const corrected = applyCorrections([...boundaries.values()], corrections, readArea)
-    report.unmatched.push(...corrected.problems)
-    report.corrections = corrected.notes
+    const always = applyCorrections(
+        [...boundaries.values()],
+        corrections.filter((c) => c.since === undefined),
+        readArea,
+    )
+    const corrected = applyDatedCorrections(always.boundaries, corrections, readArea)
+    report.unmatched.push(...always.problems, ...corrected.problems)
+    report.corrections = [...always.notes, ...corrected.notes]
     return {
         boundaries: corrected.boundaries
             .map((boundary) =>
-                boundary === boundaries.get(boundary.id) ?
+                boundary.geometry === boundaries.get(boundary.id)?.geometry ?
                     boundary
                 :   {
                         ...boundary,
                         geometry: toGeoJson(rings(boundary.geometry), boundary.id),
                     },
             )
-            .sort((a, b) => a.id.localeCompare(b.id)),
+            .sort(
+                (a, b) =>
+                    a.id.localeCompare(b.id) ||
+                    (a.validFrom ?? '').localeCompare(b.validFrom ?? ''),
+            ),
         report,
     }
 }
@@ -331,6 +341,8 @@ export function buildArrondissementBoundaries(
 
     const cantonAreas = new Map<string, number>()
     for (const boundary of cantonBoundaries) {
+        // One version of each canton: the versions of a canton lie in the same arrondissement
+        if (boundary.validTo !== undefined) continue
         const canton = cantons.find((c) => c.id === boundary.canton)
         if (!canton) continue
         const sum = cantonAreas.get(canton.arrondissement) ?? 0

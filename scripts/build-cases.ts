@@ -64,9 +64,10 @@ type CourtType = Root.CourtType
 
 const out = process.argv[2] ?? 'python/tests/.cases/parity.json'
 const today = todayInBelgium()
-// The first day of the coverage and today: the territory changes on neither, but a port that
-// ignores the day would pass a single-day test
-const days = [territoryCoverage.from, today]
+// The first day of the coverage, today and the days a canton changes: a port that ignores the day
+// would pass a single-day test
+const changes = cantons.flatMap((c) => c.validFrom ?? [])
+const days = [...new Set([territoryCoverage.from, today, ...changes])]
 const types: CourtType[] = [
     'justice-of-the-peace',
     'police-court',

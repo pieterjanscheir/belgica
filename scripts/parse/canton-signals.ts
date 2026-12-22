@@ -39,9 +39,11 @@ export function cantonSignals({
     today?: string
 }): string[] {
     const signals: string[] = []
-    const before = new Map(previousBoundaries.map((b) => [b.id, JSON.stringify(b.geometry)]))
+    // Per version: a canton with a dated correction has two
+    const version = (b: CantonBoundary) => `${b.id} ${b.validFrom ?? ''}`
+    const before = new Map(previousBoundaries.map((b) => [version(b), JSON.stringify(b.geometry)]))
     for (const boundary of boundaries) {
-        const previous = before.get(boundary.id)
+        const previous = before.get(version(boundary))
         if (previous !== undefined && previous !== JSON.stringify(boundary.geometry))
             signals.push(`canton ${boundary.id}: the NGI's boundary changed`)
     }

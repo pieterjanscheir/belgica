@@ -24,6 +24,7 @@ import {
     getJusticeOfThePeace,
     getPrison,
     today,
+    territoryCoverage,
 } from '../src'
 
 describe('getInterestRate input validation', () => {
@@ -238,8 +239,9 @@ describe('lookups', () => {
 
     it('find every canton through each of its municipalities', () => {
         for (const canton of cantons) {
+            const on = canton.validFrom ?? canton.validTo ?? territoryCoverage.from
             for (const { municipality } of canton.municipalities) {
-                expect(getCantonsForMunicipality(municipality), canton.id).toContain(canton)
+                expect(getCantonsForMunicipality(municipality, { on }), canton.id).toContain(canton)
             }
         }
     })

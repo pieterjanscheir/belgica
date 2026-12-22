@@ -97,21 +97,24 @@ has `getCantonTerritory(id)`; `belgica/territory` keeps the full records.
 
 ### Fields
 
-| Field            | Type                           | Description                                                                                                    |
-| ---------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `id`             | `CantonId`                     | Stable id in the local language, with a number for multi-canton places: `gent-1`, `merelbeke-melle`, `wavre-1` |
-| `arrondissement` | string                         | Arrondissement id                                                                                              |
-| `name`           | `{ nl, fr, de? }`              | Name of the canton as the annex gives it; `de` only where an official German text names it                     |
-| `number`         | number?                        | Canton number in places with several (Gent 1–5)                                                                |
-| `seat`           | `{ nl, fr }`                   | Where the justice of the peace sits; can differ from the name                                                  |
-| `municipalities` | `{ municipality, partial? }[]` | Municipalities covered, by REFNIS code; `partial: true` when only part is                                      |
-| `territory`      | `{ nl, fr }`                   | The canton's area, verbatim from the annex                                                                     |
-| `legalBasis`     | `{ url, provision }`           | Where the law defines it: the annex's ELI and the section, e.g. `Bijvoegsel art. 1, afdeling 6.15` (Gent 4)    |
-| `sources`        | `{ url, retrieved }[]`?        | The official German text the German name is taken from                                                         |
+| Field                  | Type                           | Description                                                                                                    |
+| ---------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `id`                   | `CantonId`                     | Stable id in the local language, with a number for multi-canton places: `gent-1`, `merelbeke-melle`, `wavre-1` |
+| `validFrom`, `validTo` | string?                        | The days the record applies; none: since the coverage starts, or still applies. See [time](/api#time)          |
+| `arrondissement`       | string                         | Arrondissement id                                                                                              |
+| `name`                 | `{ nl, fr, de? }`              | Name of the canton as the annex gives it; `de` only where an official German text names it                     |
+| `number`               | number?                        | Canton number in places with several (Gent 1–5)                                                                |
+| `seat`                 | `{ nl, fr }`                   | Where the justice of the peace sits; can differ from the name                                                  |
+| `municipalities`       | `{ municipality, partial? }[]` | Municipalities covered, by REFNIS code; `partial: true` when only part is                                      |
+| `territory`            | `{ nl, fr }`                   | The canton's area, verbatim from the annex                                                                     |
+| `legalBasis`           | `{ url, provision }`           | Where the law defines it: the annex's ELI and the section, e.g. `Bijvoegsel art. 1, afdeling 6.15` (Gent 4)    |
+| `sources`              | `{ url, retrieved }[]`?        | The official German text the German name is taken from                                                         |
 
 ```ts
 interface Canton {
     id: CantonId // 'gent-1', 'merelbeke-melle'
+    validFrom?: string // '2027-01-01', for a version that starts later than the coverage
+    validTo?: string
     arrondissement: ArrondissementId
     name: Bilingual & { de?: string } // usually the seat, but not always
     number?: number // for places with several cantons (Gent 1–5, …)
@@ -126,6 +129,12 @@ interface Canton {
 - **Ids** follow the local language: Dutch in Flanders and Brussels, French in Wallonia, German
   around Eupen; Brussels, which is bilingual, takes the Dutch name. See [identifiers](/guide/identifiers).
   The justice of the peace links to its canton through its `canton` field.
+- **A canton whose area changes has two versions** under one id: the old one with a `validTo`, the
+  new one with a `validFrom`. So far that's Tielt and Waregem: Dentergem goes from the first to the
+  second on 1 January 2027 ([law of 9 December 2026](https://www.ejustice.just.fgov.be/eli/wet/2026/12/09/2026009528/staatsblad)).
+  The lookups pick the version of the day; filter the `cantons` list with `appliesOn`. A new
+  version's `territory` is the annex's text with the law's change made in it, until Justel's
+  text of the annex includes the change.
 - **Name and seat can differ**: canton `oudergem` sits in Etterbeek.
 - **`partial: true`** marks a municipality that is split over several cantons. The `territory`
   text then says which part (streets, numbers, waterways) belongs to this canton.

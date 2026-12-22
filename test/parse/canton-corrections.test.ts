@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { area } from '../../scripts/parse/boundaries.ts'
 import {
     applyCorrections,
+    applyDatedCorrections,
     CANTON_CORRECTIONS,
     readCorrectionArea,
     type CantonCorrection,
@@ -46,8 +47,9 @@ const of = (boundaries: readonly CantonBoundary[], id: string) => {
 const correction: CantonCorrection = {
     from: 'a',
     to: 'b',
-    subMunicipality: { code: 'X', name: 'Middle' },
+    place: { code: 'X', name: 'Middle' },
     law: { title: 'A law', url: 'https://example.org/law' },
+    retrieved: '2026-11-04',
 }
 
 describe('applyCorrections', () => {
@@ -163,10 +165,57 @@ describe('applyCorrections', () => {
     })
 })
 
+describe('applyDatedCorrections', () => {
+    const dated: CantonCorrection = { ...correction, since: '2027-01-01' }
+    const old = [boundary('a', box(0, 0, 2, 1)), boundary('b', box(2, 0, 3, 1))]
+    const redrawn = [boundary('a', box(0, 0, 1, 1)), boundary('b', box(1, 0, 3, 1))]
+
+    it.each([
+        ['before the NGI redraws it', old, /still draws it in a$/],
+        ['after the NGI redrew it', redrawn, /now draws it in b$/],
+    ])('gives both cantons a version before and after, %s', (_, boundaries, note) => {
+        const result = applyDatedCorrections(boundaries, [dated], () => box(1, 0, 2, 1))
+        expect(result.problems).toEqual([])
+        expect(result.notes).toEqual([expect.stringMatching(note)])
+        expect(
+            result.boundaries.map((b) => [
+                b.id,
+                b.validFrom,
+                b.validTo,
+                Math.round(area(b.geometry) * 1e6) / 1e6,
+            ]),
+        ).toEqual([
+            ['a', undefined, '2026-12-31', 2],
+            ['a', '2027-01-01', undefined, 1],
+            ['b', undefined, '2026-12-31', 1],
+            ['b', '2027-01-01', undefined, 2],
+        ])
+    })
+
+    it('stops when the NGI drew the area in neither canton', () => {
+        const elsewhere = [boundary('a', box(0, 0, 1, 1)), boundary('b', box(2, 0, 3, 1))]
+        const result = applyDatedCorrections(elsewhere, [dated], () => box(1, 0, 2, 1))
+        expect(result.boundaries).toEqual(elsewhere)
+        expect(result.problems.length).toBeGreaterThan(0)
+    })
+
+    it('refuses two dated corrections of one canton, and leaves undated ones alone', () => {
+        const result = applyDatedCorrections(old, [correction, dated, dated], () => box(1, 0, 2, 1))
+        expect(result.problems).toEqual([expect.stringMatching(/another dated correction/)])
+        expect(applyDatedCorrections(old, [correction]).boundaries).toEqual(old)
+    })
+
+    it('skips a canton without a boundary: the build reports it as missing', () => {
+        const [a] = old
+        const only = a ? [a] : []
+        expect(applyDatedCorrections(only, [dated], () => box(1, 0, 2, 1)).problems).toEqual([])
+    })
+})
+
 describe('the corrections', () => {
-    it('have an outline for each sub-municipality, in WGS 84 around its place', () => {
-        for (const { subMunicipality } of CANTON_CORRECTIONS) {
-            const outline = readCorrectionArea(subMunicipality.code)
+    it('have an outline for each place, in WGS 84 around its place', () => {
+        for (const { place } of CANTON_CORRECTIONS) {
+            const outline = readCorrectionArea(place.code)
             expect(outline.type).toBe('MultiPolygon')
             for (const [lon, lat] of outline.coordinates.flat(2)) {
                 expect(lon).toBeGreaterThan(2.5)

@@ -58,6 +58,17 @@ describe('cantonSignals', () => {
         ).toEqual(["canton gent-1: the NGI's boundary changed"])
     })
 
+    it('compares each version of a canton with the same version before', () => {
+        const versions = [
+            { ...boundary('tielt', 1), validTo: '2026-12-31' },
+            { ...boundary('tielt', 2), validFrom: '2027-01-01' },
+        ]
+        const rest = { refnis: [], municipalities: [], today }
+        expect(
+            cantonSignals({ previousBoundaries: versions, boundaries: versions, ...rest }),
+        ).toEqual([])
+    })
+
     it("ignores municipalities of the data that don't apply today", () => {
         expect(
             cantonSignals({

@@ -47,6 +47,15 @@ describe('carryOver', () => {
         ])
     })
 
+    it('takes the versions the build dated itself, instead of the previous ones', () => {
+        const fresh: Rec[] = [
+            { id: 'a', validTo: '2026-12-31', name: 'before' },
+            { id: 'a', validFrom: '2027-01-01', name: 'after' },
+        ]
+        expect(carryOver([{ id: 'a', name: 'old' }], fresh, WALK)).toEqual(fresh)
+        expect(carryOver(fresh, fresh, WALK)).toEqual(fresh)
+    })
+
     it('adds a new version when a retired record is listed again', () => {
         const previous: Rec[] = [
             { id: 'a', validTo: '2026-12-31', name: 'first' },

@@ -185,7 +185,7 @@ describe('data integrity', () => {
         const served = current
             .filter((c) => c.type === 'justice-of-the-peace' && c.kind === 'court')
             .map((c) => c.canton)
-        expect([...served].sort()).toEqual(cantons.map((c) => c.id).sort())
+        expect([...served].sort()).toEqual([...new Set(cantons.map((c) => c.id))].sort())
         for (const c of courts.filter((c) => c.type === 'justice-of-the-peace')) {
             const canton = cantons.find((k) => k.id === c.canton)
             expect(canton?.arrondissement, c.id).toBe(c.arrondissement)

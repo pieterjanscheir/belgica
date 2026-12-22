@@ -16,6 +16,16 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
   `getLatestIndexMonth`. Base 2013 is what the bailiffs' tariff is indexed by: the average of
   August to November 2023 is its starting index, 128.73. The build stops when the file and the
   index the procedural indemnity reads give a month a different value in base 2004.
+- **Dentergem moves from the canton of Tielt to that of Waregem on 1 January 2027** ([law of
+  9 December 2026](https://www.ejustice.just.fgov.be/eli/wet/2026/12/09/2026009528/staatsblad)).
+  Both cantons and both boundaries now have two versions: one with `validTo: '2026-12-31'` and
+  one with `validFrom: '2027-01-01'`. Lookups pick the version of the day, so the justice of the
+  peace changes on 1 January, and with the canton the divisions that hear the case (Brugge until
+  then, Kortrijk after). **These are the first cantons with more than one version**: code that
+  reads the `cantons` or `cantonBoundaries` list itself should filter it with `appliesOn`, or use
+  the lookups. A dated change is listed in `scripts/parse/canton-changes.ts`, so the build no
+  longer depends on when Justel updates the annex
+  ([#161](https://github.com/pieterjanscheir/belgica/issues/161)).
 
 ### Changed
 
