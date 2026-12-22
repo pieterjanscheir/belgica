@@ -10,6 +10,10 @@
  * Some courts write their contacts as text instead: one number to call, then each service's
  * choice in the phone menu and its mailbox. That one shape is read; any other text that holds a
  * mailbox is reported and not guessed at.
+ *
+ * A contact page can also be a menu to pages under it (…/contact/4852), each a text on one
+ * subject: the registries, the reception, the opening hours, the address. Those are read by
+ * readSubPage, only for what the contact page itself doesn't give.
  */
 import { parse, type HTMLElement } from 'node-html-parser'
 
@@ -27,6 +31,8 @@ export interface CourtPage {
     /** Values the parser could not read, for the report */
     unreadable: string[]
     openingHoursText?: string
+    /** The pages under the contact page that a value was read from */
+    subPages: string[]
 }
 
 const SITE_SUFFIX =
@@ -201,7 +207,87 @@ function readMenu(block: HTMLElement, unreadable: string[]): Contact[] {
     ]
 }
 
-export function readCourtPage(url: string, home: string, contact: string): CourtPage {
+/** "griffie bouwzaken: 09 234 54 86", a whole list item */
+const LABELLED_NUMBER = /^([^:]{1,80}?)\s*:\s*([\d\s/.()+-]+)$/
+/** "onze dienst verzoekschriften (09 234 42 18)", inside a sentence */
+const SERVICE_NUMBER =
+    /(?<!\p{L})((?:dienst|griffie|service|greffe)\s[^().,:;]{1,60}?)\s*\(([\d\s/.+-]+)\)/giu
+/** The page on the opening hours, by its title */
+const HOURS_TITLE = /^(openingsuren|heures d'ouverture|öffnungszeiten)(?!\p{L})/iu
+
+/** The address in a link to Google Maps, when the text around the link has its street and number */
+function mapsAddress(block: HTMLElement): Address | undefined {
+    for (const a of block.querySelectorAll('a[href*="/maps/place/"]')) {
+        const place = /\/maps\/place\/([^/?#]+)/.exec(a.getAttribute('href') ?? '')?.[1]
+        if (!place) continue
+        let lines: string[]
+        try {
+            lines = decodeURIComponent(place.replaceAll('+', ' ')).split(',')
+        } catch {
+            continue
+        }
+        const address = toAddress(lines)
+        const words = new Set(text(a.parentNode).split(/[^\p{L}\p{N}]+/u))
+        if (address?.street.split(/[^\p{L}\p{N}]+/u).every((word) => words.has(word)))
+            return address
+    }
+    return undefined
+}
+
+/**
+ * One page under the contact page: the numbers in its text, the address it links to on a map,
+ * and, on the page about them, the opening hours. A number gets the service named beside it, or
+ * else the page's own subject when it's the only one there ("Onthaal hof van beroep Gent"); any
+ * other number is reported and left out.
+ */
+function readSubPage(
+    { url, body }: { url: string; body: string },
+    court: string,
+    unreadable: string[],
+): { address?: Address; contacts: Contact[]; hours?: string } {
+    const doc = parse(body)
+    const title = clean(doc.querySelector('title')?.textContent ?? '').replace(SITE_SUFFIX, '')
+    const at = title.toLowerCase().indexOf(court.toLowerCase())
+    const subject = at > 0 ? title.slice(0, at).trim() : undefined
+    const blocks = doc.querySelectorAll('main .paragraph--type--text')
+    const contacts: Contact[] = []
+    let address: Address | undefined
+    for (const block of blocks) {
+        address ??= mapsAddress(block)
+        const found = new Map<string, string>()
+        for (const item of block.querySelectorAll('li')) {
+            const [, label, number] = LABELLED_NUMBER.exec(text(item)) ?? []
+            const phone = toE164(number ?? '')
+            if (label && phone) found.set(phone, label)
+        }
+        for (const [, label = '', number = ''] of text(block).matchAll(SERVICE_NUMBER)) {
+            const phone = toE164(number)
+            if (phone) found.set(phone, label)
+        }
+        const others = [
+            ...new Set(
+                block
+                    .querySelectorAll('p, li')
+                    .flatMap((line) => numbers(text(line)))
+                    .filter((phone) => !found.has(phone)),
+            ),
+        ]
+        const [only] = others
+        if (only && others.length === 1 && found.size === 0 && subject) found.set(only, subject)
+        else if (others.length > 0)
+            unreadable.push(`${url}: ${others.length} numbers written as text were not read`)
+        for (const [value, label] of found) contacts.push({ type: 'phone', value, label })
+    }
+    const hours = HOURS_TITLE.test(title) ? clean(blocks.map((b) => text(b)).join(' ')) : ''
+    return { ...(address ? { address } : {}), contacts, ...(hours ? { hours } : {}) }
+}
+
+export function readCourtPage(
+    url: string,
+    home: string,
+    contact: string,
+    subPages: { url: string; body: string }[] = [],
+): CourtPage {
     const lang = /^https:\/\/[^/]+\/(nl|fr|de)\//.exec(url)?.[1]
     if (lang !== 'nl' && lang !== 'fr' && lang !== 'de') throw new Error(`No language in ${url}`)
     const homeDoc = parse(home)
@@ -251,10 +337,31 @@ export function readCourtPage(url: string, home: string, contact: string): Court
             )
     }
 
-    const hours = text(doc.querySelector('#list-hours')).replace(
+    let hours = text(doc.querySelector('#list-hours')).replace(
         /^(Openingsuren|Heures d'ouverture|Öffnungszeiten)\s*/i,
         '',
     )
+
+    // What the contact page doesn't give, from the pages under it
+    const usedSubPages: string[] = []
+    const had = { address: !!address, contacts: contacts.length > 0, hours: hours !== '' }
+    for (const subPage of subPages) {
+        const read = readSubPage(subPage, title, unreadable)
+        let used = false
+        if (!had.address && !address && read.address) {
+            address = read.address
+            used = true
+        }
+        if (!had.contacts && read.contacts.length > 0) {
+            contacts.push(...read.contacts)
+            used = true
+        }
+        if (!had.hours && !hours && read.hours) {
+            hours = read.hours
+            used = true
+        }
+        if (used) usedSubPages.push(subPage.url)
+    }
     return {
         url,
         lang,
@@ -264,6 +371,7 @@ export function readCourtPage(url: string, home: string, contact: string): Court
         contacts: dedupe(withoutPeople(contacts, (line) => unreadable.push(line))),
         unreadable,
         ...(hours ? { openingHoursText: hours } : {}),
+        subPages: usedSubPages,
     }
 }
 

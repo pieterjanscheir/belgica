@@ -22,8 +22,14 @@ for (const [i, names] of [
     for (const name of names) DAY_NAMES[name] = i
 }
 
+/** Said of days the schedule leaves out anyway */
+const CLOSED_WEEKEND =
+    /\bin het weekend en op feestdagen is (?:het hof|de rechtbank|de griffie) gesloten\b/g
+/** The court as the subject of the sentence, where most pages name the registry */
+const THE_COURT = /^het hof van (?:beroep|assisen)(?: \p{L}+)? is\b/u
+
 const WORKDAYS =
-    /\b(?:elke werkdag|alle werkdagen|op werkdagen|werkdagen|tous les jours ouvrables|chaque jour ouvrable|les jours ouvrables|jours ouvrables|an werktagen|werktags)\b/g
+    /\b(?:elke werkdag|elke weekdag|alle werkdagen|op werkdagen|werkdagen|tous les jours ouvrables|chaque jour ouvrable|les jours ouvrables|jours ouvrables|an werktagen|werktags)\b/g
 
 // Words that carry no meaning for the schedule
 const FILLER = new Set([
@@ -69,6 +75,8 @@ type Token =
 function tokenize(text: string): Token[] | undefined {
     const s = text
         .toLowerCase()
+        .replace(CLOSED_WEEKEND, ' ')
+        .replace(THE_COURT, ' ')
         .replace(/[–—-]/g, ' - ')
         .replace(WORKDAYS, ' @workdays ')
         // The dashes are spaced out above, so "après-midi" reads "après - midi". `\b` doesn't

@@ -24,6 +24,10 @@ describe('toOpeningHours', () => {
             'Le greffe est ouvert du lundi au vendredi de 8h30 à 12h30 et de 13h30 à 16h.',
             'Mo-Fr 08:30-12:30,13:30-16:00',
         ],
+        [
+            'Het hof van beroep Gent is elke weekdag geopend van 8.30u tot 12.30u en van 13.30u tot 16.00u. In het weekend en op feestdagen is het hof gesloten.',
+            'Mo-Fr 08:30-12:30,13:30-16:00',
+        ],
         ['Montag bis Freitag von 8.30 bis 12.30 Uhr', 'Mo-Fr 08:30-12:30'],
         ['Maandag, dinsdag en donderdag van 9u tot 12u', 'Mo,Tu,Th 09:00-12:00'],
         // Days with no hours, said once, are simply closed

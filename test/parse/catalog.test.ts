@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { isCourtPage, mirrors, type Source, sources } from '../../scripts/sources/catalog.ts'
+import {
+    contactSubPages,
+    isCourtPage,
+    mirrors,
+    type Source,
+    sources,
+} from '../../scripts/sources/catalog.ts'
 import {
     describeError,
     DisallowedError,
@@ -267,6 +273,19 @@ describe('isCourtPage', () => {
             'https://other.example/nl/vredegerecht-gent-1',
         ])
             expect(isCourtPage(url), url).toBe(false)
+    })
+})
+
+describe('contactSubPages', () => {
+    it('takes the numbered pages under the contact page, and no other link', () => {
+        const contact = 'https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact'
+        const page = `<a href="/nl/hof-van-beroep-gent/contact/1">outside main</a><main>
+            <a href="/nl/hof-van-beroep-gent/contact/4853">Onthaal</a>
+            <a href="/nl/hof-van-beroep-gent/contact/4852">Griffies</a>
+            <a href="/nl/hof-van-beroep-gent/contactform">Contactformulier</a>
+            <a href="/nl/hof-van-beroep-gent/4845">Mijn dossier</a>
+            <a href="/nl/hof-van-beroep-antwerpen/contact/9">Another court</a></main>`
+        expect(contactSubPages(page, contact)).toEqual([`${contact}/4852`, `${contact}/4853`])
     })
 })
 

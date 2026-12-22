@@ -237,7 +237,58 @@
     "ecli": [
       "HBGNT"
     ],
-    "contacts": [],
+    "address": {
+      "street": "Koophandelsplein 23",
+      "postalCode": "9000",
+      "city": "Gent",
+      "municipality": "44021"
+    },
+    "contacts": [
+      {
+        "type": "phone",
+        "value": "+3292345485",
+        "label": "griffie burgerlijke zaken"
+      },
+      {
+        "type": "phone",
+        "value": "+3292345486",
+        "label": "griffie bouwzaken"
+      },
+      {
+        "type": "phone",
+        "value": "+3292345487",
+        "label": "griffie commerciële zaken"
+      },
+      {
+        "type": "phone",
+        "value": "+3292345481",
+        "label": "griffie strafzaken – correctioneel"
+      },
+      {
+        "type": "phone",
+        "value": "+3292345488",
+        "label": "griffie jeugd- en familiezaken"
+      },
+      {
+        "type": "phone",
+        "value": "+3292345482",
+        "label": "griffie KI (kamer van inbeschuldigingstelling)"
+      },
+      {
+        "type": "phone",
+        "value": "+3292344218",
+        "label": "dienst verzoekschriften"
+      },
+      {
+        "type": "phone",
+        "value": "+3292345483",
+        "label": "Onthaal"
+      }
+    ],
+    "openingHours": "Mo-Fr 08:30-12:30,13:30-16:00",
+    "openingHoursText": {
+      "nl": "Het hof van beroep Gent is elke weekdag geopend van 8.30u tot 12.30u en van 13.30u tot 16.00u. In het weekend en op feestdagen is het hof gesloten."
+    },
     "website": {
       "nl": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent"
     },
@@ -249,6 +300,22 @@
       {
         "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact",
         "retrieved": "2026-12-04"
+      },
+      {
+        "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact/4852",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact/4853",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact/4854",
+        "retrieved": "2026-12-22"
+      },
+      {
+        "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact/4855",
+        "retrieved": "2026-12-22"
       }
     ]
   },

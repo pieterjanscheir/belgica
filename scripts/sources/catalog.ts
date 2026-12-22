@@ -76,9 +76,19 @@ export const COURT_LISTS = [
 export const isCourtPage = (url: string) =>
     url.startsWith(PORTAL + '/') && /^\/(nl|fr|de)\/[^/]+$/.test(new URL(url).pathname)
 
+/**
+ * The numbered pages a court's contact page links to under itself (…/contact/4852). A contact page
+ * can be a menu to them, with nothing on it: that of the court of appeal of Ghent is, since
+ * December 2026.
+ */
+export const contactSubPages = (page: string, contactUrl: string) =>
+    links(page, contactUrl, { mainOnly: true })
+        .filter((url) => url.startsWith(contactUrl + '/') && /\/contact\/\d+$/.test(url))
+        .sort()
+
 const courts: Source = {
     name: 'courts',
-    description: 'tribunaux-rechtbanken.be: every court and division, with its contact page',
+    description: 'tribunaux-rechtbanken.be: every court and division, with its contact pages',
     hosts: ['www.tribunaux-rechtbanken.be'],
     async fetch(get) {
         const pages = new Set<string>()
@@ -96,7 +106,8 @@ const courts: Source = {
         }
         for (const page of [...pages].sort()) {
             await get(page)
-            await get(page + '/contact')
+            const contact = await get(page + '/contact')
+            for (const url of contactSubPages(html(contact), page + '/contact')) await get(url)
         }
     },
 }
