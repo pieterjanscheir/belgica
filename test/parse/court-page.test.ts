@@ -168,3 +168,216 @@ describe('readCourtPage contacts written as text', () => {
         expect(page.unreadable).toEqual([])
     })
 })
+
+describe('readCourtPage with pages under the contact page', () => {
+    // The markup of the court of appeal of Ghent, December 2026: its contact page is only a menu
+    const url = 'https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent'
+    const page = (title: string, body: string) =>
+        `<html><head><title>${title} | Hoven &amp; Rechtbanken</title></head><body><main>
+            <div class="paragraph paragraph--type--text">${body}</div></main></body></html>`
+    const menu =
+        '<html><body><main><a href="/nl/hof-van-beroep-gent/contact/1">x</a></main></body></html>'
+    const maps =
+        '<a href="https://www.google.com/maps/place/Koophandelsplein+23,+9000+Gent/@51.0,3.7,17">Google Maps</a>'
+    const readSub = (title: string, body: string, contact = menu) =>
+        readCourtPage(url, page('Hof van Beroep Gent', ''), contact, [
+            { url: `${url}/contact/1`, body: page(title, body) },
+        ])
+
+    it('labels each registry with its name, in a list and in a sentence', () => {
+        const read = readSub(
+            'De griffie van het hof van beroep Gent',
+            `<ul><li>griffie bouwzaken: 09 234 54 86</li><li>griffie strafzaken: 09 234 54 81</li></ul>
+            <p>Dan kan je contact opnemen met onze dienst verzoekschriften (09 234 42 18).</p>`,
+        )
+        expect(read.contacts).toEqual([
+            { type: 'phone', value: '+3292345486', label: 'griffie bouwzaken' },
+            { type: 'phone', value: '+3292345481', label: 'griffie strafzaken' },
+            { type: 'phone', value: '+3292344218', label: 'dienst verzoekschriften' },
+        ])
+        expect(read.unreadable).toEqual([])
+        expect(read.subPages).toEqual([`${url}/contact/1`])
+    })
+
+    it('labels the only number of a page with its subject', () => {
+        expect(
+            readSub('Onthaal hof van beroep Gent', '<p>Bel ons op het nummer 09 234 54 83.</p>')
+                .contacts,
+        ).toEqual([{ type: 'phone', value: '+3292345483', label: 'Onthaal' }])
+    })
+
+    it('reports numbers it cannot place, and does not guess', () => {
+        const read = readSub(
+            'Onthaal hof van beroep Gent',
+            '<p>Bel 09 234 54 83 of anders 09 234 54 84.</p>',
+        )
+        expect(read.contacts).toEqual([])
+        expect(read.unreadable).toEqual([
+            `${url}/contact/1: 2 numbers written as text were not read`,
+        ])
+        expect(read.subPages).toEqual([])
+    })
+
+    it('reads the address from the map link, only when the text says the same', () => {
+        const title = 'Adres / Bereikbaarheid hof van beroep Gent'
+        expect(
+            readSub(title, `<p>Aan het Koophandelsplein (nr. 23) in Gent (${maps}).</p>`).address,
+        ).toEqual({ street: 'Koophandelsplein 23', postalCode: '9000', city: 'Gent' })
+        expect(readSub(title, `<p>Parkeren kan in ${maps}.</p>`).address).toBeUndefined()
+        const broken = maps.replace('Koophandelsplein+23', '%E0%A4%A')
+        expect(readSub(title, `<p>${broken}</p>`).address).toBeUndefined()
+    })
+
+    it('reads the hours from the page about them', () => {
+        const text = 'Het hof van beroep Gent is elke weekdag geopend van 8.30u tot 12.30u.'
+        expect(readSub('Openingsuren hof van beroep Gent', `<p>${text}</p>`).openingHoursText).toBe(
+            text,
+        )
+        expect(readSub('Onthaal hof van beroep Gent', `<p>${text}</p>`).openingHoursText).toBe(
+            undefined,
+        )
+    })
+
+    it('takes an address only when the number belongs to its street, and reports it otherwise', () => {
+        const read = readSub(
+            'Adres hof van beroep Gent',
+            `<p>Koophandelsplein 2; parking: Sint-Pietersnieuwstraat 23 (${maps})</p>`,
+        )
+        expect(read.address).toBeUndefined()
+        expect(read.unreadable).toHaveLength(1)
+        expect(
+            readSub('Adres hof van beroep Gent', `<p>Koophandelsplein 23, 9000 Gent ${maps}</p>`)
+                .address?.street,
+        ).toBe('Koophandelsplein 23')
+    })
+
+    it('does not take a street for the end of a hyphenated one', () => {
+        const link = maps.replace('Koophandelsplein+23', 'Katelijnestraat+10')
+        const title = 'Adres hof van beroep Gent'
+        expect(readSub(title, `<p>Sint-Katelijnestraat 10 (${link})</p>`).address).toBeUndefined()
+        expect(readSub(title, `<p>Katelijnestraat 10 (${link})</p>`).address?.street).toBe(
+            'Katelijnestraat 10',
+        )
+    })
+
+    it('keeps each service of a shared number', () => {
+        expect(
+            readSub(
+                'De griffie van het hof van beroep Gent',
+                '<ul><li>griffie bouwzaken: 09 234 54 86</li><li>griffie strafzaken: 09 234 54 86</li></ul>',
+            ).contacts.map((c) => c.label),
+        ).toEqual(['griffie bouwzaken', 'griffie strafzaken'])
+    })
+
+    it('reads a fax as a fax', () => {
+        expect(
+            readSub('Onthaal hof van beroep Gent', '<ul><li>Fax: 09 234 54 83</li></ul>').contacts,
+        ).toEqual([{ type: 'fax', value: '+3292345483' }])
+    })
+
+    it('counts the numbers of the whole page before it uses the subject', () => {
+        const read = readSub(
+            'Onthaal hof van beroep Gent',
+            '<p>Bel 09 234 54 83.</p></div><div class="paragraph paragraph--type--text"><p>Bel 09 234 54 84.</p>',
+        )
+        expect(read.contacts).toEqual([])
+        expect(read.unreadable).toEqual([
+            `${url}/contact/1: 2 numbers written as text were not read`,
+        ])
+    })
+
+    it.each(['<h3>Bel 09 234 54 84</h3>', 'Bel 09 234 54 84'])(
+        'counts a number outside a paragraph: %s',
+        (other) => {
+            const read = readSub('Onthaal hof van beroep Gent', `${other}<p>Bel 09 234 54 83.</p>`)
+            expect(read.contacts).toEqual([])
+            expect(read.unreadable).toEqual([
+                `${url}/contact/1: 2 numbers written as text were not read`,
+            ])
+        },
+    )
+
+    it('reads the label of a paragraph as that of a list item', () => {
+        const contacts = (body: string) => readSub('Onthaal hof van beroep Gent', body).contacts
+        expect(contacts('<p>Fax: 09 234 54 83</p>')).toEqual([
+            { type: 'fax', value: '+3292345483' },
+        ])
+        expect(contacts('<p>griffie bouwzaken: 09 234 54 86</p>')).toEqual([
+            { type: 'phone', value: '+3292345486', label: 'griffie bouwzaken' },
+        ])
+    })
+
+    it('reads a label on the line above its number', () => {
+        const contacts = (body: string) => readSub('Onthaal hof van beroep Gent', body).contacts
+        const fax = [{ type: 'fax', value: '+3292345483' }]
+        expect(contacts('<ul><li>Fax:<br>09 234 54 83</li></ul>')).toEqual(fax)
+        expect(contacts('<p>Fax:<br>09 234 54 83</p>')).toEqual(fax)
+        expect(contacts('<p>griffie bouwzaken:<br>09 234 54 86</p>')).toEqual([
+            { type: 'phone', value: '+3292345486', label: 'griffie bouwzaken' },
+        ])
+    })
+
+    it.each(['10.2', '10 bis', '10bis', '10/2'])('does not take number 10 for %s', (number) => {
+        const link = maps.replace('Koophandelsplein+23', 'Katelijnestraat+10')
+        const read = (street: string) =>
+            readSub('Adres hof van beroep Gent', `<p>${street} (${link})</p>`).address
+        expect(read(`Katelijnestraat ${number}`)).toBeUndefined()
+        expect(read('Katelijnestraat 10 9000 Gent')?.street).toBe('Katelijnestraat 10')
+    })
+
+    it.each([
+        'Jan Janssens<br>09 234 54 83',
+        'Jan Janssens: 09 234 54 83',
+        'Bel Jan Janssens op 09 234 54 83.',
+        'Fax ons op 09 234 54 83.',
+    ])('does not give the subject to the number in "%s"', (line) => {
+        const read = readSub('Onthaal hof van beroep Gent', `<p>${line}</p>`)
+        expect(read.contacts).toEqual([])
+        expect(read.unreadable).toEqual([
+            `${url}/contact/1: 1 numbers written as text were not read`,
+        ])
+    })
+
+    it.each(['Jan Janssens', 'griffie Jan Janssens', 'griffie mevr. Janssens', 'Meer weten'])(
+        'leaves out the number of "%s", which may be a person\'s',
+        (label) => {
+            const read = readSub(
+                'Onthaal hof van beroep Gent',
+                `<ul><li>${label}: 09 234 54 83</li></ul>`,
+            )
+            expect(read.contacts).toEqual([])
+            expect(read.unreadable).toHaveLength(1)
+            expect(read.unreadable.join()).not.toContain('Janssens')
+        },
+    )
+
+    it.each(['Vragen aan Jan Janssens.', 'Bel 09 234 54 83.', 'Mail griffie@just.fgov.be.'])(
+        'leaves out opening hours with a name or a contact: %s',
+        (extra) => {
+            const read = readSub(
+                'Openingsuren hof van beroep Gent',
+                `<p>Elke werkdag van 9u tot 12u. ${extra}</p>`,
+            )
+            expect(read.openingHoursText).toBeUndefined()
+            expect(read.unreadable.join()).toContain('opening hours')
+        },
+    )
+
+    it('adds a phone when the contact page gives only another kind of contact', () => {
+        const emailOnly = contactPage('02 508 65 11')
+            .replaceAll('paragraph--type--phone', 'paragraph--type--email')
+            .replace('02 508 65 11', 'griffie.gent@just.fgov.be')
+        const read = readSub('Onthaal hof van beroep Gent', '<p>Bel 09 234 54 83.</p>', emailOnly)
+        expect(read.contacts.map((c) => c.type)).toEqual(['email', 'phone'])
+    })
+
+    it('keeps what the contact page itself gives', () => {
+        const read = readSub(
+            'Onthaal hof van beroep Gent',
+            '<p>Bel 09 234 54 83.</p>',
+            contactPage('02 508 65 11'),
+        )
+        expect(read.contacts.map((c) => c.value)).toEqual(['+3225086511'])
+        expect(read.subPages).toEqual([])
+    })
+})

@@ -105,6 +105,19 @@ const previous = <T extends Dated>(file: string): T[] =>
     :   []
 const day = (source: string) => walkDay(new Snapshots(root, source).entries())
 const courts = carryOver(previous<Court>('courts'), freshCourts, day('courts'))
+// A page that changes shape loses its details without an error (the court of appeal of Ghent did
+// on 5 December 2026): the data pull request says so
+const version = (c: Court) => `${c.id}|${c.validFrom ?? ''}`
+const before = new Map(previous<Court>('courts').map((c) => [version(c), c]))
+for (const court of courts) {
+    const old = before.get(version(court))
+    const lost = [
+        ...(old?.address && !court.address ? ['address'] : []),
+        ...(old && old.contacts.length > 0 && court.contacts.length === 0 ? ['contacts'] : []),
+        ...(old?.openingHoursText && !court.openingHoursText ? ['opening hours'] : []),
+    ]
+    if (lost.length > 0) console.warn(`unreadable: ${court.id} lost its ${lost.join(', ')}`)
+}
 const prisons = carryOver(previous<Prison>('prisons'), freshPrisons, day('prisons'))
 const houses = carryOver(
     previous<HouseOfJustice>('houses-of-justice'),

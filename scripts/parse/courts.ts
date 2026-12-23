@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs'
 
 import { appliesOn, today, type Validity } from '../../src/time.ts'
 import { toId } from '../id.ts'
-import { isCourtPage } from '../sources/catalog.ts'
+import { contactSubPages, isCourtPage } from '../sources/catalog.ts'
 import { Snapshots } from '../sources/store.ts'
 import { dedupe, readCourtPage, type CourtPage } from './court-page.ts'
 import { applyDivisionAreas } from './division-areas.ts'
@@ -210,6 +210,9 @@ const ASSIZE_AREAS: Record<string, string> = {
     'vlaams-brabant': 'brussel',
 }
 
+/** Whether a page is one under this contact page */
+export const isUnder = (contactUrl: string, url: string) => url.startsWith(contactUrl + '/')
+
 export interface Report {
     unreadable: string[]
     unmatched: string[]
@@ -287,7 +290,20 @@ export function buildCourts(root: string, dataDir = 'data'): { courts: Court[]; 
             report.unmatched.push(`${entry.url}: no good snapshot of the page or its contact page`)
             continue
         }
-        const page = readCourtPage(entry.url, home, contact)
+        const subPages = contactSubPages(contact, contactUrl).flatMap((url) => {
+            const body = snapshots.text(url)
+            if (body === undefined) {
+                report.unreadable.push(`${url}: no good snapshot`)
+                return []
+            }
+            // A link that redirects may end at another court's page
+            if (!isUnder(contactUrl, snapshots.entry(url)?.finalUrl ?? url)) {
+                report.unreadable.push(`${url}: leads to a page that isn't this court's`)
+                return []
+            }
+            return [{ url, body }]
+        })
+        const page = readCourtPage(entry.url, home, contact, subPages)
         report.unreadable.push(...page.unreadable.map((u) => `${entry.url}: ${u}`))
         const parsed = parseTitle(page.title)
         if (!parsed) continue
@@ -411,7 +427,7 @@ export function buildCourts(root: string, dataDir = 'data'): { courts: Court[]; 
             )
             if (page.openingHoursText)
                 (court.openingHoursText ??= {})[page.lang] = page.openingHoursText
-            for (const url of [page.url, page.url + '/contact']) {
+            for (const url of [page.url, page.url + '/contact', ...page.subPages]) {
                 const retrieved = snapshots.entry(url)?.retrieved
                 if (retrieved) court.sources.push({ url, retrieved })
             }

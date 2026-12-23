@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { isCourtPage, mirrors, type Source, sources } from '../../scripts/sources/catalog.ts'
+import {
+    contactSubPages,
+    isCourtPage,
+    mirrors,
+    type Source,
+    sources,
+} from '../../scripts/sources/catalog.ts'
 import {
     describeError,
     DisallowedError,
@@ -267,6 +273,54 @@ describe('isCourtPage', () => {
             'https://other.example/nl/vredegerecht-gent-1',
         ])
             expect(isCourtPage(url), url).toBe(false)
+    })
+})
+
+describe('contactSubPages', () => {
+    it('takes the numbered pages under the contact page, and no other link', () => {
+        const contact = 'https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact'
+        const page = `<a href="/nl/hof-van-beroep-gent/contact/1">outside main</a><main>
+            <a href="/nl/hof-van-beroep-gent/contact/4853">Onthaal</a>
+            <a href="/nl/hof-van-beroep-gent/contact/4852">Griffies</a>
+            <a href="/nl/hof-van-beroep-gent/contactform">Contactformulier</a>
+            <a href="/nl/hof-van-beroep-gent/4845">Mijn dossier</a>
+            <a href="/nl/hof-van-beroep-antwerpen/contact/9">Another court</a></main>`
+        expect(contactSubPages(page, contact)).toEqual([`${contact}/4852`, `${contact}/4853`])
+    })
+})
+
+describe('courts source', () => {
+    const courts = sources.find((s) => s.name === 'courts')
+    const portal = 'https://www.tribunaux-rechtbanken.be'
+    const gent = `${portal}/nl/hof-van-beroep-gent`
+    const mons = `${portal}/nl/hof-van-beroep-mons`
+    const pages = {
+        [`${portal}/nl/hoven/hof-van-beroep`]: {
+            body: `<main><a href="${gent}">Gent</a><a href="${mons}">Mons</a></main>`,
+        },
+        [`${gent}/contact`]: { body: `<main><a href="${gent}/contact/1">x</a></main>` },
+    }
+    const failing = (error: Error) => {
+        const { get, ...rest } = site(pages, 0)
+        return {
+            ...rest,
+            get: (url: string) => (url === `${gent}/contact/1` ? Promise.reject(error) : get(url)),
+        }
+    }
+
+    it.each([new DisallowedError('disallowed'), new UnreachableError('unreachable')])(
+        "goes on when a page under a contact page can't be fetched: %s",
+        async (error) => {
+            const { get, keep, fetched, kept } = failing(error)
+            await courts?.fetch(get, keep)
+            expect(kept).toEqual([`${gent}/contact/1`])
+            expect(fetched).toContain(`${mons}/contact`)
+        },
+    )
+
+    it('stops on any other error', async () => {
+        const { get, keep } = failing(new Error('another host'))
+        await expect(courts?.fetch(get, keep)).rejects.toThrow(/another host/)
     })
 })
 
