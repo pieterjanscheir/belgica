@@ -231,7 +231,7 @@ function saysStreet(raw: string, street: string): boolean {
     const [, name, number] = /^(.*\D)\s+(\d\S*)$/.exec(street) ?? []
     if (!name || !number) return false
     return new RegExp(
-        `(?<![\\p{L}-])${escaped(name)}[\\s,(]*(?:(?:nr|nummer|numéro|no|n°)\\.?\\s*)?${escaped(number)}(?![\\p{L}\\d]|\\s*[-–/]\\s*\\d)`,
+        `(?<![\\p{L}-])${escaped(name)}[\\s,(]*(?:(?:nr|nummer|numéro|no|n°)\\.?\\s*)?${escaped(number)}(?![\\p{L}\\d]|\\.\\d|\\s*[-–/]\\s*\\d|\\s+(?:bis|ter|quater)(?!\\p{L}))`,
         'iu',
     ).test(raw)
 }
@@ -299,6 +299,15 @@ function readSubPage(
             if (label && number) add(label, number)
             else if (mayNamePerson(line) || MENTIONS_FAX.test(line))
                 for (const phone of found) refused.add(phone)
+        }
+        // A label can stand on the line above its number: "Fax:<br>09 234 54 83"
+        for (const item of block.querySelectorAll('p, li')) {
+            const lines = item.structuredText.split('\n').map(clean)
+            const whole = lines.join(' ')
+            const [, label, number] = LABELLED_NUMBER.exec(whole) ?? []
+            if (label && number) add(label, number)
+            else if (mayNamePerson(whole) || MENTIONS_FAX.test(whole))
+                for (const phone of lines.flatMap(numbers)) refused.add(phone)
         }
         for (const [, label = '', number = ''] of text(block).matchAll(SERVICE_NUMBER))
             add(label, number)

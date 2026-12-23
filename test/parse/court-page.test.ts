@@ -307,7 +307,26 @@ describe('readCourtPage with pages under the contact page', () => {
         ])
     })
 
+    it('reads a label on the line above its number', () => {
+        const contacts = (body: string) => readSub('Onthaal hof van beroep Gent', body).contacts
+        const fax = [{ type: 'fax', value: '+3292345483' }]
+        expect(contacts('<ul><li>Fax:<br>09 234 54 83</li></ul>')).toEqual(fax)
+        expect(contacts('<p>Fax:<br>09 234 54 83</p>')).toEqual(fax)
+        expect(contacts('<p>griffie bouwzaken:<br>09 234 54 86</p>')).toEqual([
+            { type: 'phone', value: '+3292345486', label: 'griffie bouwzaken' },
+        ])
+    })
+
+    it.each(['10.2', '10 bis', '10bis', '10/2'])('does not take number 10 for %s', (number) => {
+        const link = maps.replace('Koophandelsplein+23', 'Katelijnestraat+10')
+        const read = (street: string) =>
+            readSub('Adres hof van beroep Gent', `<p>${street} (${link})</p>`).address
+        expect(read(`Katelijnestraat ${number}`)).toBeUndefined()
+        expect(read('Katelijnestraat 10 9000 Gent')?.street).toBe('Katelijnestraat 10')
+    })
+
     it.each([
+        'Jan Janssens<br>09 234 54 83',
         'Jan Janssens: 09 234 54 83',
         'Bel Jan Janssens op 09 234 54 83.',
         'Fax ons op 09 234 54 83.',
