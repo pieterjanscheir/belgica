@@ -133,9 +133,9 @@
             "status": 200,
             "contentType": "text/html;charset=UTF-8",
             "file": "www.vlaanderen.be/agentschap-justitie-en-handhaving/justitie/justitiehuizen.html",
-            "sha256": "bae7a3b43713745ce54acede0a10b0a014403e11db780e868ed9fda046f0a6d6",
-            "retrieved": "2026-12-22",
-            "checked": "2026-12-22"
+            "sha256": "801cf95c34e965e382ce7854239a67dc4a30113159969be2f9e443515b0f4b7d",
+            "retrieved": "2026-12-23",
+            "checked": "2026-12-23"
         }
     ]
 }
