@@ -2,7 +2,7 @@
   "description": "Consumptieprijsindex en gezondheidsindex (Statbel), per maand vanaf 2000, in de basisjaren 2004, 2013 en 2025.",
   "source": {
     "url": "https://statbel.fgov.be/sites/default/files/files/opendata/Consumptieprijsindex%20en%20gezondheidsindex/CPI%20All%20base%20years.zip",
-    "retrieved": "2026-12-14"
+    "retrieved": "2026-12-23"
   },
   "months": [
     {
@@ -4202,6 +4202,19 @@
         "2004": 172.59,
         "2013": 142.9,
         "2025": 105.41
+      }
+    },
+    {
+      "month": "2026-12",
+      "cpi": {
+        "2004": 175.41,
+        "2013": 143.31,
+        "2025": 105.92
+      },
+      "health": {
+        "2004": 173.23,
+        "2013": 143.43,
+        "2025": 105.8
       }
     }
   ]
