@@ -251,6 +251,15 @@ describe('readCourtPage with pages under the contact page', () => {
         ).toBe('Koophandelsplein 23')
     })
 
+    it('does not take a street for the end of a hyphenated one', () => {
+        const link = maps.replace('Koophandelsplein+23', 'Katelijnestraat+10')
+        const title = 'Adres hof van beroep Gent'
+        expect(readSub(title, `<p>Sint-Katelijnestraat 10 (${link})</p>`).address).toBeUndefined()
+        expect(readSub(title, `<p>Katelijnestraat 10 (${link})</p>`).address?.street).toBe(
+            'Katelijnestraat 10',
+        )
+    })
+
     it('keeps each service of a shared number', () => {
         expect(
             readSub(
@@ -274,6 +283,39 @@ describe('readCourtPage with pages under the contact page', () => {
         expect(read.contacts).toEqual([])
         expect(read.unreadable).toEqual([
             `${url}/contact/1: 2 numbers written as text were not read`,
+        ])
+    })
+
+    it.each(['<h3>Bel 09 234 54 84</h3>', 'Bel 09 234 54 84'])(
+        'counts a number outside a paragraph: %s',
+        (other) => {
+            const read = readSub('Onthaal hof van beroep Gent', `${other}<p>Bel 09 234 54 83.</p>`)
+            expect(read.contacts).toEqual([])
+            expect(read.unreadable).toEqual([
+                `${url}/contact/1: 2 numbers written as text were not read`,
+            ])
+        },
+    )
+
+    it('reads the label of a paragraph as that of a list item', () => {
+        const contacts = (body: string) => readSub('Onthaal hof van beroep Gent', body).contacts
+        expect(contacts('<p>Fax: 09 234 54 83</p>')).toEqual([
+            { type: 'fax', value: '+3292345483' },
+        ])
+        expect(contacts('<p>griffie bouwzaken: 09 234 54 86</p>')).toEqual([
+            { type: 'phone', value: '+3292345486', label: 'griffie bouwzaken' },
+        ])
+    })
+
+    it.each([
+        'Jan Janssens: 09 234 54 83',
+        'Bel Jan Janssens op 09 234 54 83.',
+        'Fax ons op 09 234 54 83.',
+    ])('does not give the subject to the number in "%s"', (line) => {
+        const read = readSub('Onthaal hof van beroep Gent', `<p>${line}</p>`)
+        expect(read.contacts).toEqual([])
+        expect(read.unreadable).toEqual([
+            `${url}/contact/1: 1 numbers written as text were not read`,
         ])
     })
 

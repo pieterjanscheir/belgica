@@ -207,7 +207,7 @@ function readMenu(block: HTMLElement, unreadable: string[]): Contact[] {
     ]
 }
 
-/** "griffie bouwzaken: 09 234 54 86", a whole list item */
+/** "griffie bouwzaken: 09 234 54 86", a whole line */
 const LABELLED_NUMBER = /^([^:]{1,80}?)\s*:\s*([\d\s/.()+-]+)$/
 /** "onze dienst verzoekschriften (09 234 42 18)", inside a sentence */
 const SERVICE_NUMBER =
@@ -219,6 +219,7 @@ const HOURS_TITLE = /^(openingsuren|heures d'ouverture|öffnungszeiten)(?!\p{L})
 const SERVICE_LABEL =
     /^(?:dienst|griffie|service|greffe|secretariaat|secrétariat|onthaal|accueil|kanzlei)(?!\p{L})/iu
 const FAX_LABEL = /^(?:(?:tele)?fax|télécopie)$/i
+const MENTIONS_FAX = /fax|télécopie/i
 
 /** Whether a label names a service, and nothing in it may be a person's name */
 const namesService = (label: string) => SERVICE_LABEL.test(label) && !mayNamePerson(label)
@@ -230,7 +231,7 @@ function saysStreet(raw: string, street: string): boolean {
     const [, name, number] = /^(.*\D)\s+(\d\S*)$/.exec(street) ?? []
     if (!name || !number) return false
     return new RegExp(
-        `(?<!\\p{L})${escaped(name)}[\\s,(]*(?:(?:nr|nummer|numéro|no|n°)\\.?\\s*)?${escaped(number)}(?![\\p{L}\\d]|\\s*[-–/]\\s*\\d)`,
+        `(?<![\\p{L}-])${escaped(name)}[\\s,(]*(?:(?:nr|nummer|numéro|no|n°)\\.?\\s*)?${escaped(number)}(?![\\p{L}\\d]|\\s*[-–/]\\s*\\d)`,
         'iu',
     ).test(raw)
 }
@@ -274,7 +275,10 @@ function readSubPage(
     const subject = title.slice(0, Math.max(at, 0)).trim()
     const blocks = doc.querySelectorAll('main .paragraph--type--text')
     const contacts: Contact[] = []
-    /** Numbers with a label that doesn't name a service: never the page's subject instead */
+    /**
+     * Numbers with a label that doesn't name a service, or in a line that may name a person or a
+     * fax: never the page's subject instead
+     */
     const refused = new Set<string>()
     const add = (label: string, number: string) => {
         const value = toE164(number)
@@ -287,14 +291,17 @@ function readSubPage(
     const published = new Set<string>()
     for (const block of blocks) {
         address ??= mapsAddress(block, url, unreadable)
-        for (const item of block.querySelectorAll('li')) {
-            const [, label, number] = LABELLED_NUMBER.exec(text(item)) ?? []
+        // Every line, also a heading or text outside a paragraph
+        for (const line of block.structuredText.split('\n').map(clean)) {
+            const found = numbers(line)
+            for (const phone of found) published.add(phone)
+            const [, label, number] = LABELLED_NUMBER.exec(line) ?? []
             if (label && number) add(label, number)
+            else if (mayNamePerson(line) || MENTIONS_FAX.test(line))
+                for (const phone of found) refused.add(phone)
         }
         for (const [, label = '', number = ''] of text(block).matchAll(SERVICE_NUMBER))
             add(label, number)
-        for (const line of block.querySelectorAll('p, li'))
-            for (const phone of numbers(text(line))) published.add(phone)
     }
     const read = new Set(contacts.map((c) => c.value))
     const others = [...published].filter((phone) => !read.has(phone))
