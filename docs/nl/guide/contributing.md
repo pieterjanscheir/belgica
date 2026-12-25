@@ -173,7 +173,9 @@ pnpm docs:build    # statische site in docs/.vitepress/dist
 pnpm docs:preview  # serveer de gebouwde site
 ```
 
-Elke push naar `main` deployt hem naar GitHub Pages. CI bouwt hem bij elke pull request, zodat
+Elke push naar `main` deployt hem naar GitHub Pages. De kaart toont de kantons van
+de dag waarop ze gebouwd is, dus de workflow Dated changes deployt hem ook op de dag dat een
+record met een `validFrom`- of `validTo`-datum begint of ophoudt te gelden. CI bouwt hem bij elke pull request, zodat
 een kapotte pagina vóór het mergen opvalt.
 
 ### Vertalingen {#translations}

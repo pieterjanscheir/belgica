@@ -181,7 +181,9 @@ pnpm docs:build    # site statique dans docs/.vitepress/dist
 pnpm docs:preview  # sert le site construit
 ```
 
-Chaque push sur `main` le déploie sur GitHub Pages. La CI le construit à chaque pull request ;
+Chaque push sur `main` le déploie sur GitHub Pages. La carte montre les cantons du jour où
+elle a été construite : le workflow Dated changes le déploie donc aussi le jour où un
+enregistrement avec une date `validFrom` ou `validTo` commence ou cesse de s'appliquer. La CI le construit à chaque pull request ;
 une page cassée est donc détectée avant la fusion.
 
 ### Traductions {#translations}
