@@ -8,7 +8,7 @@
             "file": "bestat.statbel.fgov.be/bestat/api/views/59ce062b-c1d4-4347-bac5-d17440571068/result/JSON",
             "sha256": "60f0165ab57803b651def16ae3c41f4b4a8f4896bf2ae2643173de163208a313",
             "retrieved": "2026-12-23",
-            "checked": "2026-12-24"
+            "checked": "2026-12-25"
         },
         {
             "url": "https://statbel.fgov.be/sites/default/files/files/opendata/Consumptieprijsindex%20en%20gezondheidsindex/CPI%20All%20base%20years.zip",
@@ -17,7 +17,7 @@
             "file": "statbel.fgov.be/sites/default/files/files/opendata/Consumptieprijsindex_en_gezondheidsindex/CPI_All_base_years.zip",
             "sha256": "49e99d4673dfe78a6f735041540d7d498cdc3fd957e98c6f29c3547f526202c2",
             "retrieved": "2026-12-23",
-            "checked": "2026-12-24"
+            "checked": "2026-12-25"
         }
     ]
 }
