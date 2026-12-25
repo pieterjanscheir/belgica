@@ -13,6 +13,17 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
   missing since 0.12.0: its contact page became a menu to pages under it, which the parser now
   reads. The data build now also reports a court that loses its address, contacts or opening
   hours, instead of dropping them without a word.
+- A source's `retrieved` date no longer moves when only a form's generated fields or the news list
+  on a court's page changed, so it's the day the page's own content last changed
+  ([#246](https://github.com/pieterjanscheir/belgica/issues/246)).
+- The explorer and the documentation's map are rebuilt on the day a dated change takes effect, and
+  the map takes the day in Belgium, not in UTC
+  ([#245](https://github.com/pieterjanscheir/belgica/issues/245)).
+
+### Changed
+
+- The size limit of `belgica/courts` in the package's own checks goes from 58.5 to 59.5 KB
+  gzipped: the courts' contacts and opening hours had grown to within a few bytes of it.
 
 ## [0.13.0] - 2026-12-22
 

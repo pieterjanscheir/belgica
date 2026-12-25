@@ -1,0 +1,64 @@
+name: Dated changes
+
+# Every night: rebuilds the documentation and the explorer when a dated change in the data takes
+# effect (a canton that gets a municipality on 1 January). Both are static and show the records of
+# the day they're built. scripts/dated-changes.ts compares the day each site says it was built with
+# the validity dates in data/, so a day without a change builds nothing, and a run that comes late
+# or fails is made up for by the next one.
+#
+# The explorer is on Vercel: VERCEL_DEPLOY_HOOK is the URL of a deploy hook for the branch main
+# (the project's Settings → Git → Deploy Hooks). site/scripts/ignore-build.sh lets the build through
+# for the same reason.
+on:
+    schedule:
+        # Just after midnight in Belgium (an hour later in summer), and again in the morning: GitHub
+        # can start a scheduled run hours late, or skip it
+        - cron: '7 23 * * *'
+        - cron: '7 5 * * *'
+    workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+    group: dated-changes
+    cancel-in-progress: false
+
+jobs:
+    rebuild:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+            # write: start the Docs workflow
+            actions: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: main
+                  persist-credentials: false
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+                  package-manager-cache: false
+            - name: Documentation
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  days=$(node scripts/dated-changes.ts https://pieterjanscheir.github.io/belgica/map/index.json)
+                  [ -n "$days" ] || exit 0
+                  echo "Rebuilding the documentation for" $days
+                  gh workflow run docs.yml --ref main
+            - name: Explorer
+              # Also when the documentation's step failed: the two sites don't depend on each other
+              if: ${{ !cancelled() }}
+              env:
+                  VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+              run: |
+                  days=$(node scripts/dated-changes.ts https://belgica.scheir.eu/jurisdiction.json)
+                  [ -n "$days" ] || exit 0
+                  echo "Rebuilding the explorer for" $days
+                  if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+                    echo "::error::The explorer needs a new build, but the secret VERCEL_DEPLOY_HOOK isn't set: redeploy it by hand on Vercel"
+                    exit 1
+                  fi
+                  curl -fsS -X POST "$VERCEL_DEPLOY_HOOK" -o /dev/null

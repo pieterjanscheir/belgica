@@ -209,7 +209,9 @@ pnpm docs:build    # static site in docs/.vitepress/dist
 pnpm docs:preview  # serve the built site
 ```
 
-Every push to `main` deploys it to GitHub Pages. CI builds it on every pull request, so a broken
+Every push to `main` deploys it to GitHub Pages. The map shows the cantons of the day it was built,
+so the Dated changes workflow also deploys it on the day a record with a `validFrom` or `validTo`
+date starts or stops to apply. CI builds it on every pull request, so a broken
 page is caught before merging.
 
 ### Translations
