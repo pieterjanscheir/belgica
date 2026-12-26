@@ -477,7 +477,7 @@
       },
       {
         "type": "email",
-        "value": "nieuwdendermonde.info.epi@just.fgov.be"
+        "value": "dld.nieuwdendermonde.psd.epi@just.fgov.be"
       },
       {
         "type": "bank-account",
@@ -492,15 +492,15 @@
     "sources": [
       {
         "url": "https://justitie.belgium.be/nl/themas_en_dossiers/gevangenissen/belgische_gevangenissen/gevangenissen/adres_gevangenis_dendermonde",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-24"
       },
       {
         "url": "https://justitie.belgium.be/fr/themes_et_dossiers/prisons/prisons_belges/prisons/adres_gevangenis_dendermonde",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-24"
       },
       {
         "url": "https://justitie.belgium.be/de/themas_en_dossiers/gevangenissen/belgische_gevangenissen/gevangenissen/adres_gevangenis_dendermonde",
-        "retrieved": "2026-12-18"
+        "retrieved": "2026-12-24"
       }
     ]
   },
@@ -1036,6 +1036,10 @@
     },
     "contacts": [
       {
+        "type": "email",
+        "value": "dld.dendermondehulp.psd.epi@just.fgov.be"
+      },
+      {
         "type": "bank-account",
         "value": "BE31679200553055"
       }
@@ -1048,15 +1052,15 @@
     "sources": [
       {
         "url": "https://justitie.belgium.be/nl/themas_en_dossiers/gevangenissen/belgische_gevangenissen/gevangenissen/adres_gevangenis_dendemonde_hulp",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-24"
       },
       {
         "url": "https://justitie.belgium.be/fr/themes_et_dossiers/prisons/prisons_belges/prisons/adres_gevangenis_dendemonde_hulp",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-24"
       },
       {
         "url": "https://justitie.belgium.be/de/themen_und_akten/gefaengnisse/belgische_gefaengnisse/gefaengnisse/adresse_gefaengnis_dendemonde_hulp",
-        "retrieved": "2026-12-18"
+        "retrieved": "2026-12-24"
       }
     ]
   },
