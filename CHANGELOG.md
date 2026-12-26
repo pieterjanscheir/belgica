@@ -7,6 +7,8 @@ minor version, fixing a value a patch, removing or renaming an id a major versio
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-26
+
 ### Fixed
 
 - The court of appeal of Ghent has its address, phone numbers and published opening hours again. They were
@@ -779,7 +781,8 @@ OpenStreetMap `opening_hours` syntax (`Mo-Fr 08:30-12:30,13:30-16:00`).
 - Courts (justices of the peace in East and West Flanders, Ondernemingsrechtbank Gent) and the
   legal and commercial interest rates.
 
-[Unreleased]: https://github.com/pieterjanscheir/belgica/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/pieterjanscheir/belgica/compare/v0.13.1...HEAD
+[0.13.1]: https://github.com/pieterjanscheir/belgica/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/pieterjanscheir/belgica/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/pieterjanscheir/belgica/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/pieterjanscheir/belgica/compare/v0.11.0...v0.11.1
