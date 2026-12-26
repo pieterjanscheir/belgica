@@ -24,3 +24,6 @@ pnpm site:build     # out/; SITE_BASE for the path it's served under, if not the
 - Vercel builds with `site/vercel.json`: the package first, then the site. `scripts/ignore-build.sh`
   skips the builds that can't change it: the `sources`, `data/*` and `dependabot/*` branches, and
   any push that leaves the site, the package's source and its data as they were.
+- The pages show the records that apply on the day of the build. When a dated change takes effect,
+  `.github/workflows/dated-changes.yml` asks Vercel for a new build through a deploy hook (the
+  repository secret `VERCEL_DEPLOY_HOOK`), and `ignore-build.sh` lets it through.

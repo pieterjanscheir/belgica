@@ -26,6 +26,16 @@ fi
 if git diff --quiet "$previous" HEAD -- . ../src ../data ../schema ../package.json \
     ../pnpm-lock.yaml ../pnpm-workspace.yaml ../tsup.config.ts ../tsconfig.json \
     ../datapackage.json ../ids.lock.json; then
+    # The site shows the records of the day it's built: a dated change that took effect since then
+    # needs a build without any new commit (.github/workflows/dated-changes.yml asks for it). If the
+    # site can't be read, the build is skipped and the next night's run asks again
+    if [ "$VERCEL_ENV" = production ]; then
+        days=$(node ../scripts/dated-changes.ts https://belgica.scheir.eu/jurisdiction.json) || days=
+        if [ -n "$days" ]; then
+            echo "Building: the data changed on" $days
+            exit 1
+        fi
+    fi
     echo "Skipped: nothing the site is built from changed since ${previous}"
     exit 0
 fi

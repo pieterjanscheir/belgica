@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { fileFor, inside, Snapshots, Store } from '../../scripts/sources/store.ts'
+import { fileFor, inside, normalize, Snapshots, Store } from '../../scripts/sources/store.ts'
 
 const page = (main: string, extra = '') =>
     Buffer.from(`<html><body>${extra}<main>${main}</main></body></html>`)
@@ -42,6 +42,24 @@ describe('Store', () => {
         const first = new Snapshots(root, 'test').entry(A)?.retrieved
         expect(run([[A, ok(A, page('one', '<form>token 2</form>'))]])).toEqual(['unchanged'])
         expect(new Snapshots(root, 'test').entry(A)?.retrieved).toBe(first)
+    })
+
+    it('keeps the day of a page whose hash in the index is from an older normalize', () => {
+        run([[A, ok(A, page('one'))]])
+        const path = join(root, 'test', 'index.json')
+        const index = JSON.parse(readFileSync(path, 'utf8')) as { entries: object[] }
+        const sha256 = new Snapshots(root, 'test').entry(A)?.sha256
+        const old = { sha256: 'from an older normalize', retrieved: '2026-01-01' }
+        const entries = index.entries.map((e) => ({ ...e, ...old }))
+        writeFileSync(path, JSON.stringify({ ...index, entries }))
+        expect(run([[A, ok(A, page('one'))]])).toEqual(['unchanged'])
+        expect(new Snapshots(root, 'test').entry(A)).toMatchObject({
+            sha256,
+            retrieved: '2026-01-01',
+        })
+        writeFileSync(path, JSON.stringify({ ...index, entries }))
+        expect(run([[A, ok(A, page('two'))]])).toEqual(['changed'])
+        expect(new Snapshots(root, 'test').text(A)).toContain('two')
     })
 
     it('keeps the last good snapshot when a fetch fails, and records the failure', () => {
@@ -125,6 +143,49 @@ describe('Store', () => {
         new Store(root, 'test').put(A, ok(A, page('new')))
         expect(new Snapshots(root, 'test').text(A)).toContain('old')
         expect(readFileSync(join(root, 'test', 'index.json'), 'utf8')).toBe(index)
+    })
+})
+
+describe('normalize', () => {
+    const same = (a: string, b: string) => {
+        expect(normalize(page(a), 'text/html').equals(normalize(page(b), 'text/html'))).toBe(true)
+    }
+    const different = (a: string, b: string) => {
+        expect(normalize(page(a), 'text/html').equals(normalize(page(b), 'text/html'))).toBe(false)
+    }
+
+    /** The end of a form on a court's contact page, as the portal writes it */
+    const form = (id: string, captcha: string, from: string) => `<p>02 508 65 11</p><form>
+<input data-drupal-selector="edit-captcha-sid" type="hidden" name="captcha_sid" value="${captcha}" class="form-control"/>
+<input data-drupal-selector="edit-captcha-token" type="hidden" name="captcha_token" value="token-${captcha}" class="form-control"/>
+<img data-drupal-selector="edit-captcha-image" src="/fr/image-captcha-generate/${captcha}/1798113422" alt="Image CAPTCHA" />
+<input autocomplete="off" data-drupal-selector="form-${id.toLowerCase()}" type="hidden" name="form_build_id" value="form-${id}" class="form-control"/>
+<input data-drupal-selector="edit-http-referer" type="hidden" name="http_referer" value="${from}" class="form-control"/></form>`
+
+    it('gives two fetches of an unchanged contact page the same content', () => {
+        same(form('dih29Co7', '12904', ''), form('Xk3pQ81z', '12629', 'https://example.org/'))
+    })
+
+    it('still sees a contact that changed beside the form', () => {
+        const before = form('dih29Co7', '12904', '')
+        different(before, before.replace('65 11', '65 12'))
+    })
+
+    it("keeps a form's other fields", () => {
+        different('<input type="hidden" name="form_id" value="a">', '')
+    })
+
+    it("ignores etaamb's stamp", () => {
+        const stamp = (value: string) =>
+            `<input type="hidden" name="priv_stamp" id="priv_stamp" value="${value}">`
+        same(stamp('d068'), stamp('b12e'))
+    })
+
+    it("ignores the news on a court's home page, but not its notices", () => {
+        const home = (notice: string, news: string) =>
+            `<section class="views-element-container court_home__flash"><h5>${notice}</h5></section><div class="views-element-container court_home__news"><div>${news}</div></div>`
+        same(home('Closed', '<p>1</p><p>2</p>'), home('Closed', '<p>2</p><p>1</p>'))
+        different(home('Closed', '<p>1</p>'), home('Open', '<p>1</p>'))
     })
 })
 

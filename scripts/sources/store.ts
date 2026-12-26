@@ -80,6 +80,25 @@ export function inside(dir: string, file: string): string {
     return join(dir, file)
 }
 
+/**
+ * Hidden form fields that get a new value on every request, whatever the page says: Drupal's form
+ * id, its captcha, the page the visitor came from, and etaamb's stamp. The whole field goes: a
+ * generated id can be in its other attributes too (data-drupal-selector="form-<id>").
+ *
+ * belgica-snapshots hashes the annex with its own copy of `normalize`, and mirror.ts checks those
+ * hashes with this one: a field its pages have can only be added in both.
+ */
+const VOLATILE_FIELDS =
+    /<input\b[^>]*\sname="(?:form_build_id|captcha_sid|captcha_token|http_referer|priv_stamp)"[^>]*>/gi
+/** The captcha's image: its address has the captcha's id and the time */
+const CAPTCHA_IMAGE = /<img\b[^>]*\ssrc="[^"]*\/image-captcha-generate\/[^"]*"[^>]*>/gi
+/**
+ * The latest news on a court's home page, the last block of its main content. It isn't about the
+ * court's details, no parser reads it, and items of the same day swap places between two fetches.
+ * The court's own notices (court_home__flash) stay in.
+ */
+const COURT_NEWS = /<div\b[^>]*\sclass="[^"]*\bcourt_home__news\b[^"]*"[^>]*>[\s\S]*(?=<\/main>)/i
+
 /** Main content without volatile markup, for change detection */
 export function normalize(body: Buffer, contentType: string): Buffer {
     if (!contentType.includes('html')) return body
@@ -89,10 +108,16 @@ export function normalize(body: Buffer, contentType: string): Buffer {
         main
             .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, '')
             .replace(/\s(?:class|id)="[^"]*(?:js-view-dom-id|form-build-id|token)[^"]*"/g, '')
-            .replace(/\sname="form_build_id" value="[^"]*"/g, '')
+            .replace(VOLATILE_FIELDS, '')
+            .replace(CAPTCHA_IMAGE, '')
+            .replace(COURT_NEWS, '')
             .replace(/\s+/g, ' '),
     )
 }
+
+/** The content hash of a page: SHA-256 of what `normalize` leaves */
+const hash = (body: Buffer, contentType: string) =>
+    createHash('sha256').update(normalize(body, contentType)).digest('hex')
 
 /** A source's index as it is on disk, with every file it names held to the source's directory */
 function readIndex(dir: string): Index {
@@ -158,6 +183,18 @@ export class Store {
         return existsSync(path) ? readFileSync(path) : undefined
     }
 
+    /**
+     * The hash of an entry's page as `normalize` reads it now. The one in the index can be from
+     * before a change to `normalize`: then it differs for a page that didn't change, whose
+     * `retrieved` date has to stay.
+     */
+    #stored(entry: Entry): string | undefined {
+        const path = inside(this.#dir, entry.file)
+        const body =
+            this.#pending.get(entry.file) ?? (existsSync(path) ? readFileSync(path) : undefined)
+        return body && hash(body, entry.contentType)
+    }
+
     /** Records a response */
     put(
         url: string,
@@ -172,10 +209,10 @@ export class Store {
             })
             return 'failed'
         }
-        const sha256 = createHash('sha256')
-            .update(normalize(res.body, res.contentType))
-            .digest('hex')
-        const changed = previous?.sha256 !== sha256 || previous.status !== res.status
+        const sha256 = hash(res.body, res.contentType)
+        const changed =
+            previous?.status !== res.status ||
+            (previous.sha256 !== sha256 && this.#stored(previous) !== sha256)
         const file = previous?.file ?? fileFor(url, res.contentType)
         if (changed) this.#pending.set(file, res.body)
         this.#byUrl.set(url, {

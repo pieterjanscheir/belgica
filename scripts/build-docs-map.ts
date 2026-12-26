@@ -21,6 +21,7 @@ import { assertId } from './id.ts'
 import type { CantonBoundary } from '../src/schemas/canton-boundaries.ts'
 import type { CourtLocation } from '../src/schemas/court-locations.ts'
 import type { Canton } from '../src/schemas/territory.ts'
+import { toDay } from '../src/time.ts'
 
 type Position = readonly number[]
 type Ring = readonly Position[]
@@ -31,7 +32,8 @@ const COLOURS = 6
 /** Degrees, about 50 m: the overview's simplification */
 const TOLERANCE = 0.0005
 
-const today = new Date().toISOString().slice(0, 10)
+// The day in Belgium: a build just after midnight there must not use the day before
+const today = toDay(new Date())
 const applies = (r: { validFrom?: string; validTo?: string }) =>
     (r.validFrom === undefined || r.validFrom <= today) &&
     (r.validTo === undefined || r.validTo >= today)
