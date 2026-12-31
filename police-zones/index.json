@@ -6,9 +6,9 @@
             "status": 200,
             "contentType": "text/xml",
             "file": "opendata.fin.belgium.be/download/ATOM/6bcbdf8f-e89f-11ec-be04-9453308970f2-en.xml",
-            "sha256": "92d564d1ec7bdc740f640a4f60370066124f280e08e8d46792569aeb36220f75",
-            "retrieved": "2026-12-28",
-            "checked": "2026-12-28"
+            "sha256": "b5165a22dd5173eb169519fe956a8c8c3821ce2cb5e6de2758142ab0297528a5",
+            "retrieved": "2026-12-31",
+            "checked": "2026-12-31"
         },
         {
             "url": "https://opendata.fin.belgium.be/download/datasets/6bcbdf8f-e89f-11ec-be04-9453308970f2_20260618_shp_3812_01000.zip",
@@ -17,7 +17,7 @@
             "file": "opendata.fin.belgium.be/download/datasets/6bcbdf8f-e89f-11ec-be04-9453308970f2_20260618_shp_3812_01000.zip",
             "sha256": "1086bbf5d86775f2df82de54ec367b1261380ab27f7a8b92045fcfe1cdce6fa6",
             "retrieved": "2026-11-23",
-            "checked": "2026-12-28"
+            "checked": "2026-12-31"
         }
     ]
 }
