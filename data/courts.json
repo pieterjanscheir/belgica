@@ -294,7 +294,7 @@
     "sources": [
       {
         "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent",
-        "retrieved": "2026-12-04"
+        "retrieved": "2027-01-01"
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact",
@@ -302,19 +302,19 @@
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact/4852",
-        "retrieved": "2026-12-26"
+        "retrieved": "2027-01-01"
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact/4853",
-        "retrieved": "2026-12-26"
+        "retrieved": "2027-01-01"
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact/4854",
-        "retrieved": "2026-12-25"
+        "retrieved": "2027-01-01"
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/nl/hof-van-beroep-gent/contact/4855",
-        "retrieved": "2026-12-26"
+        "retrieved": "2027-01-01"
       }
     ]
   },
@@ -1483,17 +1483,12 @@
     "contacts": [
       {
         "type": "phone",
-        "value": "+3267282307",
+        "value": "+3226820484",
         "label": "Greffe de la section pénale / correctionnelle"
       },
       {
         "type": "email",
         "value": "nivelles.greffe.correctionnel@just.fgov.be",
-        "label": "Greffe de la section pénale / correctionnelle"
-      },
-      {
-        "type": "fax",
-        "value": "+3267282380",
         "label": "Greffe de la section pénale / correctionnelle"
       },
       {
@@ -1508,7 +1503,7 @@
       },
       {
         "type": "phone",
-        "value": "+3267875151",
+        "value": "+3226820485",
         "label": "Greffe de la section civile"
       },
       {
@@ -1518,7 +1513,7 @@
       },
       {
         "type": "phone",
-        "value": "+3267875151",
+        "value": "+3226820486",
         "label": "Greffe de la section famille"
       },
       {
@@ -1528,7 +1523,7 @@
       }
     ],
     "openingHoursText": {
-      "fr": "Nos services Nos services sont accessibles du lundi au vendredi de 08h30 à 12h30 et de 13h30 à 16h00 (en dehors des jours fériés légaux). Vous trouverez les coordonnées de nos greffes dans l'onglet \"Greffes & services\". Pour vos dépôts de pièces et de conclusions Veuillez privilégier le dépôt par voie électronique au moyen des applications suivantes (disponibles 24h/24 et 7j/7) : Avocats - DPA-Deposit : https://secure.dp-a.be/deposit Citoyens/Entreprises - e-Deposit : https://access.eservices.just.fgov.be/edeposit/fr/login Pour contacter le parquet du Brabant wallon Veuillez consulter leurs coordonnées sur leur site internet : https://www.om-mp.be/fr/votre-mp/parquets-procureur-roi/brabant-wallon/contact Pour contacter le Bureau d'Aide Juridique (BAJ) Veuillez consulter leurs coordonnées sur leur site internet : https://avocats.be/fr/bureaux-daide-juridique-baj"
+      "fr": "Nos services Nos services sont accessibles du lundi au vendredi de 08h30 à 12h30 et de 13h30 à 16h00 (en dehors des jours fériés légaux). Pour vos dépôts de pièces et de conclusions Veuillez privilégier le dépôt par voie électronique au moyen des applications suivantes (disponibles 24h/24 et 7j/7) : Avocats - DPA-Deposit : https://secure.dp-a.be/deposit Citoyens/Entreprises - e-Deposit : https://access.eservices.just.fgov.be/edeposit/fr/login Pour contacter le parquet du Brabant wallon Veuillez consulter leurs coordonnées sur leur site internet : https://www.om-mp.be/fr/votre-mp/parquets-procureur-roi/brabant-wallon/contact Pour contacter le Bureau d'Aide Juridique (BAJ) Veuillez consulter leurs coordonnées sur leur site internet : https://avocats.be/fr/bureaux-daide-juridique-baj"
     },
     "website": {
       "fr": "https://www.tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-brabant-wallon"
@@ -1536,11 +1531,11 @@
     "sources": [
       {
         "url": "https://www.tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-brabant-wallon",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-31"
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/fr/tribunal-de-premiere-instance-du-brabant-wallon/contact",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-31"
       }
     ]
   },
@@ -5148,7 +5143,7 @@
       }
     ],
     "openingHoursText": {
-      "fr": "Le greffe judiciaire est ouvert de 8 h 30 à 12 h 30 et de 13 h 30 à 16 h, tous les jours ouvrables. Le greffe des personnes morales est ouvert de 8 h 30 à 12 h 30, tous les jours ouvrables."
+      "fr": "Le greffe judiciaire est ouvert de 8 h 30 à 12 h 30 et de 13 h 30 à 16 h, tous les jours ouvrables *. Le greffe des personnes morales est ouvert de 8 h 30 à 12 h 30, tous les jours ouvrables *. * A partir du 21 décembre 2026 et jusqu'à nouvel ordre, le greffe judiciaire et le greffe des personnes morales seront accessibles physiquement et téléphoniquement uniquement de 8h30 à 12h30, tous les jours ouvrables."
     },
     "website": {
       "fr": "https://www.tribunaux-rechtbanken.be/fr/tribunal-de-lentreprise-du-brabant-wallon"
@@ -5160,7 +5155,7 @@
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/fr/tribunal-de-lentreprise-du-brabant-wallon/contact",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-29"
       }
     ]
   },
@@ -6515,7 +6510,7 @@
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/fr/tribunal-de-lentreprise-du-hainaut/contact",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-28"
       }
     ]
   },
@@ -7337,7 +7332,7 @@
       }
     ],
     "openingHoursText": {
-      "fr": "Les services du greffe et du RPM sont, en principe, accessibles du lundi au vendredi de 8H30 à 12H30 et de 13H30 à 16H. Toutefois: Par manque de personnel, il est préférable d'envoyer les demandes par voie postale ou de prendre préalablement rendez-vous Il est également possible de procéder aux modifications par voie digitale, via https://justonweb.be/fr A dater du 01/01/2027, le greffe de la division sera transféré à 5000 Namur, rue Général Michel, 10, palais de justice *RPM : Registre des Personnes Morales, service du greffe chargé du traitement des actes et dépôts des sociétés et ASBL"
+      "fr": "Les services du greffe et du RPM sont, en principe, accessibles du lundi au vendredi de 8H30 à 12H30 et de 13H30 à 16H. Toutefois: Il est possible de procéder aux modifications par voie digitale, via https://justonweb.be/fr Depuis le 01/01/2027, le greffe de la division a été transféré à 5000 Namur, rue Général Michel, 10, palais de justice *RPM : Registre des Personnes Morales, service du greffe chargé du traitement des actes et dépôts des sociétés et ASBL"
     },
     "website": {
       "fr": "https://www.tribunaux-rechtbanken.be/fr/tribunal-de-lentreprise-de-liege-division-dinant"
@@ -7349,7 +7344,7 @@
       },
       {
         "url": "https://www.tribunaux-rechtbanken.be/fr/tribunal-de-lentreprise-de-liege-division-dinant/contact",
-        "retrieved": "2026-12-22"
+        "retrieved": "2027-01-01"
       },
       {
         "url": "https://www.ejustice.just.fgov.be/eli/besluit/2018/03/18/2018011311/staatsblad",
